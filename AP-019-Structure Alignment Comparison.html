@@ -1,122 +1,43 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Structural Alignment Comparison Tool</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Structural Alignment Comparison</title><style>
 :root{--ink:#15283b;--sub:#607388;--muted:#8493a0;--line:#e0e8ef;--bg:#f5f8fb;--white:#fff;--navy:#13283e;--teal:#0a8b87;--lt:#e2f5f2;--gold:#b87916;--red:#bb5547;--blue:#4776b8;--shadow:0 8px 28px rgba(18,44,70,.055)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,'Noto Sans KR',system-ui,-apple-system,Segoe UI,sans-serif;font-size:13px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}.app{max-width:1500px;margin:0 auto;padding:0 28px 38px}.top{height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:12px;align-items:center}.brand-symbol{width:42px;height:42px;background:#142f49;color:#fff;border-radius:12px;display:grid;place-items:center;position:relative;font-weight:900;font-size:19px}.brand-symbol:after{content:'';position:absolute;right:7px;top:7px;width:6px;height:6px;background:#60cbb6;border-radius:100%}.brand-name{font-size:21px;font-weight:800;letter-spacing:-.8px}.brand-sub{font-size:11px;color:var(--sub);font-weight:550}.top-right{display:flex;align-items:center;gap:10px}.pill{display:inline-flex;align-items:center;border:1px solid #c9e6df;background:#f1faf8;color:#247b73;padding:6px 11px;border-radius:99px;font-weight:700;font-size:11px}.pill:before{content:'';height:7px;width:7px;background:#2cbb9a;border-radius:50%;margin-right:6px}.muted{color:var(--sub)}.hero{background:linear-gradient(110deg,#142e45,#204961 73%,#19675d);color:#fff;border-radius:18px;padding:28px 33px;display:flex;justify-content:space-between;gap:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:370px;height:370px;right:-80px;top:-175px;border:55px solid rgba(202,255,232,.045);border-radius:50%;pointer-events:none}.eyebrow{color:#82d4c3;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;font-size:10px}.hero h1{font-size:27px;margin:9px 0 8px;letter-spacing:-1.4px;line-height:1.25}.hero p{color:#c3d4e1;font-size:12px;margin:0;max-width:740px}.hero-note{display:flex;align-items:center;gap:12px;color:#dcf6ed;font-size:11px;max-width:190px}.hero-badge{font-size:22px;flex-shrink:0}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}.left{display:flex;flex-direction:column;gap:16px}.panel{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;padding:20px}.pane-title{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 14px;font-size:14px;font-weight:800}.numb{display:inline-flex;background:#eaf2f7;border-radius:7px;padding:2px 7px;color:#436077;font-size:10px;margin-right:7px}.small{font-size:11px}.xsmall{font-size:10px}.upload{border:1.6px dashed #a7bdc8;border-radius:12px;background:linear-gradient(180deg,#fafdfd,#f7fbfc);text-align:center;padding:22px 12px;cursor:pointer;transition:.18s}.upload:hover,.upload.drag{border-color:var(--teal);background:#effaf7}.upload-icon{font-size:26px;display:block;margin-bottom:7px}.upload strong{display:block;font-weight:750}.upload .desc{display:block;font-size:10px;color:var(--sub);margin-top:4px}.file-text{font-size:10px;word-break:break-all;color:#087c7a;margin-top:9px;font-weight:750}.section-lbl{display:block;font-size:11px;color:#4c6175;font-weight:750;margin-bottom:7px}.mini-btns{display:flex;gap:6px}.btn{border:1px solid #c9d6e0;background:#fff;color:#273e54;border-radius:9px;font-weight:750;font-size:11px;padding:9px 11px;transition:.17s;white-space:nowrap}.btn:hover{background:#f0f6fa;border-color:#99b5c5}.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}.btn.teal:hover{background:#05716f}.btn.navy{background:var(--navy);border-color:var(--navy);color:white}.btn.full{width:100%}.btn.subtle{background:#f6f9fc}.btn.smallbtn{padding:6px 10px;font-size:10px}.sp8{height:8px}.sp12{height:12px}.sp16{height:16px}.divider{height:1px;background:var(--line);margin:14px 0}.control{width:100%;border:1px solid #cddae3;padding:9px 11px;border-radius:8px;background:#fff;color:var(--ink);outline:none}.control:focus{border-color:var(--teal);box-shadow:0 0 0 3px #b9eee840}textarea.control{resize:vertical;min-height:88px;font:10px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.chain-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;min-height:27px}.chain-selector{display:flex;flex-wrap:wrap;gap:6px}.chain-chip{display:flex;align-items:center;gap:6px;font-size:11px;border:1px solid #dce7ed;border-radius:7px;padding:6px 8px;background:#fff;cursor:pointer}.chain-chip input{accent-color:var(--teal)}.chain-chip small{color:var(--muted)}select.control{height:36px}.range-head{display:flex;justify-content:space-between;align-items:center}.range-head b{font-size:14px;color:#087e7b}input[type=range]{width:100%;accent-color:var(--teal)}.tick{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.help{color:var(--sub);font-size:10px;margin:7px 0 0}.right{min-width:0;display:flex;flex-direction:column;gap:16px}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:17px 16px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat-k{color:#64778a;font-size:10px;font-weight:800;letter-spacing:.15px}.stat-v{font-size:26px;line-height:1.5;font-weight:830;letter-spacing:-1.2px}.stat-desc{font-size:10px;color:#8896a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.viewer-wrap{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(285px,1fr);gap:16px}.viewer-panel{padding:0;overflow:hidden}.viewer-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;gap:8px}.visbox{height:355px;position:relative;background:radial-gradient(ellipse at center,#f6fafc,#eaf2f7);border-top:1px solid #e7eff5;border-bottom:1px solid #e7eff5}.visbox canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.visbox canvas:active{cursor:grabbing}.viewer-foot{padding:10px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#6d7e8d;font-size:10px}.legend{display:flex;gap:13px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}.insights{padding:20px}.insights h3{margin:0 0 14px;font-size:14px}.insight{padding:12px 12px;border-left:3px solid #5cb9ad;background:#f3faf9;border-radius:0 9px 9px 0;margin-bottom:10px;font-size:11px}.insight b{display:block;font-size:12px;margin-bottom:4px}.insight.warning{background:#fff8ed;border-left-color:#c9913e}.insight.warning b{color:#945a0a}.insight.note{background:#f1f5fa;border-left-color:#7894b0}.tabs{display:flex;gap:6px;background:#f1f6f9;padding:4px;border-radius:9px}.tab{padding:8px 12px;font-weight:750;background:none;border:0;color:#6b7d8d;font-size:11px;border-radius:7px}.tab.active{background:#fff;color:#174f59;box-shadow:0 1px 6px #15324716}.contenthead{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:13px}.contenthead h2{font-size:16px;margin:0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.table-wrap{overflow:auto;border:1px solid #e0e8ee;border-radius:10px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{background:#f5f8fa;color:#65768a;text-transform:none;font-size:10px;font-weight:800;padding:12px 10px;border-bottom:1px solid #dce6ee}td{padding:10px;font-size:11px;border-bottom:1px solid #ecf1f4}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f6fbfa}tbody tr.is-selected{background:#eaf9f5}tbody tr{cursor:pointer}.mono{font-family:ui-monospace,Consolas,monospace}.score-wrap{display:flex;align-items:center;gap:8px}.score{font-weight:850;font-size:12px;min-width:24px}.progress{height:6px;width:62px;background:#e6edf1;border-radius:10px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,#82c4b6,#0d8d84)}.tag{display:inline-flex;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;background:#edf3f8;color:#536b7f}.tag.pos{background:#e4f6f0;color:#0c7a65}.tag.hyd{background:#eaf1ff;color:#426ca9}.tag.mixed{background:#e9f4f4;color:#237678}.tag.risk{background:#fff2e6;color:#a66d27}.risk{font-size:10px;color:#9d6b32}.reco-card{border:1px solid #dbe7ec;background:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px}.reco-card h3{font-size:15px;margin:0 0 6px}.reco-card p{font-size:11px;color:var(--sub);margin:0}.rightcol{text-align:right}.num{font-size:23px;font-weight:850;color:var(--teal);line-height:1.2}.numberbar{display:flex;gap:7px;align-items:center;justify-content:space-between}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.info-grid>div{background:#f6f9fc;padding:10px;border-radius:9px}.info-grid b{display:block;font-size:11px}.info-grid span{font-size:10px;color:var(--sub)}.method{font-size:11px;line-height:1.8}.method strong{color:#224758}.empty{text-align:center;padding:46px 20px;color:#81919e}.empty .emoji{font-size:32px;margin-bottom:8px}.toast{position:fixed;bottom:18px;right:18px;background:#142d42;color:#fff;padding:11px 18px;border-radius:10px;box-shadow:0 14px 35px #0003;z-index:100;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:440px;font-size:12px}.toast.active{opacity:1;transform:translateY(0)}.footnote{font-size:10px;color:#81919e}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.empty-template{height:100%;display:grid;place-items:center;text-align:center;color:#7890a0}.mono-small{font-family:ui-monospace,monospace;font-size:10px;color:#53697b}.classification{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.classification span{font-size:10px;color:#677c8d}.sample-help{display:flex;gap:5px;flex-wrap:wrap}.sample-help button{flex:1}.toggles{display:flex;gap:10px;align-items:center}.toggles label{font-size:10px;color:#6e8190}.step{display:inline-block;min-width:20px;height:20px;background:#edf3f7;color:#43627c;border-radius:6px;text-align:center;line-height:20px;font-size:10px;margin-right:7px}.placeholder-pane{min-height:660px;display:grid;place-items:center;text-align:center;color:#718699}.placeholder-pane h2{color:#1a4057}.preline{white-space:pre-wrap}.simple-kv{display:flex;gap:8px;flex-wrap:wrap}.simple-kv span{padding:4px 8px;background:#f2f7fa;border-radius:5px;color:#597083;font-size:10px}.checkbox{accent-color:#148f89;width:15px;height:15px;cursor:pointer}.cardstack{display:grid;gap:10px}.top-rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cardmini{border:1px solid #dce8ef;border-radius:10px;padding:13px}.cardmini strong{font-size:14px}.cardmini p{font-size:10px;margin:6px 0 0;color:var(--sub)}@media(max-width:1100px){.layout{grid-template-columns:280px 1fr}.viewer-wrap{grid-template-columns:1fr}.visbox{height:320px}.stat-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:770px){.app{padding:0 12px 26px}.top{height:70px}.top-right .pill{display:none}.hero{padding:21px}.hero h1{font-size:22px}.hero-note{display:none}.layout{display:flex;flex-direction:column}.left,.right{width:100%}.stat-grid{grid-template-columns:repeat(2,1fr)}.top-rank-grid{grid-template-columns:1fr}.viewer-wrap{grid-template-columns:1fr}.panel{padding:16px}.visbox{height:300px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Pretendard,'Noto Sans KR',system-ui,-apple-system,Segoe UI,sans-serif;font-size:13px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}.app{max-width:1500px;margin:0 auto;padding:0 28px 38px}.top{height:88px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:12px;align-items:center}.brand-symbol{width:42px;height:42px;background:#142f49;color:#fff;border-radius:12px;display:grid;place-items:center;position:relative;font-weight:900;font-size:19px}.brand-symbol:after{content:'';position:absolute;right:7px;top:7px;width:6px;height:6px;background:#60cbb6;border-radius:100%}.brand-name{font-size:21px;font-weight:800;letter-spacing:-.8px}.brand-sub{font-size:11px;color:var(--sub);font-weight:550}.top-right{display:flex;align-items:center;gap:10px}.pill{display:inline-flex;align-items:center;border:1px solid #c9e6df;background:#f1faf8;color:#247b73;padding:6px 11px;border-radius:99px;font-weight:700;font-size:11px}.pill:before{content:'';height:7px;width:7px;background:#2cbb9a;border-radius:50%;margin-right:6px}.muted{color:var(--sub)}.hero{background:linear-gradient(110deg,#142e45,#204961 73%,#19675d);color:#fff;border-radius:18px;padding:28px 33px;display:flex;justify-content:space-between;gap:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:370px;height:370px;right:-80px;top:-175px;border:55px solid rgba(202,255,232,.045);border-radius:50%;pointer-events:none}.eyebrow{color:#82d4c3;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;font-size:10px}.hero h1{font-size:27px;margin:9px 0 8px;letter-spacing:-1.4px;line-height:1.25}.hero p{color:#c3d4e1;font-size:12px;margin:0;max-width:740px}.hero-note{display:flex;align-items:center;gap:12px;color:#dcf6ed;font-size:11px;max-width:190px}.hero-badge{font-size:22px;flex-shrink:0}.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;margin-top:20px;align-items:start}.left{display:flex;flex-direction:column;gap:16px}.panel{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:15px;padding:20px}.pane-title{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 14px;font-size:14px;font-weight:800}.numb{display:inline-flex;background:#eaf2f7;border-radius:7px;padding:2px 7px;color:#436077;font-size:10px;margin-right:7px}.small{font-size:11px}.xsmall{font-size:10px}.upload{border:1.6px dashed #a7bdc8;border-radius:12px;background:linear-gradient(180deg,#fafdfd,#f7fbfc);text-align:center;padding:22px 12px;cursor:pointer;transition:.18s}.upload:hover,.upload.drag{border-color:var(--teal);background:#effaf7}.upload-icon{font-size:26px;display:block;margin-bottom:7px}.upload strong{display:block;font-weight:750}.upload .desc{display:block;font-size:10px;color:var(--sub);margin-top:4px}.file-text{font-size:10px;word-break:break-all;color:#087c7a;margin-top:9px;font-weight:750}.section-lbl{display:block;font-size:11px;color:#4c6175;font-weight:750;margin-bottom:7px}.mini-btns{display:flex;gap:6px}.btn{border:1px solid #c9d6e0;background:#fff;color:#273e54;border-radius:9px;font-weight:750;font-size:11px;padding:9px 11px;transition:.17s;white-space:nowrap}.btn:hover{background:#f0f6fa;border-color:#99b5c5}.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}.btn.teal:hover{background:#05716f}.btn.navy{background:var(--navy);border-color:var(--navy);color:white}.btn.full{width:100%}.btn.subtle{background:#f6f9fc}.btn.smallbtn{padding:6px 10px;font-size:10px}.sp8{height:8px}.sp12{height:12px}.sp16{height:16px}.divider{height:1px;background:var(--line);margin:14px 0}.control{width:100%;border:1px solid #cddae3;padding:9px 11px;border-radius:8px;background:#fff;color:var(--ink);outline:none}.control:focus{border-color:var(--teal);box-shadow:0 0 0 3px #b9eee840}textarea.control{resize:vertical;min-height:88px;font:10px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}.chain-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;min-height:27px}.chain-selector{display:flex;flex-wrap:wrap;gap:6px}.chain-chip{display:flex;align-items:center;gap:6px;font-size:11px;border:1px solid #dce7ed;border-radius:7px;padding:6px 8px;background:#fff;cursor:pointer}.chain-chip input{accent-color:var(--teal)}.chain-chip small{color:var(--muted)}select.control{height:36px}.range-head{display:flex;justify-content:space-between;align-items:center}.range-head b{font-size:14px;color:#087e7b}input[type=range]{width:100%;accent-color:var(--teal)}.tick{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.help{color:var(--sub);font-size:10px;margin:7px 0 0}.right{min-width:0;display:flex;flex-direction:column;gap:16px}.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{padding:17px 16px;background:white;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.stat-k{color:#64778a;font-size:10px;font-weight:800;letter-spacing:.15px}.stat-v{font-size:26px;line-height:1.5;font-weight:830;letter-spacing:-1.2px}.stat-desc{font-size:10px;color:#8896a1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.viewer-wrap{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(285px,1fr);gap:16px}.viewer-panel{padding:0;overflow:hidden}.viewer-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;gap:8px}.visbox{height:355px;position:relative;background:radial-gradient(ellipse at center,#f6fafc,#eaf2f7);border-top:1px solid #e7eff5;border-bottom:1px solid #e7eff5}.visbox canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.visbox canvas:active{cursor:grabbing}.viewer-foot{padding:10px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#6d7e8d;font-size:10px}.legend{display:flex;gap:13px;flex-wrap:wrap;align-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}.bar-legend{display:inline-block;width:14px;height:3.5px;border-radius:2px;background:#397db4;margin-right:4px;vertical-align:middle}.insights{padding:20px}.insights h3{margin:0 0 14px;font-size:14px}.insight{padding:12px 12px;border-left:3px solid #5cb9ad;background:#f3faf9;border-radius:0 9px 9px 0;margin-bottom:10px;font-size:11px}.insight b{display:block;font-size:12px;margin-bottom:4px}.insight.warning{background:#fff8ed;border-left-color:#c9913e}.insight.warning b{color:#945a0a}.insight.note{background:#f1f5fa;border-left-color:#7894b0}.tabs{display:flex;gap:6px;background:#f1f6f9;padding:4px;border-radius:9px}.tab{padding:8px 12px;font-weight:750;background:none;border:0;color:#6b7d8d;font-size:11px;border-radius:7px}.tab.active{background:#fff;color:#174f59;box-shadow:0 1px 6px #15324716}.contenthead{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:13px}.contenthead h2{font-size:16px;margin:0}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.table-wrap{overflow:auto;border:1px solid #e0e8ee;border-radius:10px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{background:#f5f8fa;color:#65768a;text-transform:none;font-size:10px;font-weight:800;padding:12px 10px;border-bottom:1px solid #dce6ee}td{padding:10px;font-size:11px;border-bottom:1px solid #ecf1f4}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f6fbfa}tbody tr.is-selected{background:#eaf9f5}tbody tr{cursor:pointer}.mono{font-family:ui-monospace,Consolas,monospace}.score-wrap{display:flex;align-items:center;gap:8px}.score{font-weight:850;font-size:12px;min-width:24px}.progress{height:6px;width:62px;background:#e6edf1;border-radius:10px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,#82c4b6,#0d8d84)}.tag{display:inline-flex;border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;background:#edf3f8;color:#536b7f}.tag.pos{background:#e4f6f0;color:#0c7a65}.tag.hyd{background:#eaf1ff;color:#426ca9}.tag.mixed{background:#e9f4f4;color:#237678}.tag.risk{background:#fff2e6;color:#a66d27}.risk{font-size:10px;color:#9d6b32}.reco-card{border:1px solid #dbe7ec;background:#fff;border-radius:12px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px}.reco-card h3{font-size:15px;margin:0 0 6px}.reco-card p{font-size:11px;color:var(--sub);margin:0}.rightcol{text-align:right}.num{font-size:23px;font-weight:850;color:var(--teal);line-height:1.2}.numberbar{display:flex;gap:7px;align-items:center;justify-content:space-between}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.info-grid>div{background:#f6f9fc;padding:10px;border-radius:9px}.info-grid b{display:block;font-size:11px}.info-grid span{font-size:10px;color:var(--sub)}.method{font-size:11px;line-height:1.8}.method strong{color:#224758}.empty{text-align:center;padding:46px 20px;color:#81919e}.empty .emoji{font-size:32px;margin-bottom:8px}.toast{position:fixed;bottom:18px;right:18px;background:#142d42;color:#fff;padding:11px 18px;border-radius:10px;box-shadow:0 14px 35px #0003;z-index:100;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;max-width:440px;font-size:12px}.toast.active{opacity:1;transform:translateY(0)}.footnote{font-size:10px;color:#81919e}.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.empty-template{height:100%;display:grid;place-items:center;text-align:center;color:#7890a0}.mono-small{font-family:ui-monospace,monospace;font-size:10px;color:#53697b}.classification{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.classification span{font-size:10px;color:#677c8d}.sample-help{display:flex;gap:5px;flex-wrap:wrap}.sample-help button{flex:1}.toggles{display:flex;gap:10px;align-items:center}.toggles label{font-size:10px;color:#6e8190}.step{display:inline-block;min-width:20px;height:20px;background:#edf3f7;color:#43627c;border-radius:6px;text-align:center;line-height:20px;font-size:10px;margin-right:7px}.placeholder-pane{min-height:660px;display:grid;place-items:center;text-align:center;color:#718699}.placeholder-pane h2{color:#1a4057}.preline{white-space:pre-wrap}.simple-kv{display:flex;gap:8px;flex-wrap:wrap}.simple-kv span{padding:4px 8px;background:#f2f7fa;border-radius:5px;color:#597083;font-size:10px}.checkbox{accent-color:#148f89;width:15px;height:15px;cursor:pointer}.cardstack{display:grid;gap:10px}.top-rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cardmini{border:1px solid #dce8ef;border-radius:10px;padding:13px}.cardmini strong{font-size:14px}.cardmini p{font-size:10px;margin:6px 0 0;color:var(--sub)}@media(max-width:1100px){.layout{grid-template-columns:280px 1fr}.viewer-wrap{grid-template-columns:1fr}.visbox{height:320px}.stat-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:770px){.app{padding:0 12px 26px}.top{height:70px}.top-right .pill{display:none}.hero{padding:21px}.hero h1{font-size:22px}.hero-note{display:none}.layout{display:flex;flex-direction:column}.left,.right{width:100%}.stat-grid{grid-template-columns:repeat(2,1fr)}.top-rank-grid{grid-template-columns:1fr}.viewer-wrap{grid-template-columns:1fr}.panel{padding:16px}.visbox{height:300px}}
 /* Shared tool interface */
 :root{--bg:#f3f5ef;--ink:#1c392f;--sub:#51685b;--muted:#697d70;--line:#cddbcf;--teal:#205d48;--navy:#193e33;--shadow:none}
 body{font:14px/1.52 Inter,"Segoe UI",sans-serif}.app{max-width:1440px;padding:clamp(16px,3.5vw,46px)}.back{margin:0 0 18px}.back a{color:#496452;text-decoration:none}.back a:hover{text-decoration:underline}.hero{background:#193e33;border-radius:16px;padding:clamp(20px,3vw,38px)}.hero:after{display:none}.hero h1{font:500 clamp(33px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0 0 10px}.hero p{color:#d7e7d8;font-size:14px}.panel,.stat{border-color:var(--line)}.pane-title,.contenthead h2{font-size:18px;font-weight:650}.section-lbl,.stat-k,th{color:#41604d}.btn,.tab,.help,.upload .desc,.stat-desc,td,th{font-size:12px}.upload{background:#f5f9f3;border-color:#9db4a1}.visbox{background:#edf4ef}.tabs{background:#e7eee6;max-width:100%;flex-wrap:wrap}.tab.active{background:#204c3d;color:white}.table-wrap th{background:#edf3eb}.stat-v{font:500 30px Georgia,serif;margin:7px 0}.viewer-top,.viewer-foot{flex-wrap:wrap}.scoring summary{cursor:pointer;font-size:16px;font-weight:650}.scoring .method{font-size:13px}.range-head{gap:12px}.range-head b{white-space:nowrap}.control:focus-visible,button:focus-visible,.upload:focus-visible{outline:3px solid #8db09c;outline-offset:2px}.app footer{margin:24px 0 0;color:#5e7264;font-size:12px}.toolbar,.contenthead,.left,.panel{min-width:0}.tab,.toolbar .control{max-width:100%}@media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}.left{display:flex;flex-direction:column}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:16px}.tabs{gap:2px}.tab{white-space:normal;padding:7px}.viewer-top{gap:8px}}
 
 body{font-size:13px}.layout{grid-template-columns:310px minmax(0,1fr)}.hero h1{font-size:clamp(30px,4vw,48px)}.panel{min-width:0}.table-wrap{max-height:460px}.table-wrap th{position:sticky;top:0;z-index:1}.stat-desc{white-space:normal}.sequence{font:12px/1.9 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}.seqcdr{color:#a45e16;font-weight:700;background:#fff1d9}.seqmut{color:#ac453d;font-weight:700;text-decoration:underline}.barline{display:grid;grid-template-columns:85px 1fr 72px;align-items:center;gap:12px;margin:9px 0}.barline i{display:block;height:9px;background:#548b70;border-radius:8px}.barline .track{background:#e7eee6;border-radius:8px}.warn{padding:10px;background:#fff5e6;color:#80551d;border-radius:8px;font-size:12px}.visbox{height:400px}.compact td{padding:7px 9px}.panel[hidden]{display:none}.subheading{font-size:13px;font-weight:700;margin:14px 0 8px}.modelpick{margin-bottom:10px}.details{font-size:12px;color:var(--sub)}.nowrap{white-space:nowrap}.tabs .tab{white-space:normal}.status{min-height:20px;overflow-wrap:anywhere}.rowgap{display:flex;gap:7px;flex-wrap:wrap}.sequence mark{background:#fff1d9;color:#92551d}.switchline{display:flex;gap:10px;align-items:center;margin:8px 0}.switchline input{accent-color:var(--teal)}@media(max-width:800px){.layout{display:flex;flex-direction:column}.visbox{height:320px}}
-.hero{background:#173e34}.hero h1{margin:0;font-size:clamp(33px,4.1vw,58px)}</style></head><body><div class="app"><nav class="back" aria-label="Main navigation"><a href="AP-000-Main.html">← Back to Main</a></nav><header class="hero"><h1>Structural Alignment Comparison</h1></header><div class="layout"><aside class="left">
+.hero{background:#173e34}.hero h1{margin:0;font-size:clamp(33px,4.1vw,58px)}.barline:has(.loop-confidence){grid-template-columns:80px minmax(28px,1fr) 70px minmax(100px,155px)}.loop-confidence{font-size:12px}.loop-confidence.low-site{color:#88490e;font-weight:700}@media(max-width:600px){.barline:has(.loop-confidence){grid-template-columns:64px 1fr 62px}.loop-confidence{grid-column:2/-1}}</style></head><body><div class="app"><nav class="back" aria-label="Main navigation"><a href="AP-000-Main.html">← Back to Main</a></nav><header class="hero"><div><h1 style="margin-bottom:10px">Structural Alignment Comparison</h1><p>Align reference and variant antibody structures to measure CDR deviations and rank back-mutation candidates from PSE, PDB, or mmCIF files.</p></div></header><div class="layout"><aside class="left">
 <section class="panel"><h2 class="pane-title">Structure input</h2><div id="dropzone" class="upload" role="button" tabindex="0"><span class="upload-icon">⇪</span><strong>Choose PyMOL session / structure</strong><span class="desc">PSE · PDB · mmCIF · select multiple files</span><div class="file-text" id="filename">Files are processed locally</div></div><input type="file" id="file-input" accept=".pse,.pdb,.ent,.cif,.mmcif" multiple hidden><div class="sp12"></div><button class="btn full" id="clear">Clear workspace</button><p class="help status" id="status" aria-live="polite">Load a session containing two aligned structures to compare.</p></section>
-<section class="panel"><h2 class="pane-title">Model & chain assignment</h2><label class="section-lbl">Reference Ab</label><select id="ref" class="control modelpick"></select><label class="section-lbl">Comparison Ab</label><select id="mob" class="control modelpick"></select><div class="fieldrow"><div><label class="section-lbl">Reference VH</label><select id="rh" class="control"></select></div><div><label class="section-lbl">Comparison VH</label><select id="mh" class="control"></select></div><div><label class="section-lbl">Reference VL</label><select id="rl" class="control"></select></div><div><label class="section-lbl">Comparison VL</label><select id="ml" class="control"></select></div></div><div class="sp12"></div><label class="section-lbl">CDR ranges · reference residue IDs</label><textarea id="ranges" class="control" placeholder="B:25-34=H1; B:49-60=H2; ..."></textarea><button id="auto" class="btn smallbtn" style="margin-top:6px">Auto-detect CDRs</button><p class="help">Motif-based approximate ranges, not certified IMGT/Kabat numbering. Edit if needed; comparison regions follow the sequence alignment.</p></section>
+<section class="panel"><h2 class="pane-title">Model & chain assignment</h2><label class="section-lbl">Reference (WT)</label><select id="ref" class="control modelpick"></select><label class="section-lbl">Comparison (humanized)</label><select id="mob" class="control modelpick"></select><div class="fieldrow"><div><label class="section-lbl">Reference VH</label><select id="rh" class="control"></select></div><div><label class="section-lbl">Comparison VH</label><select id="mh" class="control"></select></div><div><label class="section-lbl">Reference VL</label><select id="rl" class="control"></select></div><div><label class="section-lbl">Comparison VL</label><select id="ml" class="control"></select></div></div><div class="sp12"></div><label class="section-lbl" for="scheme">CDR numbering scheme</label><select class="control" id="scheme"><option value="kabat">Kabat</option><option value="imgt">IMGT</option><option value="chothia">Chothia</option><option value="manual">Manual / approximate</option></select><label class="section-lbl">CDR ranges · reference residue IDs</label><textarea id="ranges" class="control" placeholder="B:25-34=H1; B:49-60=H2; ..."></textarea><button id="auto" class="btn smallbtn" style="margin-top:6px">Auto-detect CDRs</button><p class="help">Ranges use reference structure residue IDs. Standard numbering independently annotates both models via immunum. Select Manual / approximate to edit ranges offline.</p><p class="help" role="status" id="number-note"></p></section>
 <section class="panel"><h2 class="pane-title">Analysis settings</h2><label class="section-lbl">Superposition</label><select id="fit" class="control"><option value="framework">Framework Cα · VH + VL</option><option value="all">All matched Cα · VH + VL</option><option value="vh">VH framework Cα</option><option value="vl">VL framework Cα</option></select><div class="sp12"></div><label class="section-lbl">Heavy-atom contact cutoff (Å)</label><input id="cut" class="control" type="number" min="2" max="8" step="0.1" value="4.0"><div class="sp12"></div><label class="section-lbl">Framework–CDR cutoff (Å)</label><input id="fwcut" class="control" type="number" min="2" max="12" step="0.5" value="5.0"><label class="switchline"><input id="conf" type="checkbox"> Interpret Cα B-factor as pLDDT</label><button class="btn teal full" id="analyze" disabled>Analyze structures</button></section>
-</aside><main class="right"><div class="stat-grid" id="stats"></div><section class="panel viewer-panel"><div class="viewer-top"><b>Structural superposition · Cα trace</b><div class="toolbar"><select id="viewmode" class="control" style="width:140px"><option value="both">Overlay</option><option value="ref">Reference only</option><option value="mob">Comparison only</option></select><button class="btn smallbtn" id="reset">Reset view</button></div></div><div class="visbox"><canvas id="viewer"></canvas><div id="viewer-empty" class="empty-template" style="position:absolute;inset:0;pointer-events:none">Load two antibody structures to begin.</div></div><div class="viewer-foot"><span class="legend"><span><i class="dot" style="background:#397db4"></i>Reference</span><span><i class="dot" style="background:#df8a40"></i>Comparison</span><span><i class="dot" style="background:#bb5547"></i>Selected site</span></span><span>Drag to rotate · Scroll to zoom</span></div></section>
-<section class="panel"><div class="contenthead"><h2>Analysis dashboard</h2><div class="toolbar"><button id="csv" class="btn smallbtn" disabled>↓ Current CSV</button><button id="allcsv" class="btn smallbtn" disabled>↓ All tables (CSV)</button><button id="pdb" class="btn smallbtn" disabled>↓ Aligned PDB</button><button id="pml" class="btn smallbtn" disabled>↓ PyMOL script</button><button id="fasta" class="btn smallbtn" disabled>↓ FASTA</button></div></div><div class="tabs" id="tabs"></div><div class="sp12"></div><div id="report" class="empty">No results yet.</div><p class="help">RMSD, displacement and SASA are calculated from the input coordinates. Back mutation candidates are hypotheses for experimental follow-up.</p></section>
-<section class="panel"><div class="contenthead"><h2>Complex interface · optional</h2><button id="agrun" class="btn smallbtn" disabled>Analyze antigen contacts</button></div><p class="help">Use an antigen-containing model. Select partners explicitly; VH and VL alone are not an antigen complex.</p><div class="fieldrow"><div><label class="section-lbl">Model</label><select id="agmodel" class="control"></select></div><div><label class="section-lbl">Antigen chain</label><select id="agchain" class="control"></select></div></div><div class="sp12"></div><label class="section-lbl">Binder chains (comma separated)</label><input id="agbind" class="control" placeholder="A,B"><div class="sp12"></div><div class="toolbar"><button id="agcsv" class="btn smallbtn" disabled>↓ Contact CSV</button><button id="hiscsv" class="btn smallbtn" disabled>↓ His screening CSV</button></div><div id="agreport" class="help"></div></section>
-<details class="panel scoring"><summary>Methods & limitations</summary><div class="method"><p><strong>Session parser:</strong> data-only pickle interpreter; never executes Python classes or callbacks. Supports list-based PyMOL molecule records and first/individual coordinate states. Unsupported layouts fail explicitly. Session display transforms are not applied; each comparison is refitted using matched coordinates.</p><p><strong>Alignment:</strong> global sequence alignment (match +3, mismatch −1, gap −3). Matched Cα coordinates are fitted by a proper rigid-body quaternion rotation. CDR RMSD is measured after the selected common fit, not independent loop fitting. Chain auto-assignment and CDR boundaries are heuristic; verify and edit.</p><p><strong>Contacts:</strong> non-H atoms; unique residue pairs and atom pairs within the chosen cutoff. Framework back mutation candidates are changed non-CDR positions near reference or comparison CDR atoms, ranked by geometric proximity, not binding energy. Disulfide candidates use Sγ–Sγ distance 1.8–2.3 Å. VH–VL orientation change reports relative rigid-body rotation of independently fitted frameworks. Approximate SASA uses 64 surface samples per atom, 1.4 Å probe and elemental radii; not an energetic calculation. Hydrophobic-type SASA counts whole-residue SASA for A/V/I/L/M/F/W/P/Y and is not a surface potential calculation.</p><p><strong>Confidence:</strong> B-factors are raw values unless you explicitly enable pLDDT interpretation. pLDDT is not thermodynamic stability. Hydrogen bonds and π–π contacts are geometry candidates; no hydrogen positions or pKa calculation. His score is a screening heuristic, not a pH-specific ΔΔG prediction. PSE support is not guaranteed for other PyMOL serialization variants.</p></div>
-
-<p><strong>Interface.</strong> H-bond candidates use donor/acceptor distances ≤3.5 Å without donor angle filtering. Opposite side-chain charges and hydrophobic atom pairs use ≤4 Å. Ring centroids use ≤5.5 Å, angle ≤30° or ≥60° and projected offset ≤2 Å on at least one ring. The shortest contact per residue pair, interaction class and backbone/side-chain assignment is reported. Interaction cutoffs are separate from the adjustable VH–VL cutoff.</p>
-<p><strong>His screen.</strong> Candidates use binder Cα within 8 Å of any antigen heavy atom, excluding His and Cys. The empirical 0–100 score combines distance, positive-charge and hydrophobic proximity, acidic and aromatic neighbors, Cβ orientation and WT residue type. It ranks hypotheses for paired neutral/acidic-pH assays. <details><summary>Exact implemented score</summary><pre class="sequence" id="score-code"></pre></details></p>
-<p><strong>Scope.</strong> Use isolated Fv chains for Fv-specific results. Full Fab/IgG chains include constant domains in chain-wide metrics and fitting. Protein residues require observed Cα. Only blank/A/1 alternate conformers are accepted. FASTA contains coordinate-observed residues. Export aligned PDB and PyMOL script to the same working directory. The PDB uses H/L chain IDs and two MODEL records. Outputs describe calculations on the supplied coordinates, including when the coordinates come from an experimental structure.</p></details>
+</aside><main class="right"><div class="stat-grid" id="stats"></div><section class="panel viewer-panel"><div class="viewer-top"><b>Structural superposition · Cα trace</b><div class="toolbar"><select id="viewmode" class="control" style="width:140px"><option value="both">Overlay</option><option value="ref">Reference only</option><option value="mob">Comparison only</option></select><button class="btn smallbtn" id="reset">Reset view</button></div></div><div class="visbox"><canvas id="viewer"></canvas><div id="viewer-empty" class="empty-template" style="position:absolute;inset:0;pointer-events:none">Load two antibody structures to begin.</div></div><div class="viewer-foot"><span class="legend"><span><i class="dot" style="background:#397db4"></i>Reference</span><span><i class="dot" style="background:#df8a40"></i>Comparison</span><span><i class="bar-legend"></i>Thick = CDR</span><span><i class="dot" style="background:#bb5547"></i>Selected site</span><span><i class="dot" style="background:#8b3d88"></i>Target CDR site</span></span><span>Drag to rotate · Scroll to zoom</span></div></section>
+<section class="panel"><div class="contenthead"><h2>Analysis dashboard</h2><div class="toolbar"><button id="csv" class="btn smallbtn" disabled>↓ Current CSV</button><button id="allcsv" class="btn smallbtn" disabled>↓ All tables (CSV)</button><button id="pdb" class="btn smallbtn" disabled>↓ Aligned PDB</button><button id="pml" class="btn smallbtn" disabled>↓ PyMOL script</button><button id="fasta" class="btn smallbtn" disabled>↓ FASTA</button></div></div><div class="tabs" id="tabs"></div><div class="sp12"></div><div id="report" class="empty">No results yet.</div><p class="help">RMSD, displacement and SASA are calculated from the input coordinates. Causal back mutation candidates are hypotheses for experimental follow-up.</p></section>
+<details class="panel scoring"><summary>Methods & limitations</summary><div class="method"><p><strong>Session parser:</strong> data-only pickle interpreter; never executes Python classes or callbacks. Supports list-based PyMOL molecule records and first/individual coordinate states. Unsupported layouts fail explicitly. Session display transforms are not applied; each comparison is refitted using matched coordinates.</p><p><strong>Alignment & loop profiling:</strong> Gotoh global sequence alignment with affine gap penalties (match +3, mismatch −1, gap open −8, extend −1). Matched Cα coordinates are fitted by a proper rigid-body quaternion rotation. Global CDR RMSD is measured after the selected common fit, whereas local shape RMSD independently superposes each loop (≥3 Cα) to distinguish internal loop distortion from rigid-body loop tilt alongside Cα–Cβ side-chain vector flips (≥60°). Standard numbering independently annotates Reference and Comparison chains; Manual mode maps Reference ranges via sequence alignment.</p><p><strong>Contacts & causal back mutations:</strong> non-H atoms; unique residue pairs and atom pairs within the chosen cutoff. Framework back mutation candidates are evaluated by root-cause attribution against deformed CDRs rather than proximity alone, integrating side-chain volume change projected onto CDR Cα shift vectors (steric push vs. cavity collapse), loss of polar (≤3.5 Å) or aromatic (≤4.5 Å) interactions, 2-step domino relay through conserved framework mediators (≤4.5 Å), and VH–VL interface torque when CDR-H3/L3 tilts alongside domain reorientation. Disulfide candidates use Sγ–Sγ distance 1.8–2.3 Å. VH–VL orientation change reports relative rigid-body rotation and framework centroid shift (Δd) of independently fitted frameworks. Approximate SASA uses 64 surface samples per atom, 1.4 Å probe and elemental radii; apolar SASA sums carbon and sulfur atoms, while hydrophobic residue SASA sums whole-residue SASA for A/V/I/L/M/F/W/P/Y.</p><p><strong>Confidence:</strong> B-factors are raw values unless you explicitly enable pLDDT interpretation. pLDDT is not thermodynamic stability. PSE support is not guaranteed for other PyMOL serialization variants.</p><p><strong>Scope:</strong> use isolated Fv chains for Fv-specific results. Full Fab/IgG chains include constant domains in chain-wide metrics and fitting. Protein residues require observed Cα. Only blank/A/1 alternate conformers are accepted. FASTA contains coordinate-observed residues. Export aligned PDB and PyMOL script to the same working directory. The PDB uses H/L chain IDs and two MODEL records. Outputs describe calculations on the supplied coordinates, including when the coordinates come from an experimental structure.</p></div></details>
 </main></div><footer>Copyright 2025–2026. Jun Sei-Yong. All rights reserved.</footer></div><script>
 'use strict';
 const AA3={ALA:'A',ARG:'R',ASN:'N',ASP:'D',CYS:'C',GLU:'E',GLN:'Q',GLY:'G',HIS:'H',ILE:'I',LEU:'L',LYS:'K',MET:'M',PHE:'F',PRO:'P',SER:'S',THR:'T',TRP:'W',TYR:'Y',VAL:'V',MSE:'M',SEC:'U'};
+const VOL={G:60,A:89,S:96,C:108,P:113,D:111,T:116,N:114,V:140,E:138,Q:144,H:153,M:163,I:167,L:167,K:169,R:173,F:190,Y:194,W:228,U:112};
 const HYDRO=new Set(['A','V','I','L','M','F','W','P','Y']);
-const AROM=new Set(['F','Y','W']);const POS=new Set(['K','R']);const NEG=new Set(['D','E']);
-const $=id=>document.getElementById(id);const el=(tag,attrs={},text='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));e.textContent=text;return e;};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AROM=new Set(['F','Y','W','H']);
+const POS=new Set(['K','R']);
+const NEG=new Set(['D','E']);
+const DONORS={ARG:['NE','NH1','NH2'],LYS:['NZ'],SER:['OG'],THR:['OG1'],TYR:['OH'],ASN:['ND2'],GLN:['NE2'],TRP:['NE1'],HIS:['ND1','NE2']};
+const ACCEPTORS={ASP:['OD1','OD2'],GLU:['OE1','OE2'],ASN:['OD1'],GLN:['OE1'],SER:['OG'],THR:['OG1'],TYR:['OH'],HIS:['ND1','NE2']};
+const BACKBONE=new Set(['N','CA','C','O','OXT']);
+const $=id=>document.getElementById(id);
+const el=(tag,attrs={},text='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));e.textContent=text;return e;};
 
 function d2(a,b){return (a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2}
-const donors={ARG:['NE','NH1','NH2'],LYS:['NZ'],SER:['OG'],THR:['OG1'],TYR:['OH'],ASN:['ND2'],GLN:['NE2'],TRP:['NE1'],HIS:['ND1','NE2']};
-const acceptors={ASP:['OD1','OD2'],GLU:['OE1','OE2'],ASN:['OD1'],GLN:['OE1'],SER:['OG'],THR:['OG1'],TYR:['OH'],HIS:['ND1','NE2']};
-const rings={PHE:['CG CD1 CE1 CZ CE2 CD2'],TYR:['CG CD1 CE1 CZ CE2 CD2'],HIS:['CG ND1 CE1 NE2 CD2'],TRP:['CG CD1 NE1 CE2 CD2','CD2 CE2 CZ2 CH2 CZ3 CE3']};
-const dot3=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
-function contactSites(residues){
- const sites=[];
- for(const r of residues){
-   for(const a of r.atoms){
-     const n=a.atom,t=r.res3;
-     const donor=(n==='N'&&t!=='PRO')||donors[t]?.includes(n);
-     const acceptor=n==='O'||n==='OXT'||acceptors[t]?.includes(n);
-     const charge=(t==='LYS'&&n==='NZ'||t==='ARG'&&['NE','NH1','NH2'].includes(n))?1:
-       (t==='ASP'&&['OD1','OD2'].includes(n)||t==='GLU'&&['OE1','OE2'].includes(n))?-1:0;
-     const hyd=HYDRO.has(r.aa)&&((n.startsWith('C')&&n!=='C'&&n!=='CA')||(t==='MET'&&n==='SD'));
-     if(donor||acceptor||charge||hyd)sites.push({...a,r,label:n,donor,acceptor,charge,hyd});
-   }
-   for(const names of rings[r.res3]||[]){
-     const ring=names.split(' ').map(n=>r.atoms.find(a=>a.atom===n));
-     if(ring.includes(undefined))continue;
-     const center=Object.fromEntries(['x','y','z'].map(k=>[k,ring.reduce((s,a)=>s+a[k],0)/ring.length]));
-     const normal=[0,0,0];
-     for(let i=0;i<ring.length;i++){
-       const a=ring[i],b=ring[(i+1)%ring.length];
-       normal[0]+=(a.y-b.y)*(a.z+b.z); normal[1]+=(a.z-b.z)*(a.x+b.x); normal[2]+=(a.x-b.x)*(a.y+b.y);
-     }
-     const length=Math.hypot(...normal);
-     if(length>1e-6)sites.push({...center,r,label:names,normal:normal.map(x=>x/length)});
-   }
- }
- return sites;
-}
-const backboneNames=new Set(['N','CA','C','O','OXT']);
-function contactGroup(site){
- return backboneNames.has(site.atom) ? 'Backbone' : 'Side chain';
-}
-function pairContacts(ag,ab){
- const grid=new Map(),best=new Map(),cell=a=>[a.x,a.y,a.z].map(v=>Math.floor(v/5.5));
- for(const a of contactSites(ag)){
-   const key=cell(a).join(',');
-   if(!grid.has(key))grid.set(key,[]);grid.get(key).push(a);
- }
- for(const b of contactSites(ab)){
-   const [x,y,z]=cell(b);
-   for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++){
-     for(const a of grid.get([i,j,k].join(','))||[]){
-       const d=Math.sqrt(d2(a,b));if(d>5.5||d<0.01)continue;
-       function record(type,note=''){
-         const agGroup=contactGroup(a),abGroup=contactGroup(b);
-         const key=JSON.stringify([a.r.chain,a.r.seq,b.r.chain,b.r.seq,type,agGroup,abGroup]);
-         if(!best.has(key)||d<best.get(key).d)best.set(key,{a,b,d,type,note,agGroup,abGroup});
-       }
-       if(a.normal&&b.normal){
-         const v=[b.x-a.x,b.y-a.y,b.z-a.z];
-         const angle=Math.acos(Math.min(1,Math.abs(dot3(a.normal,b.normal))))*180/Math.PI;
-         const offsets=[a,b].map(s=>Math.sqrt(Math.max(0,d*d-dot3(v,s.normal)**2)));
-         if((angle<=30||angle>=60)&&Math.min(...offsets)<=2)record('π–π stacking', (angle<=30?'Parallel':'T-shaped')+' · '+angle.toFixed(1)+'° · offset '+Math.min(...offsets).toFixed(2)+' Å');
-       }else{
-         if(a.hyd&&b.hyd&&d<=4)record('Hydrophobic contact');
-         if(a.charge*b.charge===-1&&d<=4)record('Salt bridge');
-         if(d<=3.5&&(a.donor&&b.acceptor||a.acceptor&&b.donor))record('Hydrogen bond',a.donor&&b.acceptor&&a.acceptor&&b.donor?'Either donor assignment':a.donor&&b.acceptor?'Antigen donor':'Antibody donor');
-       }
-     }
-   }
- }
- return [...best.values()].sort((a,b)=>a.d-b.d);
-}
 
-function nearestCA(r,agAtoms){let best=Infinity,atom=null;for(const a of agAtoms){const q=d2(r.ca,a);if(q<best){best=q;atom=a}}return {d:Math.sqrt(best),atom}}
-function calDistance(r,agResidues,agAtoms){let closest={d:Infinity,atom:null},pos={d:Infinity,atom:null},neg={d:Infinity,atom:null},hyd={d:Infinity,atom:null},arom={d:Infinity,atom:null};for(const a of agAtoms){const d=Math.sqrt(d2(r.ca,a));if(d<closest.d)closest={d,atom:a};let slot=null;
- if(POS.has(a.aa)&&((a.aa==='K'&&a.atom==='NZ')||(a.aa==='R'&&['NE','NH1','NH2'].includes(a.atom))))slot=pos;
- else if(NEG.has(a.aa)&&['OD1','OD2','OE1','OE2'].includes(a.atom))slot=neg;
- else if(HYDRO.has(a.aa)&&a.elem==='C'&&!['CA','C'].includes(a.atom))slot=hyd;
- if(slot&&d<slot.d){slot.d=d;slot.atom=a}
- if(AROM.has(a.aa)&&a.elem==='C'&&!['CA','C','CB'].includes(a.atom)&&d<arom.d){arom.d=d;arom.atom=a}
- }
- let cnt=0,minSide=Infinity;for(const aa of r.atoms){if(['N','CA','C','O','OXT'].includes(aa.atom))continue;for(const bb of agAtoms){const z=d2(aa,bb);if(z<=25)cnt++;if(z<minSide)minSide=z;}}
- let facing=null;if(r.cb&&closest.atom){const ax=r.cb.x-r.ca.x,ay=r.cb.y-r.ca.y,az=r.cb.z-r.ca.z,bx=closest.atom.x-r.ca.x,by=closest.atom.y-r.ca.y,bz=closest.atom.z-r.ca.z;const denom=Math.hypot(ax,ay,az)*Math.hypot(bx,by,bz);if(denom>0)facing=(ax*bx+ay*by+az*bz)/denom}
- return {r,closest,pos,neg,hyd,arom,sidePairs:cnt,minSide:Math.sqrt(minSide),facing};}
-function siteScore(o){let s=24+Math.max(0,10-o.closest.d)*2.1;const pos=o.pos.d<9?Math.max(0,18-(o.pos.d-3)*2.3):0;const hyd=o.hyd.d<9?Math.max(0,17-(o.hyd.d-3)*2.2):0;const neg=o.neg.d<8?Math.max(0,17-(o.neg.d-3)*2.4):0;
- s+=Math.max(pos,hyd)*1.06+Math.min(pos,hyd)*.25;s-=neg;if(o.facing!==null)s+=o.facing>.2?6:o.facing<-.3?-7:0;
- const aa=o.r.aa;if(aa==='G'||aa==='P')s-=18;else if(['D','E','K','R'].includes(aa))s-=12;else if(AROM.has(aa))s-=5;
- if(o.arom.d<5.5)s-=3; // cation-pi may stabilize acid
- return Math.max(0,Math.min(100,Math.round(s)))}
-function classify(o){const h=o.hyd.d<=8,p=o.pos.d<=8,n=o.neg.d<=7;let mech='Structural screening';if(h&&p)mech='Hydrophobic and positively charged environment';else if(p)mech='His⁺ electrostatic repulsion';else if(h)mech='His⁺ burial penalty';else if(o.arom.d<=8)mech='Aromatic packing';return{mech,cls:h&&p?'mixed':p?'pos':h?'hyd':'',risk:[n?'Possible His⁺ stabilization by nearby Asp/Glu':null,o.arom.d<=5.5?'Possible cation–π interaction':null,['G','P'].includes(o.r.aa)?'Potential backbone or loop sensitivity':null,['D','E'].includes(o.r.aa)?'Loss of an acidic group':null,['K','R'].includes(o.r.aa)?'Loss of a positive charge':null,AROM.has(o.r.aa)?'Possible loss of aromatic packing':null,o.facing!==null&&o.facing<-.3?'Cβ points away from the antigen':null].filter(Boolean)}}
 // Restricted, non-executing pickle reader. Unknown opcodes stop parsing.
 function unpickle(bytes){let p=0,st=[],memo=new Map(),mark=Symbol(),dv=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),dec=new TextDecoder(),latin=new TextDecoder('latin1');const pop=()=>st.pop(),u8=()=>bytes[p++],u16=()=>{let n=dv.getUint16(p,true);p+=2;return n},u32=()=>{let n=dv.getUint32(p,true);p+=4;return n},i32=()=>{let n=dv.getInt32(p,true);p+=4;return n},u64=()=>{let n=Number(dv.getBigUint64(p,true));p+=8;if(!Number.isSafeInteger(n))throw Error('Oversized pickle field');return n},str=(n,d=dec)=>{if(n>bytes.length-p)throw Error('Truncated pickle');let s=d.decode(bytes.subarray(p,p+n));p+=n;return s},buf=n=>{if(n>bytes.length-p)throw Error('Truncated pickle');let s=bytes.slice(p,p+n);p+=n;return s},line=()=>{let e=bytes.indexOf(10,p);if(e<0)throw Error('Truncated pickle line');return str(e-p+1).slice(0,-1)},items=()=>{let i=st.lastIndexOf(mark);if(i<0)throw Error('Invalid pickle mark');let a=st.splice(i+1);st.pop();return a},dict=()=>Object.create(null),sets=(d,a)=>{for(let i=0;i<a.length;i+=2){if(typeof a[i]==='string'||typeof a[i]==='number')d[a[i]]=a[i+1]}},long=n=>{let a=buf(n),v=0n;for(let i=n-1;i>=0;i--)v=v*256n+BigInt(a[i]);if(n&&a[n-1]&128)v-=1n<<BigInt(8*n);return Number(v)};while(p<bytes.length){let op=u8(),a,b;switch(op){case 0x80:u8();break;case 0x95:u64();break;case 46:return pop();case 40:st.push(mark);break;case 78:st.push(null);break;case 0x88:st.push(true);break;case 0x89:st.push(false);break;case 75:st.push(u8());break;case 77:st.push(u16());break;case 74:st.push(i32());break;case 71:st.push(dv.getFloat64(p,false));p+=8;break;case 70:st.push(Number(line()));break;case 73:a=line();st.push(a==='01'?true:a==='00'?false:Number(a));break;case 76:st.push(Number(line().replace(/L$/,'')));break;case 0x8a:st.push(long(u8()));break;case 0x8b:st.push(long(u32()));break;case 88:st.push(str(u32()));break;case 0x8c:st.push(str(u8()));break;case 0x8d:st.push(str(u64()));break;case 85:st.push(str(u8(),latin));break;case 84:st.push(str(u32(),latin));break;case 86:st.push(line());break;case 83:a=line();st.push(a.slice(1,-1));break;case 66:st.push(buf(u32()));break;case 67:st.push(buf(u8()));break;case 0x8e:case 0x96:st.push(buf(u64()));break;case 93:case 41:case 0x8f:st.push([]);break;case 108:case 116:case 0x91:st.push(items());break;case 0x85:st.push([pop()]);break;case 0x86:b=pop();a=pop();st.push([a,b]);break;case 0x87:{let c=pop();b=pop();a=pop();st.push([a,b,c]);break}case 125:st.push(dict());break;case 100:a=items();b=dict();sets(b,a);st.push(b);break;case 97:a=pop();st.at(-1).push(a);break;case 101:case 0x90:a=items();for(let v of a)st.at(-1).push(v);break;case 115:b=pop();a=pop();sets(st.at(-1),[a,b]);break;case 117:a=items();sets(st.at(-1),a);break;case 113:memo.set(u8(),st.at(-1));break;case 114:memo.set(u32(),st.at(-1));break;case 112:memo.set(Number(line()),st.at(-1));break;case 104:st.push(memo.get(u8()));break;case 106:st.push(memo.get(u32()));break;case 103:st.push(memo.get(Number(line())));break;case 0x94:memo.set(memo.size,st.at(-1));break;case 99:st.push({opaque:line()+'.'+line()});break;case 0x93:b=pop();a=pop();st.push({opaque:a+'.'+b});break;case 82:case 0x81:b=pop();a=pop();st.push({opaque:a?.opaque||'object'});break;case 0x92:pop();pop();pop();st.push({opaque:'object'});break;case 98:pop();break;case 48:pop();break;case 49:items();break;case 50:st.push(st.at(-1));break;default:throw Error('Unsupported PSE pickle opcode 0x'+op.toString(16)+' at '+(p-1));}}throw Error('Missing pickle STOP')}
+
 function prepareModel(raw,name){const chains=new Map();for(const a of raw){if(!AA3[a.res3]||!Number.isFinite(a.x+a.y+a.z)||['H','D'].includes(a.elem))continue;if(!chains.has(a.chain))chains.set(a.chain,new Map());let m=chains.get(a.chain);if(!m.has(a.seq))m.set(a.seq,{chain:a.chain,seq:a.seq,seqN:parseInt(a.seq),res3:a.res3,aa:AA3[a.res3],atoms:[]});let r=m.get(a.seq);if(r.atoms.some(x=>x.atom===a.atom))continue;a.aa=r.aa;r.atoms.push(a);if(a.atom==='CA')r.ca=a;if(a.atom==='CB')r.cb=a;}let cs=[...chains].map(([id,m])=>({id,rs:[...m.values()].filter(r=>r.ca)})).filter(c=>c.rs.length);cs.forEach(c=>c.seq=c.rs.map(r=>r.aa).join(''));if(!cs.length)throw Error('No protein Cα coordinates in '+name);return {name,cs,atoms:cs.reduce((s,c)=>s+c.rs.reduce((n,r)=>n+r.atoms.length,0),0)}}
-async function pseModels(bytes,name){if(bytes[0]===31&&bytes[1]===139||bytes[0]===120){const fmt=bytes[0]===31?'gzip':'deflate';bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer())}const x=unpickle(bytes);if(!Array.isArray(x?.names))throw Error('PSE session has no readable names list');let models=[];for(const obj of x.names){if(!Array.isArray(obj)||obj[4]!==1)continue;const d=obj[5],states=d?.[4],atoms=d?.[7];if(!Array.isArray(states)||!Array.isArray(atoms))continue;states.forEach((s,si)=>{if(!Array.isArray(s)||!Array.isArray(s[2])||!Array.isArray(s[3])||s[2].length!==s[3].length*3)return;let raw=[];for(let i=0;i<s[3].length;i++){let a=atoms[s[3][i]];if(!Array.isArray(a)||typeof a[5]!=='string'||typeof a[6]!=='string')continue;if(a[8]&&!['A','1'].includes(a[8]))continue;raw.push({chain:String(a[1]||'_'),seq:String(a[3]),res3:a[5].toUpperCase(),atom:a[6],elem:String(a[7]||a[6][0]).toUpperCase(),x:s[2][3*i],y:s[2][3*i+1],z:s[2][3*i+2],b:Number(a[14])})}if(raw.length)models.push(prepareModel(raw,obj[0]+(states.length>1?' · state '+(si+1):'')))})}if(!models.length)throw Error('No supported list-based molecule coordinate records. Export PDB/mmCIF from PyMOL as fallback.');return models}
+
+async function pseModels(bytes,name){if(bytes[0]===31&&bytes[1]===139||bytes[0]===120){const fmt=bytes[0]===31?'gzip':'deflate';bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer())}const x=unpickle(bytes);if(!Array.isArray(x?.names))throw Error('PSE session has no readable names list');let models=[];for(const obj of x.names){if(!Array.isArray(obj)||obj[4]!==1)continue;const d=obj[5],states=d?.[4],atoms=d?.[7];if(!Array.isArray(states)||!Array.isArray(atoms))continue;states.forEach((s,si)=>{if(!Array.isArray(s)||!Array.isArray(s[2])||!Array.isArray(s[3])||s[2].length!==s[3].length*3)return;let raw=[];for(let i=0;i<s[3].length;i++){let a=atoms[s[3][i]];if(!Array.isArray(a)||typeof a[5]!=='string'||typeof a[6]!=='string')continue;if(a[8]&&!['A','1'].includes(a[8]))continue;raw.push({chain:String(a[1]||'_'),seq:String(a[3]),res3:a[5].toUpperCase(),atom:a[6],elem:String(a[7]||a[6][0]).toUpperCase(),x:s[2][3*i],y:s[2][3*i+1],z:s[2][3*i+2],b:a[14]==null||a[14]===''?NaN:Number(a[14])})}if(raw.length)models.push(prepareModel(raw,obj[0]+(states.length>1?' · state '+(si+1):'')))})}if(!models.length)throw Error('No supported list-based molecule coordinate records. Export PDB/mmCIF from PyMOL as fallback.');return models}
+
 function pdbModels(s,name){let raw=[],out=[],i=0;function flush(){if(raw.length){out.push(prepareModel(raw,name+(i?' · model '+i:'')));raw=[]}}for(const l of s.split(/\r?\n/)){let rec=l.slice(0,6).trim();if(rec==='MODEL'){flush();i=Number(l.slice(10).trim())||out.length+1;continue}if(rec==='ENDMDL'){flush();continue}if(!['ATOM','HETATM'].includes(rec)||!['','A','1'].includes(l.slice(16,17).trim()))continue;let atom=l.slice(12,16).trim();raw.push({chain:l.slice(21,22).trim()||'_',seq:l.slice(22,27).trim(),res3:l.slice(17,20).trim(),atom,elem:l.slice(76,78).trim()||atom[0],x:parseFloat(l.slice(30,38)),y:parseFloat(l.slice(38,46)),z:parseFloat(l.slice(46,54)),b:parseFloat(l.slice(60,66))})}flush();if(!out.length)throw Error('No PDB atoms');return out}
-// Read a protein atom_site loop. Keep at most one unfinished logical row across lines.
+
 function cifModels(source, name) {
   const lines = source.split(/\r?\n/);
   let line = 0, columns = [];
@@ -171,33 +92,268 @@ function cifModels(source, name) {
   if (!models.size) throw Error('No mmCIF coordinate rows');
   return [...models].map(([id,atoms]) => prepareModel(atoms,name+(models.size>1?' · model '+id:'')));
 }
-let models=[],report=null,active='Overview',highlight=null,agResult=null;const tabs=['Overview','CDR RMSD','Residue shifts','Mutations','Back mutations','VH–VL contacts','Disulfides','Sequences'];const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;const f=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—';const coord=a=>[a.x,a.y,a.z];const point=v=>({x:v[0],y:v[1],z:v[2]});const status=s=>$('status').textContent=s;
-function align(a,b){let n=a.length,m=b.length,w=m+1,dp=new Int32Array((n+1)*w),tr=new Uint8Array(dp.length);for(let i=1;i<=n;i++){dp[i*w]=-3*i;tr[i*w]=1}for(let j=1;j<=m;j++){dp[j]=-3*j;tr[j]=2}for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){let k=i*w+j,v=dp[k-w-1]+(a[i-1]===b[j-1]?3:-1),u=dp[k-w]-3,l=dp[k-1]-3;dp[k]=Math.max(v,u,l);tr[k]=dp[k]===v?0:dp[k]===u?1:2}let out=[];while(n||m){let t=tr[n*w+m];if(t===0)out.push([--n,--m]);else if(t===1)out.push([--n,-1]);else out.push([-1,--m])}return out.reverse()}
+
+let models=[],report=null,active='Overview',highlight=null;
+const tabs=['Overview','CDR RMSD','Residue shifts','Mutations','Back mutations','VH–VL contacts','Disulfides','Sequences'];
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const f=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—';
+const coord=a=>[a.x,a.y,a.z];
+const point=v=>({x:v[0],y:v[1],z:v[2]});
+const status=s=>$('status').textContent=s;
+
+// Gotoh global sequence alignment with affine gap penalties.
+function align(a, b, match = 3, mismatch = -1, open = -8, ext = -1) {
+  const n = a.length, m = b.length, w = m + 1, NEG_INF = -1e9;
+  const M = new Int32Array((n + 1) * w).fill(NEG_INF);
+  const Ix = new Int32Array((n + 1) * w).fill(NEG_INF);
+  const Iy = new Int32Array((n + 1) * w).fill(NEG_INF);
+  const trM = new Uint8Array((n + 1) * w);
+  M[0] = 0;
+  for (let i = 1; i <= n; i++) { Ix[i * w] = open + (i - 1) * ext; trM[i * w] = 1; }
+  for (let j = 1; j <= m; j++) { Iy[j] = open + (j - 1) * ext; trM[j] = 2; }
+
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      const k = i * w + j;
+      Ix[k] = Math.max(M[k - w] + open, Ix[k - w] + ext);
+      Iy[k] = Math.max(M[k - 1] + open, Iy[k - 1] + ext);
+      const sc = a[i - 1] === b[j - 1] ? match : mismatch;
+      const d = Math.max(M[k - w - 1], Ix[k - w - 1], Iy[k - w - 1]) + sc;
+      M[k] = d;
+      const best = Math.max(d, Ix[k], Iy[k]);
+      trM[k] = best === d ? 0 : best === Ix[k] ? 1 : 2;
+    }
+  }
+  let i = n, j = m, out = [];
+  const state = [M[n * w + m], Ix[n * w + m], Iy[n * w + m]];
+  let cur = state.indexOf(Math.max(...state));
+  while (i > 0 || j > 0) {
+    const k = i * w + j;
+    if (i === 0) { out.push([-1, --j]); continue; }
+    if (j === 0) { out.push([--i, -1]); continue; }
+    if (cur === 0) {
+      const prev = Math.max(M[k - w - 1], Ix[k - w - 1], Iy[k - w - 1]);
+      cur = prev === M[k - w - 1] ? 0 : prev === Ix[k - w - 1] ? 1 : 2;
+      out.push([--i, --j]);
+    } else if (cur === 1) {
+      cur = (Ix[k] === Ix[k - w] + ext) ? 1 : 0;
+      out.push([--i, -1]);
+    } else {
+      cur = (Iy[k] === Iy[k - 1] + ext) ? 2 : 0;
+      out.push([-1, --j]);
+    }
+  }
+  return out.reverse();
+}
+
 function chainKind(c){let s=c.seq.slice(0,150);if(/W[GQ]Q?G[TSA]/.test(s.slice(75))||/W[VIL][RQK]Q/.test(s.slice(25,50)))return 'H';if(/[FW]G.G[TSA]/.test(s.slice(75))||/WYQQ|WFQQ|WYLQ/.test(s.slice(25,50)))return 'L';return '?'}
-function guessCDR(c,kind){const s=c.seq,find=(re,a,b)=>{let z=s.slice(a,b).match(re);return z?a+z.index:-1},c1=find(/C/,17,28),c2raw=find(/[YF][YF]C[^\n]{2,32}[FW]G.G/,70,150),c2=c2raw>=0?c2raw+2:find(/C[^\n]{2,32}[FW]G.G/,75,150);if(c1<0||c2<0)return [];let out=[];function add(a,b,n){if(a>=0&&b>=a&&b<s.length)out.push({chain:c.id,a:c.rs[a].seq,b:c.rs[b].seq,name:kind+n})}if(kind==='H'){let w=find(/W[VIL][RQK]Q/,c1+5,c1+30),w2=find(/W[IVL][GSA]/,w+5,w+30),w3=find(/W[AGSV][KQRN]/,w2+6,w2+30),j=find(/WG.G/,c2+3,c2+36);if(w>=0)add(c1+4,w-1,1);if(w2>=0&&w3>=0)add(w2+3,w3-1,2);if(j>=0)add(c2+1,j-1,3)}else{let w=find(/W[YF][QYL]/,c1+5,c1+32),y=find(/[ILV]Y/,w+6,w+24),j=find(/[FW]G.G/,c2+3,c2+35);if(w>=0)add(c1+1,w-1,1);if(y>=0)add(y+2,y+8,2);if(j>=0)add(c2+1,j-1,3)}return out}
-function getModel(id){return models[Number($(id).value)]}function getChain(mid,cid){return getModel(mid)?.cs.find(c=>c.id===$(cid).value)}function options(id,arr,chosen){$(id).replaceChildren(...arr.map(([v,t])=>el('option',{value:v},t)));if(arr.some(a=>String(a[0])===String(chosen)))$(id).value=chosen}
+
+function heavyH2(sequence) {
+  const left = ['WVRQAPGKGLEWVS','WVRQAPGQGLEWMG','WIRQPPGKGLEWIG','WVRQMPGKGLDWIG','WVRQSPGKGLEWLG'];
+  const right = ['GRFTISRDNAKNSLYL','GRVTMTRDTSISTAYM','DRVTISRDTSKNQFSL','GQVTMSVDKSITTAYL','SRLSINKDNSKSQVFF'];
+  function candidates(patterns, low, high, minMatches) {
+    const hits = [];
+    for (let pos = low; pos <= Math.min(high, sequence.length-patterns[0].length); pos++) {
+      const scores = patterns.map(pattern => Array.from(pattern).reduce(
+        (score, aa, j) => score + Number(sequence[pos+j] === aa), 0));
+      const score = Math.max(...scores);
+      if (score >= minMatches) hits.push({pos,score});
+    }
+    return hits;
+  }
+  const starts = candidates(left, 17, 60, 7);
+  const ends = candidates(right, 40, 105, 6);
+  const pairs = [];
+  for (const start of starts) {
+    for (const end of ends) {
+      const first = start.pos + left[0].length;
+      const length = end.pos - first + 1;
+      if (length >= 5 && length <= 32)
+        pairs.push({first,last:end.pos,score:start.score+end.score});
+    }
+  }
+  pairs.sort((a,b)=>b.score-a.score);
+  if (!pairs.length || (pairs[1] && pairs[1].score === pairs[0].score)) return null;
+  return pairs[0];
+}
+
+function guessCDR(c,kind){const s=c.seq,find=(re,a,b)=>{let z=s.slice(a,b).match(re);return z?a+z.index:-1},c1=find(/C/,17,28),c2raw=find(/[YF][YF]C[^\n]{2,32}[FW]G.G/,70,150),c2=c2raw>=0?c2raw+2:find(/C[^\n]{2,32}[FW]G.G/,75,150);let out=[];function add(a,b,n){if(a>=0&&b>=a&&b<s.length)out.push({chain:c.id,a:c.rs[a].seq,b:c.rs[b].seq,name:kind+n})}if(kind==='H'){const h2=heavyH2(s);if(h2)add(h2.first,h2.last,2)}if(c1<0||c2<0)return out;if(kind==='H'){let w=find(/W[VIL][RQK]Q/,c1+5,c1+30),j=find(/WG.G/,c2+3,c2+36);if(w>=0)add(c1+4,w-1,1);if(j>=0)add(c2+1,j-1,3)}else{let w=find(/W[YF][QYL]/,c1+5,c1+32),y=find(/[ILV]Y/,w+6,w+24),j=find(/[FW]G.G/,c2+3,c2+35);if(w>=0)add(c1+1,w-1,1);if(y>=0)add(y+2,y+8,2);if(j>=0)add(c2+1,j-1,3)}return out.sort((a,b)=>a.name.localeCompare(b.name))}
+
+function getModel(id){return models[Number($(id).value)]}
+function getChain(mid,cid){return getModel(mid)?.cs.find(c=>c.id===$(cid).value)}
+function options(id,arr,chosen){$(id).replaceChildren(...arr.map(([v,t])=>el('option',{value:v},t)));if(arr.some(a=>String(a[0])===String(chosen)))$(id).value=chosen}
 function chooseChain(m,kind,exclude){return m?.cs.find(c=>chainKind(c)===kind&&c.id!==exclude)?.id||m?.cs.find(c=>c.id!==exclude&&c.rs.length>=75)?.id||m?.cs.find(c=>c.id!==exclude)?.id||''}
-function assign(){for(const [mid,h,l] of [['ref','rh','rl'],['mob','mh','ml']]){let m=getModel(mid);if(!m)continue;let opts=m.cs.map(c=>[c.id,`${c.id} · ${c.rs.length} aa · ${chainKind(c)}`]);let vh=chooseChain(m,'H'),vl=chooseChain(m,'L',vh);options(h,opts,vh);options(l,opts,vl)}autoRanges()}
-function autoRanges(){let h=getChain('ref','rh'),l=getChain('ref','rl');$('ranges').value=[...(h?guessCDR(h,'H'):[]),...(l?guessCDR(l,'L'):[])].map(r=>`${r.chain}:${r.a}-${r.b}=${r.name}`).join('; ')}
-function sync(){let opts=models.map((m,i)=>[i,`${m.name} · ${m.source||''} (${m.cs.length} chains)`]);let ref=models.findIndex(m=>!/(humanized|hu\d|\bhu\b)/i.test(m.name)),mob=models.findIndex(m=>/(humanized|hu\d|\bhu\b)/i.test(m.name));if(ref<0)ref=0;if(mob<0||mob===ref)mob=models.length>1?(ref===0?1:0):0;options('ref',opts,ref);options('mob',opts,mob);options('agmodel',opts,ref);assign();setAg();$('analyze').disabled=models.length<2;$('agrun').disabled=!models.length;if(models.length>=2)run();else status('Loaded one model. Add a comparison structure or analyze its antigen interface.');}
+function assign(){for(const [mid,h,l] of [['ref','rh','rl'],['mob','mh','ml']]){let m=getModel(mid);if(!m)continue;let opts=m.cs.map(c=>[c.id,`${c.id} · ${c.rs.length} aa · ${chainKind(c)}`]);let vh=chooseChain(m,'H'),vl=chooseChain(m,'L',vh);options(h,opts,vh);options(l,opts,vl)}return autoRanges()}
+
+let engineRequest;
+function numberingEngine() {
+  if (engineRequest) return engineRequest;
+  engineRequest = (async () => {
+    const base = new URL('https://cdn.jsdelivr.net/npm/immunum@2.1.0/');
+    let cache = null;
+    try { if ('caches' in window) cache = await caches.open('immunum-v2.1.0'); } catch {}
+    async function asset(path) {
+      const url = new URL(path, base);
+      if (!url.href.startsWith(base.href)) throw Error('Unexpected engine path.');
+      if (cache) {
+        try {
+          const hit = await cache.match(url.href);
+          if (hit) return hit;
+        } catch {}
+      }
+      const response = await fetch(url, {credentials:'omit',referrerPolicy:'no-referrer'});
+      if (!response.ok) throw Error('Engine download failed (' + response.status + ').');
+      if (cache) { try { await cache.put(url.href, response.clone()); } catch {} }
+      return response;
+    }
+    const pkg = await (await asset('package.json')).json();
+    const entry = pkg.main || 'immunum.js';
+    const js = await (await asset(entry)).text();
+    const wasm = js.match(/["']([^"']+\.wasm)["']/)?.[1] || 'immunum_bg.wasm';
+    const binary = new Uint8Array(await (await asset(new URL(wasm,new URL(entry,base)))).arrayBuffer());
+    const module = {exports:{}};
+    function requireEngine(name) {
+      switch (name.replace(/^node:/,'')) {
+        case 'fs': return {readFileSync:()=>binary};
+        case 'path': return {join:(...x)=>x.join('/'),resolve:(...x)=>x.join('/'),dirname:()=>'.'};
+        case 'util': return {TextEncoder,TextDecoder};
+        default: throw Error('Unsupported engine import: '+name);
+      }
+    }
+    module.require=requireEngine;
+    new Function('module','exports','require','__dirname','__filename',js)(module,module.exports,requireEngine,'.',entry);
+    return module.exports;
+  })().catch(error=>{engineRequest=null;throw error});
+  return engineRequest;
+}
+
+function numberedIndices(api, chain, role, scheme) {
+  const annotator = new api.Annotator(['ig'], scheme);
+  let result;
+  try { result = annotator.number(chain.seq); } finally { annotator.free(); }
+  if (result.error || !result.numbering) throw Error(result.error || 'Numbering failed.');
+  if (!(role==='H' ? result.chain==='H' : ['K','L'].includes(result.chain)))
+    throw Error('Check the selected '+role+' chain ('+chain.id+').');
+  const spans=api.regionsFor(scheme,result.chain);
+  const loops=[[],[],[]];
+  const regMap=new Map();
+  let index=result.queryStart;
+  for(const [position,aa] of result.numbering) {
+    if(aa==='-') continue;
+    if(aa!==chain.seq[index]) throw Error('Sequence and numbering disagree on chain '+chain.id);
+    const n=parseInt(position,10);
+    for(let loop=0;loop<3;loop++){
+      const [start,end]=spans['cdr'+(loop+1)];
+      if(n>=start && n<=end) {
+        loops[loop].push(index);
+        regMap.set(index, role+(loop+1));
+      }
+    }
+    index++;
+  }
+  if(index-1!==result.queryEnd || loops.some(loop=>!loop.length))
+    throw Error('Incomplete numbered CDRs on chain '+chain.id+'.');
+  return { loops, regMap };
+}
+
+function numberedRanges(api, chain, role, scheme) {
+  const { loops } = numberedIndices(api, chain, role, scheme);
+  return loops.map((loop,i)=>({chain:chain.id,a:chain.rs[loop[0]].seq,b:chain.rs[loop[loop.length-1]].seq,name:role+(i+1)}));
+}
+
+let rangeRequest=0;
+async function autoRanges() {
+  const request=++rangeRequest; $('ranges').readOnly=$('scheme').value!=='manual';
+  const h=getChain('ref','rh'), l=getChain('ref','rl'), scheme=$('scheme').value;
+  $('ranges').value='';
+  $('number-note').textContent='';
+  if (!h || !l) return false;
+  try {
+    let ranges;
+    if(scheme==='manual') ranges=[...guessCDR(h,'H'),...guessCDR(l,'L')];
+    else {
+      $('number-note').textContent='Loading numbering engine…';
+      const api=await numberingEngine();
+      if(request!==rangeRequest) return false;
+      ranges=[...numberedRanges(api,h,'H',scheme),...numberedRanges(api,l,'L',scheme)];
+    }
+    $('ranges').value=ranges.map(r=>r.chain+':'+r.a+'-'+r.b+'='+r.name).join('; ');
+    $('number-note').textContent='';
+    return true;
+  } catch(error) {
+    if(request===rangeRequest) $('number-note').textContent='Numbering failed: '+(error.message||error)+'. Check connectivity and chain assignment, then select Auto-detect CDRs. For offline analysis select Manual / approximate.';
+    return false;
+  }
+}
+
+async function sync(){let opts=models.map((m,i)=>[i,`${m.name} · ${m.source||''} (${m.cs.length} chains)`]);let ref=models.findIndex(m=>!/(humanized|hu\d|\bhu\b)/i.test(m.name)),mob=models.findIndex(m=>/(humanized|hu\d|\bhu\b)/i.test(m.name));if(ref<0)ref=0;if(mob<0||mob===ref)mob=models.length>1?(ref===0?1:0):0;options('ref',opts,ref);options('mob',opts,mob);const ready=assign();$('analyze').disabled=models.length<2;if(models.length>=2){if(await ready)await run()}else status('Loaded one model. Add a comparison structure.');}
+
 function regionsFor(c){let out=new Map();for(let part of $('ranges').value.split(/[;\n]+/)){let m=part.trim().match(/^([^:]+):(-?\d+[A-Za-z]?)-(-?\d+[A-Za-z]?)\s*=\s*(?:CDR-)?([HL][123])$/i);if(!part.trim())continue;if(!m||![$('rh').value,$('rl').value].includes(m[1]))throw Error('Invalid CDR specification: '+part);if(m[1]!==c.id)continue;if(m[4][0].toUpperCase()!==(c.id===$('rh').value?'H':'L'))throw Error('CDR domain mismatch: '+part);let a=c.rs.findIndex(r=>r.seq===m[2]),b=c.rs.findIndex(r=>r.seq===m[3]);if(a<0||b<a)throw Error('Invalid CDR range '+part);for(let i=a;i<=b;i++){if(out.has(i))throw Error('Overlapping CDR ranges: '+part);out.set(i,m[4].toUpperCase())}}return out}
+
 // Horn quaternion fit, symmetric 4x4 Jacobi diagonalization.
 function fit(pairs){if(pairs.length<3)throw Error('At least three matched Cα required for fit');let A=pairs.map(p=>coord(p.a.ca)),B=pairs.map(p=>coord(p.b.ca)),ca=[0,1,2].map(k=>mean(A.map(x=>x[k]))),cb=[0,1,2].map(k=>mean(B.map(x=>x[k]))),S=Array.from({length:3},()=>[0,0,0]);for(let i=0;i<A.length;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++)S[j][k]+=(B[i][j]-cb[j])*(A[i][k]-ca[k]);let [[xx,xy,xz],[yx,yy,yz],[zx,zy,zz]]=S;let N=[[xx+yy+zz,yz-zy,zx-xz,xy-yx],[yz-zy,xx-yy-zz,xy+yx,zx+xz],[zx-xz,xy+yx,-xx+yy-zz,yz+zy],[xy-yx,zx+xz,yz+zy,-xx-yy+zz]],V=Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>+(i===j)));for(let step=0;step<80;step++){let p=0,q=1;for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(Math.abs(N[i][j])>Math.abs(N[p][q])){p=i;q=j}if(Math.abs(N[p][q])<1e-10)break;let t=.5*Math.atan2(2*N[p][q],N[q][q]-N[p][p]),c=Math.cos(t),s=Math.sin(t);for(let k=0;k<4;k++){let a=N[k][p],b=N[k][q];N[k][p]=c*a-s*b;N[k][q]=s*a+c*b}for(let k=0;k<4;k++){let a=N[p][k],b=N[q][k];N[p][k]=c*a-s*b;N[q][k]=s*a+c*b;let x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}}let k=[0,1,2,3].reduce((a,b)=>N[a][a]>N[b][b]?a:b),[w,x,y,z]=V.map(v=>v[k]);let R=[[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]];return {R,apply:a=>point(R.map((r,j)=>r.reduce((v,c,k)=>v+c*(coord(a)[k]-cb[k]),ca[j])))}}
+
 function nearest(a,b){let d=Infinity,aa='',bb='';for(let x of a.atoms)for(let y of b.atoms){let z=d2(x,y);if(z<d){d=z;aa=x.atom;bb=y.atom}}return {d:Math.sqrt(d),aa,bb}}
-function contacts(a,b,cut){let rows=[],pairs=0;for(let x of a)for(let y of b){let n=0,min=Infinity;for(let i of x.atoms)for(let j of y.atoms){let d=d2(i,j);if(d<=cut*cut){n++;min=Math.min(min,d)}}if(n){pairs+=n;rows.push([label(x),label(y),x.aa,y.aa,n,f(Math.sqrt(min),3)])}}return{rows,pairs}}
-const label=r=>r?`${r.chain}:${r.res3}${r.seq}`:'—';const short=r=>r?`${r.aa}${r.seq}`:'—';
+function contacts(a,b,cut){let rows=[],pairs=0,setA=new Set(),setB=new Set();for(let x of a)for(let y of b){let n=0,min=Infinity;for(let i of x.atoms)for(let j of y.atoms){let d=d2(i,j);if(d<=cut*cut){n++;min=Math.min(min,d)}}if(n){pairs+=n;setA.add(label(x));setB.add(label(y));rows.push([label(x),label(y),x.aa,y.aa,n,f(Math.sqrt(min),3)])}}return{rows,pairs,setA,setB}}
+const label=r=>r?`${r.chain}:${r.res3}${r.seq}`:'—';
+const short=r=>r?`${r.aa}${r.seq}`:'—';
+
 function disulfides(rs,model){let c=rs.filter(r=>r.aa==='C').map(r=>[r,r.atoms.find(a=>a.atom==='SG')]).filter(x=>x[1]),out=[];for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){let d=Math.sqrt(d2(c[i][1],c[j][1]));if(d>=1.8&&d<=2.3)out.push([model,label(c[i][0]),label(c[j][0]),f(d,3)])}return out}
-const sphere=Array.from({length:64},(_,i)=>{let z=1-2*(i+.5)/64,r=Math.sqrt(1-z*z),a=i*Math.PI*(3-Math.sqrt(5));return [r*Math.cos(a),r*Math.sin(a),z]});const rad=a=>({C:1.7,N:1.55,O:1.52,S:1.8,P:1.8,SE:1.9}[a.elem]||1.7)+1.4;
-function sasa(rs){let atoms=rs.flatMap(r=>r.atoms.map(a=>({a,r,rad:rad(a)}))),g=new Map(),cell=a=>[a.x,a.y,a.z].map(v=>Math.floor(v/7));for(let o of atoms){let k=cell(o.a).join(',');if(!g.has(k))g.set(k,[]);g.get(k).push(o)}let result=new Map();for(let o of atoms){let [x,y,z]=cell(o.a),near=[];for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++)for(let v of g.get([i,j,k].join(','))||[])if(v!==o&&d2(v.a,o.a)<(v.rad+o.rad)**2)near.push(v);let count=0;for(let u of sphere){let p=point(coord(o.a).map((v,k)=>v+u[k]*o.rad));if(!near.some(v=>d2(v.a,p)<v.rad*v.rad))count++}let area=4*Math.PI*o.rad**2*count/64;result.set(o.r,(result.get(o.r)||0)+area)}return result}
-// Release 1.1.0. Analysis modules consume the same aligned residue pairs as the dashboard.
-const release = '1.1.1';
+
+const sphere=Array.from({length:64},(_,i)=>{let z=1-2*(i+.5)/64,r=Math.sqrt(1-z*z),a=i*Math.PI*(3-Math.sqrt(5));return [r*Math.cos(a),r*Math.sin(a),z]});
+const rad=a=>({C:1.7,N:1.55,O:1.52,S:1.8,P:1.8,SE:1.9}[a.elem]||1.7)+1.4;
+function sasa(rs){let atoms=rs.flatMap(r=>r.atoms.map(a=>({a,r,rad:rad(a)}))),g=new Map(),cell=a=>[a.x,a.y,a.z].map(v=>Math.floor(v/7));for(let o of atoms){let k=cell(o.a).join(',');if(!g.has(k))g.set(k,[]);g.get(k).push(o)}let res=new Map(),total=0,apolar=0;for(let o of atoms){let [x,y,z]=cell(o.a),near=[];for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(let k=z-1;k<=z+1;k++)for(let v of g.get([i,j,k].join(','))||[])if(v!==o&&d2(v.a,o.a)<(v.rad+o.rad)**2)near.push(v);let count=0;for(let u of sphere){let p=point(coord(o.a).map((v,k)=>v+u[k]*o.rad));if(!near.some(v=>d2(v.a,p)<v.rad*v.rad))count++}let area=4*Math.PI*o.rad**2*count/64;res.set(o.r,(res.get(o.r)||0)+area);total+=area;if(['C','S'].includes(o.a.elem))apolar+=area}return {res,total,apolar}}
+
+// Biophysical interaction helpers for root-cause attribution
+function sidechainCenter(r){
+  const sc=r.atoms.filter(a=>!BACKBONE.has(a.atom));
+  if(!sc.length)return r.ca;
+  return {x:mean(sc.map(a=>a.x)),y:mean(sc.map(a=>a.y)),z:mean(sc.map(a=>a.z))};
+}
+
+function isDonor(r,a){return (a.atom==='N'&&r.res3!=='PRO')||(DONORS[r.res3]?.includes(a.atom)||false)}
+function isAcceptor(r,a){return a.atom==='O'||a.atom==='OXT'||(ACCEPTORS[r.res3]?.includes(a.atom)||false)}
+
+function hasPolarContact(r1,r2){
+  for(const a of r1.atoms)for(const b of r2.atoms){
+    const d=Math.sqrt(d2(a,b));
+    if(d<=3.5 && ((isDonor(r1,a)&&isAcceptor(r2,b))||(isAcceptor(r1,a)&&isDonor(r2,b))))return true;
+    if(d<=4.0 && ((POS.has(r1.aa)&&NEG.has(r2.aa))||(NEG.has(r1.aa)&&POS.has(r2.aa))) && !BACKBONE.has(a.atom) && !BACKBONE.has(b.atom))return true;
+  }
+  return false;
+}
+
+function hasAromContact(r1,r2){
+  if(!AROM.has(r1.aa)||!AROM.has(r2.aa))return false;
+  for(const a of r1.atoms){
+    if(BACKBONE.has(a.atom)||a.atom==='CB')continue;
+    for(const b of r2.atoms){
+      if(BACKBONE.has(b.atom)||b.atom==='CB')continue;
+      if(d2(a,b)<=4.5*4.5)return true;
+    }
+  }
+  return false;
+}
+
+function cbFlipAngle(o, T) {
+  if (!o.a.cb || !o.b.cb) return NaN;
+  const va = [o.a.cb.x - o.a.ca.x, o.a.cb.y - o.a.ca.y, o.a.cb.z - o.a.ca.z];
+  const cbB = T.apply(o.b.cb), caB = T.apply(o.b.ca);
+  const vb = [cbB.x - caB.x, cbB.y - caB.y, cbB.z - caB.z];
+  const la = Math.hypot(...va), lb = Math.hypot(...vb);
+  if (la < 1e-6 || lb < 1e-6) return NaN;
+  const cos = Math.max(-1, Math.min(1, (va[0]*vb[0] + va[1]*vb[1] + va[2]*vb[2]) / (la * lb)));
+  return Math.acos(cos) * 180 / Math.PI;
+}
+
+const release = '1.3.0';
 function pymolScript() {
   const lines=['# Antibody Structure Analyzer '+release,'# Run in the directory containing the exported Aligned_antibody_models.pdb.',
     'load Aligned_antibody_models.pdb, asa_aligned','create asa_ref, asa_aligned, 1, 1',
     'create asa_hu, asa_aligned, 2, 1','disable asa_aligned','show cartoon, asa_ref or asa_hu',
     'color marine, asa_ref','color orange, asa_hu'];
-  for(const kind of ['H','L']) for(const [model,side] of [['asa_ref','a'],['asa_hu','b']]) {
-    const ids=report.pairs.filter(p=>p.kind===kind && p.region!=='FR').map(p=>p[side].seq);
+  for(const kind of ['H','L']) for(const [model,side,regKey] of [['asa_ref','a','rA'],['asa_hu','b','rB']]) {
+    const ids=report.all.filter(p=>p.kind===kind && p[side] && p[regKey] && p[regKey]!=='FR' && p[regKey]!=='Insertion').map(p=>p[side].seq);
     if(ids.length && ids.every(s=>/^-?\d+[A-Za-z]?$/.test(s))) {
       const selection=model+'_'+kind+'_CDR';
       lines.push('select '+selection+', '+model+' and chain '+kind+' and resi '+ids.map(s=>s.replace(/^-/,'\\-')).join('+'),
@@ -207,6 +363,7 @@ function pymolScript() {
   lines.push('orient asa_ref or asa_hu');
   return lines.join('\n')+'\n';
 }
+
 function invalidateComparison() {
   if (!report) return;
   report=null;highlight=null;
@@ -215,35 +372,480 @@ function invalidateComparison() {
   status('Settings changed. Run Analyze structures to update the results.');
 }
 
-function table(headers,rows){return{headers,rows}}function run(){try{if(getModel('ref')===getModel('mob'))throw Error('Choose two different model objects');let rh=getChain('ref','rh'),rl=getChain('ref','rl'),mh=getChain('mob','mh'),ml=getChain('mob','ml');if(!rh||!rl||!mh||!ml||rh===rl||mh===ml)throw Error('Select distinct VH and VL chains for both models');let pairs=[],all=[],map={};for(let [kind,a,b] of [['H',rh,mh],['L',rl,ml]]){let reg=regionsFor(a);let al=align(a.seq,b.seq);for(let [i,j] of al){let o={kind,a:a.rs[i],b:b.rs[j],region:i>=0?reg.get(i)||'FR':'Insertion',i,j};all.push(o);if(o.a&&o.b)pairs.push(o)}map[kind]={a,b,al,reg}}let mode=$('fit').value,fitPairs=pairs.filter(p=>mode==='all'||p.region==='FR'&&(mode==='framework'||p.kind===(mode==='vh'?'H':'L')));let T=fit(fitPairs);for(let o of pairs)o.shift=Math.sqrt(d2(o.a.ca,T.apply(o.b.ca)));let rms=p=>Math.sqrt(mean(p.map(x=>x.shift*x.shift))),conf=$('conf').checked;let cut=Number($('cut').value),fwcut=Number($('fwcut').value);if(!(cut>=2&&cut<=8&&fwcut>=2&&fwcut<=12))throw Error('Cutoffs out of range');let cdr=['H1','H2','H3','L1','L2','L3'].map(n=>{let p=pairs.filter(x=>x.region===n);return [n,p.length,f(rms(p),3),f(mean(p.map(o=>o.a.ca.b))),f(mean(p.map(o=>o.b.ca.b))),p.map(o=>o.a.aa).join(''),p.map(o=>o.b.aa).join('')]});let mut=all.filter(o=>!o.a||!o.b||o.a.aa!==o.b.aa),fw=[];for(let o of mut.filter(o=>o.region==='FR'&&o.a&&o.b)){let a=pairs.filter(p=>p.region!=='FR'),n1={d:Infinity},n2={d:Infinity};for(let p of a){let x=nearest(o.a,p.a),y=nearest(o.b,p.b);if(x.d<n1.d)n1={...x,p};if(y.d<n2.d)n2={...y,p}}if(Math.min(n1.d,n2.d)<=fwcut)fw.push({o,n1,n2,dist:Math.min(n1.d,n2.d)})}fw.sort((a,b)=>a.dist-b.dist);let rc=contacts(rh.rs,rl.rs,cut),mc=contacts(mh.rs,ml.rs,cut);let refS=sasa([...rh.rs,...rl.rs]),mobS=sasa([...mh.rs,...ml.rs]),rhS=sasa(rh.rs),rlS=sasa(rl.rs),mhS=sasa(mh.rs),mlS=sasa(ml.rs);let sum=m=>[...m.values()].reduce((a,b)=>a+b,0),bsaR=sum(rhS)+sum(rlS)-sum(refS),bsaM=sum(mhS)+sum(mlS)-sum(mobS);let angle=NaN;try{let H=fit(pairs.filter(p=>p.kind==='H'&&p.region==='FR')).R,L=fit(pairs.filter(p=>p.kind==='L'&&p.region==='FR')).R;let tr=H.flat().reduce((s,x,i)=>s+x*L.flat()[i],0);angle=Math.acos(Math.max(-1,Math.min(1,(tr-1)/2)))*180/Math.PI}catch{}let changes=mut.filter(o=>o.a&&o.b).length,ins=mut.filter(o=>!o.a).length,del=mut.filter(o=>!o.b).length;let bf=conf?'pLDDT (assumed)':'Cα B-factor';let tables={};tables['Overview']=table(['Metric','Reference','Comparison / result'],[['Model',getModel('ref').name,getModel('mob').name],['VH residues',rh.rs.length,mh.rs.length],['VL residues',rl.rs.length,ml.rs.length],['Heavy atoms',[rh,rl].flatMap(c=>c.rs).reduce((n,r)=>n+r.atoms.length,0),[mh,ml].flatMap(c=>c.rs).reduce((n,r)=>n+r.atoms.length,0)],['VH mean '+bf,f(mean(rh.rs.map(r=>r.ca.b))),f(mean(mh.rs.map(r=>r.ca.b)))],['VL mean '+bf,f(mean(rl.rs.map(r=>r.ca.b))),f(mean(ml.rs.map(r=>r.ca.b)))],['Matched Cα / fit Cα',pairs.length,fitPairs.length],['Overall / fit RMSD (Å)',f(rms(pairs),3),f(rms(fitPairs),3)],['Substitutions / insertions / deletions',changes,`${ins} / ${del}`],['VH–VL atom contacts',rc.pairs,mc.pairs],['VH–VL residue contacts',rc.rows.length,mc.rows.length],['VH–VL buried SASA total (Å²)',f(bsaR,1),f(bsaM,1)],['SASA on hydrophobic residue types (Å²)',f([...refS].filter(([r])=>HYDRO.has(r.aa)).reduce((s,[r,a])=>s+a,0),1),f([...mobS].filter(([r])=>HYDRO.has(r.aa)).reduce((s,[r,a])=>s+a,0),1)],['Relative VH–VL rotation change (deg)','—',f(angle,2)]]);tables['CDR RMSD']=table(['Region','Matched residues','RMSD (Å)','Ref '+bf,'Comp '+bf,'Ref sequence','Comp sequence'],cdr);tables['Residue shifts']=table(['Region','Ref residue','Ref 1-letter','Comp residue','Comp 1-letter','Cα shift (Å)','Ref '+bf,'Comp '+bf], [...pairs].sort((a,b)=>b.shift-a.shift).map(o=>[o.region,label(o.a),o.a.aa,label(o.b),o.b.aa,f(o.shift,3),f(o.a.ca.b),f(o.b.ca.b)]));tables['Mutations']=table(['Domain','Region','Ref residue','Ref 1-letter','Comp residue','Comp 1-letter','Change','Cα shift (Å)'],mut.map(o=>[o.kind,o.region,label(o.a),o.a?.aa||'—',label(o.b),o.b?.aa||'—',o.a&&o.b?`${o.a.aa}${o.a.seq}→${o.b.aa}${o.b.seq}`:o.a?'Deletion':'Insertion',f(o.shift,3)]));tables['Back mutations']=table(['Domain','Back mutation (comp ID)','Ref residue','Comp residue','Nearest ref CDR','Ref distance (Å)','Nearest comp CDR','Comp distance (Å)','Ref atoms','Comp atoms'],fw.map(({o,n1,n2})=>[o.kind,`${o.b.aa}${o.b.seq}${o.a.aa}`,label(o.a),label(o.b),`${n1.p?.region||''} ${label(n1.p?.a)}`,f(n1.d,3),`${n2.p?.region||''} ${label(n2.p?.b)}`,f(n2.d,3),`${n1.aa||''}–${n1.bb||''}`,`${n2.aa||''}–${n2.bb||''}`]));tables['VH–VL contacts']=table(['Model','VH residue','VL residue','VH 1-letter','VL 1-letter','Atom pairs','Minimum (Å)'],[...rc.rows.map(r=>['Reference',...r]),...mc.rows.map(r=>['Comparison',...r])]);tables['Disulfides']=table(['Model','Cys 1','Cys 2','Sγ distance (Å)'],[...disulfides([...rh.rs,...rl.rs],'Reference'),...disulfides([...mh.rs,...ml.rs],'Comparison')]);tables['Sequences']=table(['Model','Domain','Chain','Sequence'],[['Reference','VH',rh.id,rh.seq],['Reference','VL',rl.id,rl.seq],['Comparison','VH',mh.id,mh.seq],['Comparison','VL',ml.id,ml.seq]]);report={tables,T,pairs,all,map,rh,rl,mh,ml,cdr,metrics:[['Overall Cα RMSD',f(rms(pairs),3)+' Å',`${pairs.length} matched residues`],['Sequence changes',changes,`${ins} insertions · ${del} deletions`],['Back mutation candidates',fw.length,`Within ${fwcut} Å of CDR`],['VH–VL contacts',`${rc.rows.length} → ${mc.rows.length}`,`Residue pairs · ${cut} Å`]]};highlight=null;render();draw();$('viewer-empty').style.display='none';for(let id of ['csv','allcsv','pdb','pml','fasta'])$(id).disabled=false;status('Analysis completed. Verify CDR ranges and chain roles. '+(cdr.some(r=>r[1]===0)?'Warning: one or more CDRs were not detected.':''))}catch(e){report=null;for(let id of ['csv','allcsv','pdb','pml','fasta'])$(id).disabled=true;$('viewer-empty').style.display='grid';render();draw();status('Analysis failed: '+e.message);console.error(e)}}
-function makeTable(t,click){let wrap=el('div',{class:'table-wrap'}),tb=el('table',{class:'compact'}),head=el('thead'),tr=el('tr');t.headers.forEach(x=>tr.append(el('th',{},x)));head.append(tr);tb.append(head);let body=el('tbody');for(let row of t.rows){let r=el('tr');row.forEach(x=>r.append(el('td',{},String(x))));if(click)r.onclick=()=>click(row);body.append(r)}if(!t.rows.length){let r=el('tr');r.append(el('td',{colspan:t.headers.length},'No matching records'));body.append(r)}tb.append(body);wrap.append(tb);return wrap}
-function render(){ $('tabs').replaceChildren(...tabs.map(t=>{let b=el('button',{class:'tab'+(active===t?' active':'')},t);b.onclick=()=>{active=t;render()};return b}));let dst=$('report');dst.replaceChildren();dst.className=report?'':'empty';$('stats').replaceChildren(...(report?.metrics||[['Overall Cα RMSD','—',''],['Sequence changes','—',''],['Back mutation candidates','—',''],['VH–VL contacts','—','']]).map(([k,v,s])=>{let d=el('div',{class:'stat'});d.append(el('div',{class:'stat-k'},k),el('div',{class:'stat-v'},v),el('div',{class:'stat-desc'},s));return d}));if(!report){dst.textContent='No results yet.';return}if(active==='Overview'||active==='CDR RMSD'){let b=el('div');let max=Math.max(1,...report.cdr.map(r=>Number(r[2])||0));for(let r of report.cdr){let d=el('div',{class:'barline'}),t=el('div',{class:'track'}),i=el('i');i.style.width=(100*(Number(r[2])||0)/max)+'%';t.append(i);d.append(el('strong',{},'CDR-'+r[0]),t,el('span',{},r[2]+' Å'));b.append(d)}dst.append(b,el('p',{class:'help'},'All loop RMSDs use the selected common superposition. Missing regions show —.'))}if(active==='Sequences'){for(let kind of ['H','L']){let m=report.map[kind],seqA='',seqB='',marks='';for(let [i,j] of m.al){let a=m.a.rs[i]?.aa||'-',b=m.b.rs[j]?.aa||'-';seqA+=a;seqB+=b;marks+=a===b?'|':'*'}let p=el('pre',{class:'sequence'});p.textContent='VH/VL: '+kind+'\n';for(let i=0;i<seqA.length;i+=70)p.textContent+=`WT   ${seqA.slice(i,i+70)}\n     ${marks.slice(i,i+70)}\nHU   ${seqB.slice(i,i+70)}\n\n`;dst.append(p)}}dst.append(makeTable(report.tables[active],row=>{let p=report.pairs.find(p=>row.includes(label(p.a))||row.includes(label(p.b)));if(p){highlight=p;draw()}}));if(active==='Back mutations')dst.append(el('p',{class:'warn'},'Proximity is not evidence of a functional rescue. Candidates are sorted by minimum distance in either model.'))}
-let canvas=$('viewer'),ctx=canvas.getContext('2d'),rx=.35,ry=-.45,zoom=1,drag=null;function draw(){let rect=canvas.getBoundingClientRect(),D=devicePixelRatio||1;canvas.width=rect.width*D;canvas.height=rect.height*D;ctx.setTransform(D,0,0,D,0,0);let W=rect.width,H=rect.height;if(!report)return;let groups=[{c:report.rh,mode:'ref'},{c:report.rl,mode:'ref'},{c:report.mh,mode:'mob'},{c:report.ml,mode:'mob'}].map(g=>({...g,p:g.c.rs.map(r=>({r,p:g.mode==='mob'?report.T.apply(r.ca):r.ca}))}));let pts=groups.flatMap(g=>g.p.map(x=>x.p)),center=point([0,1,2].map(k=>mean(pts.map(p=>coord(p)[k])))),radius=Math.max(1,...pts.map(p=>Math.sqrt(d2(p,center)))),scale=Math.min(W,H)/(2.3*radius)*zoom;function proj(p){let [x,y,z]=coord(p).map((v,k)=>v-coord(center)[k]);let a=x*Math.cos(ry)+z*Math.sin(ry),b=z*Math.cos(ry)-x*Math.sin(ry);return {x:W/2+a*scale,y:H/2-(y*Math.cos(rx)-b*Math.sin(rx))*scale}}for(let g of groups){if($('viewmode').value!=='both'&&$('viewmode').value!==g.mode)continue;let col=g.mode==='ref'?'#397db4':'#df8a40';ctx.strokeStyle=col;ctx.globalAlpha=.76;ctx.lineWidth=2;ctx.beginPath();for(let i=1;i<g.p.length;i++){if(d2(g.p[i-1].p,g.p[i].p)>25)continue;let a=proj(g.p[i-1].p),b=proj(g.p[i].p);ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}ctx.stroke();ctx.globalAlpha=1;for(let o of g.p){let p=proj(o.p),hit=highlight&&(o.r===highlight.a||o.r===highlight.b);ctx.fillStyle=hit?'#bb5547':col;ctx.beginPath();ctx.arc(p.x,p.y,hit?6:1.8,0,2*Math.PI);ctx.fill();if(hit){ctx.font='bold 12px monospace';ctx.fillText(label(o.r),p.x+8,p.y-8)}}}}canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.009;rx+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.3,Math.min(5,zoom*(e.deltaY>0?.9:1.1)));draw()},{passive:false});new ResizeObserver(draw).observe(canvas);$('viewmode').onchange=draw;$('reset').onclick=()=>{rx=.35;ry=-.45;zoom=1;draw()};
-function dl(s,name,mime='text/plain'){let a=el('a',{download:name});a.href=URL.createObjectURL(new Blob([s],{type:mime}));document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}const csvline=a=>a.map(v=>'"'+String(v).replace(/^[=+@]/,"'$&").replace(/"/g,'""')+'"').join(',');function csv(t){return [t.headers,...t.rows].map(csvline).join('\r\n')}$('csv').onclick=()=>report&&dl('\ufeff'+csv(report.tables[active]),active.replace(/[^a-z0-9]+/gi,'_')+'.csv','text/csv');$('allcsv').onclick=()=>report&&dl('\ufeff'+Object.entries(report.tables).map(([n,t])=>csvline([n])+'\r\n'+csv(t)).join('\r\n\r\n'),'Antibody_analysis_all.csv','text/csv');$('fasta').onclick=()=>report&&dl(report.tables.Sequences.rows.map(r=>`>${r[0]}_${r[1]}_chain_${r[2]}\n${r[3]}`).join('\n')+'\n','Antibody_sequences.fasta');$('pdb').onclick=()=>{if(!report)return;let lines=['REMARK  Reference model 1; aligned comparison model 2; VH H / VL L'];for(let [i,chains] of [[1,[report.rh,report.rl]],[2,[report.mh,report.ml]]]){lines.push('MODEL     '+String(i).padStart(4));let serial=1;for(let [k,c] of chains.entries()){for(let r of c.rs)for(let a of r.atoms){let p=i===1?a:report.T.apply(a),num=String(r.seqN).padStart(4),ins=r.seq.match(/[A-Za-z]$/)?.[0]||' ';lines.push('ATOM  '+String(serial++).padStart(5)+' '+a.atom.padStart(4)+' '+r.res3.padStart(3)+' '+(k?'L':'H')+num+ins+'   '+[p.x,p.y,p.z].map(v=>v.toFixed(3).padStart(8)).join('')+'  1.00'+f(a.b,2).padStart(6)+'          '+a.elem.padStart(2))}lines.push('TER')}lines.push('ENDMDL')}lines.push('END');dl(lines.join('\n')+'\n','Aligned_antibody_models.pdb')};
-function setAg(){let m=getModel('agmodel');if(!m)return;let ag=m.cs.find(c=>chainKind(c)==='?'&&c.rs.length<90);options('agchain', [['','Select antigen explicitly'],...m.cs.map(c=>[c.id,c.id+' · '+c.rs.length+' aa'])],ag?.id||'');$('agbind').value=m.cs.filter(c=>['H','L'].includes(chainKind(c))).map(c=>c.id).join(',');agResult=null;$('agreport').textContent='';$('agcsv').disabled=$('hiscsv').disabled=true}
-$('agrun').onclick=()=>{try{let m=getModel('agmodel'),ag=m?.cs.find(c=>c.id===$('agchain').value),ids=$('agbind').value.split(',').map(x=>x.trim()).filter(Boolean),bs=m?.cs.filter(c=>ids.includes(c.id));if(!ag||!bs?.length||bs.length!==new Set(ids).size||bs.includes(ag))throw Error('Select an antigen and valid, distinct binder chain IDs.');let ab=bs.flatMap(c=>c.rs),at=ag.rs.flatMap(r=>r.atoms),p=pairContacts(ag.rs,ab),rows=p.map(o=>[o.type,label(o.a.r),o.a.r.aa,o.agGroup,label(o.b.r),o.b.r.aa,o.abGroup,o.a.label,o.b.label,f(o.d,3),o.note]);let ct=table(['Type','Antigen residue','Ag 1-letter','Ag group','Binder residue','Ab 1-letter','Ab group','Ag atom/ring','Ab atom/ring','Distance (Å)','Geometry'],rows),his=ab.filter(r=>r.aa!=='H'&&r.aa!=='C').map(r=>calDistance(r,ag.rs,at)).filter(o=>o.closest.d<=8).map(o=>({...o,score:siteScore(o),...classify(o)})).sort((a,b)=>b.score-a.score);let ht=table(['Mutation','WT residue','Cα distance (Å)','Nearest antigen','Nearest positive atom distance (Å)','Nearest hydrophobic atom distance (Å)','Score','Hypothesis','Risks'],his.map(o=>[`${o.r.chain}:${o.r.aa}${o.r.seq}H`,label(o.r),f(o.closest.d),o.closest.atom?`${o.closest.atom.chain}:${o.closest.atom.res3}${o.closest.atom.seq}`:'—',f(o.pos.d),f(o.hyd.d),o.score,o.mech,o.risk.join('; ')]));agResult={ct,ht};for(const [t,basis] of [[ct,'Coordinate geometry'],[ht,'Unvalidated heuristic']]){t.headers.push('File','Object','Antigen chain','Binder chains','Evidence','Version');for(const row of t.rows)row.push(m.source,m.name,ag.id,ids.join(','),basis,release)}let dst=$('agreport');dst.replaceChildren(el('h3',{class:'subheading'},`Geometric contacts · ${rows.length}`),makeTable(ct),el('h3',{class:'subheading'},`Histidine candidates · ${his.length} (8 Å Cα cutoff; excludes Cys/His)`),makeTable(ht),el('p',{class:'warn'},'Coordinate-derived contact candidates. Heuristic ranking only. No pKa, rotamer relaxation, or pH-dependent binding-energy calculation.'));$('agcsv').disabled=$('hiscsv').disabled=false}catch(e){$('agreport').textContent=e.message;agResult=null;$('agcsv').disabled=$('hiscsv').disabled=true}};$('agcsv').onclick=()=>agResult&&dl('\ufeff'+csv(agResult.ct),'Antigen_contacts.csv','text/csv');$('hiscsv').onclick=()=>agResult&&dl('\ufeff'+csv(agResult.ht),'His_candidates.csv','text/csv');$('agmodel').onchange=setAg;$('agchain').onchange=$('agbind').oninput=()=>{agResult=null;$('agcsv').disabled=$('hiscsv').disabled=true;$('agreport').textContent='Run analysis after updating chain selection.'};
-async function load(files){let errs=[],added=0;status('Reading local coordinate records…');for(let f of files){try{if(f.size>100*1024*1024)throw Error('File exceeds 100 MB limit');let ext=f.name.split('.').pop().toLowerCase(),ms=ext==='pse'?await pseModels(new Uint8Array(await f.arrayBuffer()),f.name):ext==='pdb'||ext==='ent'?pdbModels(await f.text(),f.name):cifModels(await f.text(),f.name);ms.forEach(m=>m.source=f.name);models.push(...ms);added+=ms.length}catch(e){errs.push(f.name+': '+e.message)}}$('filename').textContent=models.length+' model objects · '+models.reduce((s,m)=>s+m.atoms,0).toLocaleString()+' protein atoms';if(added)sync();if(errs.length)status($('status').textContent+' | '+errs.join(' | '))}
-$('file-input').onchange=e=>{load([...e.target.files]);e.target.value=''};$('dropzone').onclick=()=>$('file-input').click();$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file-input').click()}};for(let x of ['dragenter','dragover'])$('dropzone').addEventListener(x,e=>{e.preventDefault();$('dropzone').classList.add('drag')});$('dropzone').ondragleave=()=> $('dropzone').classList.remove('drag');$('dropzone').ondrop=e=>{e.preventDefault();$('dropzone').classList.remove('drag');load([...e.dataTransfer.files])};$('clear').onclick=()=>{models=[];report=null;agResult=null;highlight=null;for(let id of ['ref','mob','rh','rl','mh','ml','agmodel','agchain'])$(id).replaceChildren();for(let id of ['csv','allcsv','pdb','pml','fasta','analyze','agrun','agcsv','hiscsv'])$(id).disabled=true;$('agreport').textContent='';$('agbind').value='';$('ranges').value='';$('filename').textContent='Files are processed locally';$('viewer-empty').style.display='grid';status('Workspace cleared.');render();draw()};$('ref').onchange=$('mob').onchange=assign;$('rh').onchange=$('rl').onchange=autoRanges;$('auto').onclick=autoRanges;$('analyze').onclick=run;$('conf').onchange=()=>{if(report)run()};render();
+function cdrConfidence(pairs) {
+  if (!pairs.length) return ['No matched residues','—','—','—','—'];
+  const summaries = ['a','b'].map(side => {
+    const residues = pairs.map(pair => pair[side]);
+    const values = residues.map(r => r.ca.b);
+    if (!values.every(v => Number.isFinite(v) && v >= 0 && v <= 100)) return null;
+    const low = residues.filter(r => r.ca.b < 70);
+    return {min:Math.min(...values),low:low.map(r=>r.chain+':'+r.aa+r.seq).join(', ') || 'None'};
+  });
+  const [ref,comp] = summaries;
+  const min = ref && comp ? Math.min(ref.min,comp.min) : NaN;
+  const note = !Number.isFinite(min) ? 'Missing / invalid pLDDT'
+    : min < 50 ? 'Caution · very low site'
+    : min < 70 ? 'Caution · low site'
+    : min < 90 ? 'All sites ≥70' : 'All sites ≥90';
+  return [note,ref?f(ref.min):'—',comp?f(comp.min):'—',ref?.low??'—',comp?.low??'—'];
+}
+
+function table(headers,rows){return{headers,rows}}
+
+async function run(){
+  try{
+    if(!$('ranges').value.trim())throw Error('Set CDR ranges before running the analysis.');
+    if(getModel('ref')===getModel('mob'))throw Error('Choose two different model objects');
+    let rh=getChain('ref','rh'),rl=getChain('ref','rl'),mh=getChain('mob','mh'),ml=getChain('mob','ml');
+    if(!rh||!rl||!mh||!ml||rh===rl||mh===ml)throw Error('Select distinct VH and VL chains for both models');
+    const scheme=$('scheme').value;
+    let compMap=null;
+    if(scheme!=='manual'){
+      status('Annotating comparison CDRs…');
+      const api=await numberingEngine();
+      compMap={
+        H:numberedIndices(api,mh,'H',scheme).regMap,
+        L:numberedIndices(api,ml,'L',scheme).regMap
+      };
+    }
+    let pairs=[],all=[],map={},cdrSetRef=new Set(),cdrSetComp=new Set();
+    for(let [kind,a,b] of [['H',rh,mh],['L',rl,ml]]){
+      let regA=regionsFor(a);
+      if(kind==='H'&&![...regA.values()].includes('H2'))throw Error('CDR-H2 could not be assigned. Check the Reference VH chain and enter its H2 residue range under CDR ranges.');
+      let regB=compMap?compMap[kind]:null;
+      let al=align(a.seq,b.seq);
+      for(let [i,j] of al){
+        let rA=i>=0?(regA.get(i)||'FR'):null;
+        let rB=j>=0?(regB?(regB.get(j)||'FR'):(i>=0?(regA.get(i)||'FR'):'Insertion')):null;
+        let region=rA||(rB&&rB!=='FR'?rB:'Insertion');
+        if(i>=0 && rA!=='FR')cdrSetRef.add(a.rs[i]);
+        if(j>=0 && rB && rB!=='FR' && rB!=='Insertion')cdrSetComp.add(b.rs[j]);
+        let o={kind,a:a.rs[i],b:b.rs[j],region,rA,rB,i,j};
+        all.push(o);
+        if(o.a&&o.b)pairs.push(o);
+      }
+      map[kind]={a,b,al,reg:regA,regB};
+    }
+    let mode=$('fit').value,fitPairs=pairs.filter(p=>mode==='all'||p.region==='FR'&&(mode==='framework'||p.kind===(mode==='vh'?'H':'L')));
+    let T=fit(fitPairs);
+    for(let o of pairs){
+      o.shift=Math.sqrt(d2(o.a.ca,T.apply(o.b.ca)));
+      o.cbAngle=cbFlipAngle(o,T);
+      const scA=sidechainCenter(o.a),scB=T.apply(sidechainCenter(o.b));
+      o.scShift=Math.sqrt(d2(scA,scB));
+    }
+    let rms=p=>Math.sqrt(mean(p.map(x=>x.shift*x.shift))),conf=$('conf').checked;
+    let cut=Number($('cut').value),fwcut=Number($('fwcut').value);
+    if(!(cut>=2&&cut<=8&&fwcut>=2&&fwcut<=12))throw Error('Cutoffs out of range');
+
+    // Step 1: CDR Deformation Profiling (Global RMSD vs Local Shape RMSD vs Rotamer Flip)
+    const cdrDiag={};
+    let cdr=['H1','H2','H3','L1','L2','L3'].map(n=>{
+      let p=pairs.filter(x=>x.region===n);
+      let gRmsd=rms(p);
+      let lRmsd=NaN;
+      if(p.length>=3){
+        const Tloc=fit(p);
+        lRmsd=Math.sqrt(mean(p.map(x=>d2(x.a.ca,Tloc.apply(x.b.ca)))));
+      }
+      const angles=p.map(x=>x.cbAngle).filter(Number.isFinite);
+      const maxFlip=angles.length?Math.max(...angles):NaN;
+      const flippedCnt=angles.filter(a=>a>=60).length;
+      let diag='Conserved';
+      if(p.length===0) diag='Missing';
+      else if(Number.isFinite(lRmsd) && (lRmsd>=0.65 || (gRmsd>=0.8 && lRmsd/Math.max(gRmsd,0.1)>=0.55))) diag='Loop distortion';
+      else if(gRmsd>=0.65 && (!Number.isFinite(lRmsd) || lRmsd<0.55)) diag='Rigid-body tilt';
+      else if(flippedCnt>0) diag='Rotamer flip';
+      else if(gRmsd>=0.40) diag='Minor shift';
+      cdrDiag[n]={globalRmsd:gRmsd,localRmsd:lRmsd,maxFlip,flippedCnt,diag};
+
+      let refSeq=all.filter(x=>x.rA===n&&x.a).map(o=>o.a.aa).join('');
+      let compSeq=all.filter(x=>x.rB===n&&x.b).map(o=>o.b.aa).join('');
+      return [n,p.length,f(gRmsd,3),f(lRmsd,3),Number.isFinite(maxFlip)?f(maxFlip,1)+'°':'—',diag,f(mean(p.map(o=>o.a.ca.b))),f(mean(p.map(o=>o.b.ca.b))),refSeq,compSeq,...(conf?cdrConfidence(p):[])];
+    });
+
+    let rc=contacts(rh.rs,rl.rs,cut),mc=contacts(mh.rs,ml.rs,cut);
+    let refS=sasa([...rh.rs,...rl.rs]),mobS=sasa([...mh.rs,...ml.rs]),rhS=sasa(rh.rs),rlS=sasa(rl.rs),mhS=sasa(mh.rs),mlS=sasa(ml.rs);
+    let bsaR=rhS.total+rlS.total-refS.total,bsaM=mhS.total+mlS.total-mobS.total;
+
+    let angle=NaN,dShift=NaN;
+    try{
+      let hFr=pairs.filter(p=>p.kind==='H'&&p.region==='FR'),lFr=pairs.filter(p=>p.kind==='L'&&p.region==='FR');
+      let H=fit(hFr).R,L=fit(lFr).R;
+      let tr=H.flat().reduce((s,x,i)=>s+x*L.flat()[i],0);
+      angle=Math.acos(Math.max(-1,Math.min(1,(tr-1)/2)))*180/Math.PI;
+      let cent=(arr,side)=>[0,1,2].map(k=>mean(arr.map(p=>coord(p[side].ca)[k])));
+      let dist3=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1],u[2]-v[2]);
+      dShift=dist3(cent(hFr,'b'),cent(lFr,'b'))-dist3(cent(hFr,'a'),cent(lFr,'a'));
+    }catch{}
+
+    // Step 2: Root-Cause Attribution for Back Mutations
+    let mut=all.filter(o=>!o.a||!o.b||o.a.aa!==o.b.aa);
+    const cdrPairs=pairs.filter(p=>p.region!=='FR');
+    const conservedFr=pairs.filter(p=>p.region==='FR' && p.a.aa===p.b.aa);
+    const ifaceAll=new Set([...rc.setA,...rc.setB,...mc.setA,...mc.setB]);
+
+    // Precompute conserved FR mediator -> CDR links (<= 4.5 Å) for 2-step domino relay
+    const mediatorLinks=new Map();
+    for(const b of conservedFr){
+      const relayShift=Math.max(b.shift,b.scShift);
+      if(relayShift<0.30)continue;
+      let bestC=null;
+      for(const c of cdrPairs){
+        const d1=nearest(b.a,c.a).d,d2v=nearest(b.b,c.b).d,dMin=Math.min(d1,d2v);
+        if(dMin<=4.5 && (!bestC || c.shift>bestC.c.shift)){
+          bestC={c,dMin,relayShift};
+        }
+      }
+      if(bestC)mediatorLinks.set(b,bestC);
+    }
+
+    let fw=[];
+    for(let o of mut.filter(o=>o.region==='FR'&&o.a&&o.b)){
+      const dVol=(VOL[o.b.aa]||130)-(VOL[o.a.aa]||130);
+      const sasaRefVal=refS.res.get(o.a);
+      const isBuried=Number.isFinite(sasaRefVal)&&sasaRefVal<20;
+      const isIface=ifaceAll.has(label(o.a))||ifaceAll.has(label(o.b));
+
+      let totalScore=0;
+      let minDist=Infinity,bestDirect=null;
+      const mechSet=new Set();
+      let bestTarget=null,bestTargetContrib=-1,bestEvidence='';
+
+      for(const c of cdrPairs){
+        const n1=nearest(o.a,c.a),n2=nearest(o.b,c.b);
+        const dMin=Math.min(n1.d,n2.d);
+        if(dMin<minDist){minDist=dMin;bestDirect={n1,n2,c,dMin};}
+        if(dMin>fwcut+0.5)continue;
+
+        const diag=cdrDiag[c.region];
+        const sev=Math.max(diag.globalRmsd||0,diag.localRmsd||0);
+        const wC=0.25 + 2.2*Math.max(0,c.shift-0.2) + 1.1*Math.max(0,sev-0.4) + (Number.isFinite(c.cbAngle)&&c.cbAngle>=60?0.8:0);
+        const prox=Math.max(0,(fwcut+0.5-dMin)/fwcut);
+
+        let pairContrib=wC*prox*1.2;
+        const pairMechs=[];
+
+        // 1. Vector Push / Cavity Collapse projection
+        const pM=dMin===n1.d?sidechainCenter(o.a):T.apply(sidechainCenter(o.b));
+        const pC=c.a.ca;
+        const u=[pC.x-pM.x,pC.y-pM.y,pC.z-pM.z];
+        const uLen=Math.hypot(...u);
+        const caB=T.apply(c.b.ca);
+        const dr=[caB.x-c.a.ca.x,caB.y-c.a.ca.y,caB.z-c.a.ca.z];
+        const drLen=Math.hypot(...dr);
+        if(uLen>1e-6 && drLen>0.25){
+          const cosPhi=(u[0]*dr[0]+u[1]*dr[1]+u[2]*dr[2])/(uLen*drLen);
+          if(dVol>=18 && cosPhi>0.25){
+            pairContrib+=wC*prox*cosPhi*Math.min(2.0,dVol/35)*4.2;
+            pairMechs.push(`Steric push (+${dVol} Å³)`);
+          }else if(dVol<=-18 && cosPhi<-0.25){
+            pairContrib+=wC*prox*(-cosPhi)*Math.min(2.0,Math.abs(dVol)/35)*4.2;
+            pairMechs.push(`Cavity collapse (${dVol} Å³)`);
+          }
+        }
+
+        // 2. Key interaction loss & steric clash
+        const wtPol=hasPolarContact(o.a,c.a),compPol=hasPolarContact(o.b,c.b);
+        const wtAr=hasAromContact(o.a,c.a),compAr=hasAromContact(o.b,c.b);
+        if(wtPol && !compPol){
+          pairContrib+=wC*3.6;
+          pairMechs.push('H-bond/salt-bridge loss');
+        }
+        if(wtAr && !compAr){
+          pairContrib+=wC*3.1;
+          pairMechs.push('π-stacking loss');
+        }
+        if(n2.d<2.8 && n2.d<n1.d-0.25){
+          pairContrib+=wC*4.0;
+          pairMechs.push(`Steric clash (${n2.d.toFixed(2)} Å)`);
+        }
+
+        totalScore+=pairContrib;
+        pairMechs.forEach(m=>mechSet.add(m));
+
+        if(pairContrib>bestTargetContrib){
+          bestTargetContrib=pairContrib;
+          bestTarget=c;
+          const sideTag=n1.d<=n2.d?`WT ${n1.d.toFixed(2)} Å`:`Comp ${n2.d.toFixed(2)} Å`;
+          bestEvidence=`${label(o.a)} → ${c.region}:${short(c.a)} (${sideTag}, shift ${c.shift.toFixed(2)} Å)`;
+        }
+      }
+
+      // 3. 2-Step Domino Relay through conserved FR mediator
+      let relayScore=0,bestRelayStr='',bestRelayC=null;
+      for(const [b,link] of mediatorLinks){
+        const dMed=Math.min(nearest(o.a,b.a).d,nearest(o.b,b.b).d);
+        if(dMed<=4.5 && link.c.shift>=0.35){
+          const diag=cdrDiag[link.c.region];
+          const sev=Math.max(diag.globalRmsd||0,diag.localRmsd||0);
+          const rSc=(0.5+2.0*link.c.shift+sev)*Math.min(2.0,link.relayShift)*2.2;
+          if(rSc>relayScore){
+            relayScore=rSc;
+            bestRelayC=link.c;
+            bestRelayStr=`Relay ${short(o.a)} → ${short(b.a)} (Δ${link.relayShift.toFixed(2)} Å) → ${link.c.region}:${short(link.c.a)}`;
+          }
+        }
+      }
+      if(relayScore>=1.5){
+        totalScore+=relayScore;
+        mechSet.add('2-Step domino relay');
+        if(relayScore>bestTargetContrib && bestRelayC){
+          bestTargetContrib=relayScore;
+          bestTarget=bestRelayC;
+          bestEvidence=bestRelayStr;
+        }
+      }
+
+      // 4. VH–VL Interface Torque coupling
+      let ifaceScore=0;
+      const h3Diag=cdrDiag['H3'],l3Diag=cdrDiag['L3'];
+      const cdr3Tilted=(h3Diag.globalRmsd>=0.65 || l3Diag.globalRmsd>=0.65);
+      if(isIface && cdr3Tilted && ((Number.isFinite(angle)&&angle>=1.5)||(Number.isFinite(dShift)&&Math.abs(dShift)>=0.35))){
+        const tiltCdr=h3Diag.globalRmsd>=l3Diag.globalRmsd?'H3':'L3';
+        const tiltRmsd=Math.max(h3Diag.globalRmsd,l3Diag.globalRmsd);
+        ifaceScore=(Math.max(0,(angle||0)-1.0)*1.3 + Math.max(0,Math.abs(dShift||0)-0.2)*3.2)*tiltRmsd;
+        totalScore+=ifaceScore;
+        mechSet.add(`VH–VL interface torque (Δ${f(angle,1)}°)`);
+        if(!bestTarget || ifaceScore>bestTargetContrib){
+          const topCdr3=cdrPairs.filter(p=>p.region===tiltCdr).sort((a,b)=>b.shift-a.shift)[0];
+          if(topCdr3){
+            bestTarget=topCdr3;
+            bestEvidence=`Interface contact · ${tiltCdr} tilt ${tiltRmsd.toFixed(2)} Å`;
+          }
+        }
+      }
+
+      // Core burial & backbone sensitivity multipliers
+      if(isBuried){
+        totalScore*=1.2;
+        mechSet.add('Buried core (<20 Å²)');
+      }
+      if(['P','G'].includes(o.a.aa)||['P','G'].includes(o.b.aa)){
+        totalScore+=1.2;
+        mechSet.add('Pro/Gly backbone Δ');
+      }
+      if(AROM.has(o.a.aa)!==AROM.has(o.b.aa) && !mechSet.has('π-stacking loss'))mechSet.add('Aromatic Δ');
+      const qA=POS.has(o.a.aa)?1:NEG.has(o.a.aa)?-1:0,qB=POS.has(o.b.aa)?1:NEG.has(o.b.aa)?-1:0;
+      if(qA!==qB)mechSet.add('Charge Δ');
+
+      if(minDist<=fwcut || relayScore>=1.5 || ifaceScore>=1.5){
+        const targetRegion=bestTarget?bestTarget.region:(bestDirect?.c?.region||'—');
+        const targetDiag=cdrDiag[targetRegion];
+        const targetLabel=targetDiag?`CDR-${targetRegion} (${f(targetDiag.globalRmsd,2)} Å · ${targetDiag.diag})`:'—';
+        if(!bestEvidence && bestDirect){
+          bestEvidence=`${label(o.a)} → ${bestDirect.c.region}:${short(bestDirect.c.a)} (${minDist.toFixed(2)} Å)`;
+        }
+        fw.push({
+          o,
+          score:totalScore,
+          targetRegion,
+          targetLabel,
+          targetPair:bestTarget||bestDirect?.c||null,
+          mechs:[...mechSet].join(' · ')||'Direct Vernier proximity',
+          evidence:bestEvidence,
+          minDist,
+          sasaRefVal
+        });
+      }
+    }
+    fw.sort((a,b)=>b.score-a.score || a.minDist-b.minDist);
+
+    let changes=mut.filter(o=>o.a&&o.b).length,ins=mut.filter(o=>!o.a).length,del=mut.filter(o=>!o.b).length;
+    let bf=conf?'pLDDT (assumed)':'Cα B-factor';
+    let tables={};
+    tables['Overview']=table(['Metric','Reference','Comparison / result'],[
+      ['CDR scheme',scheme,'Independent annotation (manual maps by alignment)'],
+      ['Model',getModel('ref').name,getModel('mob').name],
+      ['VH residues',rh.rs.length,mh.rs.length],
+      ['VL residues',rl.rs.length,ml.rs.length],
+      ['Heavy atoms',[rh,rl].flatMap(c=>c.rs).reduce((n,r)=>n+r.atoms.length,0),[mh,ml].flatMap(c=>c.rs).reduce((n,r)=>n+r.atoms.length,0)],
+      ['VH mean '+bf,f(mean(rh.rs.map(r=>r.ca.b))),f(mean(mh.rs.map(r=>r.ca.b)))],
+      ['VL mean '+bf,f(mean(rl.rs.map(r=>r.ca.b))),f(mean(ml.rs.map(r=>r.ca.b)))],
+      ['Matched Cα / fit Cα',pairs.length,fitPairs.length],
+      ['Overall / fit RMSD (Å)',f(rms(pairs),3),f(rms(fitPairs),3)],
+      ['Substitutions / insertions / deletions',changes,`${ins} / ${del}`],
+      ['VH–VL atom contacts',rc.pairs,mc.pairs],
+      ['VH–VL residue contacts',rc.rows.length,mc.rows.length],
+      ['VH–VL buried SASA total (Å²)',f(bsaR,1),f(bsaM,1)],
+      ['Apolar (C/S) SASA (Å²)',f(refS.apolar,1),f(mobS.apolar,1)],
+      ['SASA on hydrophobic residue types (Å²)',f([...refS.res].filter(([r])=>HYDRO.has(r.aa)).reduce((s,[r,a])=>s+a,0),1),f([...mobS.res].filter(([r])=>HYDRO.has(r.aa)).reduce((s,[r,a])=>s+a,0),1)],
+      ['Relative VH–VL rotation / Δd','—',`${f(angle,2)}° / ${Number.isFinite(dShift)?(dShift>=0?'+':'')+dShift.toFixed(2)+' Å':'—'}`]
+    ]);
+    tables['CDR RMSD']=table(['Region','Matched residues','Global RMSD (Å)','Local shape RMSD (Å)','Max Cα–Cβ flip','Deformation mode','Ref mean '+bf,'Comp mean '+bf,'Ref sequence','Comp sequence',...(conf?['Local confidence','Ref minimum','Comp minimum','Ref sites <70','Comp sites <70']:[])],cdr);
+    tables['Residue shifts']=table(['Region','Ref residue','Ref 1-letter','Comp residue','Comp 1-letter','Cα shift (Å)','Cα–Cβ flip','Ref '+bf,'Comp '+bf], [...pairs].sort((a,b)=>b.shift-a.shift).map(o=>[o.region,label(o.a),o.a.aa,label(o.b),o.b.aa,f(o.shift,3),Number.isFinite(o.cbAngle)?f(o.cbAngle,1)+'°':'—',f(o.a.ca.b),f(o.b.ca.b)]));
+    tables['Mutations']=table(['Domain','Region','Ref residue','Ref 1-letter','Comp residue','Comp 1-letter','Change','ΔVolume (Å³)','Cα shift (Å)'],mut.map(o=>[o.kind,!o.a&&o.rB&&o.rB!=='FR'&&o.rB!=='Insertion'?`${o.rB} (Insertion)`:o.region,label(o.a),o.a?.aa||'—',label(o.b),o.b?.aa||'—',o.a&&o.b?`${o.a.aa}${o.a.seq}→${o.b.aa}${o.b.seq}`:o.a?'Deletion':'Insertion',o.a&&o.b?((VOL[o.b.aa]-VOL[o.a.aa])>=0?'+':'')+(VOL[o.b.aa]-VOL[o.a.aa]):'—',f(o.shift,3)]));
+    tables['Back mutations']=table(['Rank','Back mutation (comp ID)','Causal score','Target CDR','Root-cause mechanism','Evidence / pathway','Min CDR dist (Å)','Ref SASA (Å²)'],fw.map((item,idx)=>[idx+1,`${item.o.b.aa}${item.o.b.seq}${item.o.a.aa}`,f(item.score,2),item.targetLabel,item.mechs,item.evidence,f(item.minDist,2),f(item.sasaRefVal,1)]));
+    tables['VH–VL contacts']=table(['Model','VH residue','VL residue','VH 1-letter','VL 1-letter','Atom pairs','Minimum (Å)'],[...rc.rows.map(r=>['Reference',...r]),...mc.rows.map(r=>['Comparison',...r])]);
+    tables['Disulfides']=table(['Model','Cys 1','Cys 2','Sγ distance (Å)'],[...disulfides([...rh.rs,...rl.rs],'Reference'),...disulfides([...mh.rs,...ml.rs],'Comparison')]);
+    tables['Sequences']=table(['Model','Domain','Chain','Sequence'],[['Reference','VH',rh.id,rh.seq],['Reference','VL',rl.id,rl.seq],['Comparison','VH',mh.id,mh.seq],['Comparison','VL',ml.id,ml.seq]]);
+    report={tables,T,pairs,all,map,rh,rl,mh,ml,cdr,cdrSetRef,cdrSetComp,fw,metrics:[['Overall Cα RMSD',f(rms(pairs),3)+' Å',`${pairs.length} matched residues`],['Sequence changes',changes,`${ins} insertions · ${del} deletions`],['Causal back mutations',fw.length,`Top score: ${fw.length?f(fw[0].score,1):'—'}`],['VH–VL contacts',`${rc.rows.length} → ${mc.rows.length}`,`Residue pairs · ${cut} Å`]]};
+    highlight=null;render();draw();$('viewer-empty').style.display='none';
+    for(let id of ['csv','allcsv','pdb','pml','fasta'])$(id).disabled=false;
+    status('Analysis completed. Verify CDR ranges and chain roles. '+(cdr.some(r=>r[1]===0)?'Warning: one or more CDRs were not detected.':''))
+  }catch(e){
+    report=null;for(let id of ['csv','allcsv','pdb','pml','fasta'])$(id).disabled=true;
+    $('viewer-empty').style.display='grid';render();draw();status('Analysis failed: '+e.message);console.error(e)
+  }
+}
+
+function makeTable(t,click){let wrap=el('div',{class:'table-wrap'}),tb=el('table',{class:'compact'}),head=el('thead'),tr=el('tr');t.headers.forEach(x=>tr.append(el('th',{},x)));head.append(tr);tb.append(head);let body=el('tbody');for(let row of t.rows){let r=el('tr');row.forEach(x=>r.append(el('td',{},String(x))));if(click)r.onclick=()=>{body.querySelectorAll('tr').forEach(tr=>tr.classList.remove('is-selected'));r.classList.add('is-selected');click(row)};body.append(r)}if(!t.rows.length){let r=el('tr');r.append(el('td',{colspan:t.headers.length},'No matching records'));body.append(r)}tb.append(body);wrap.append(tb);return wrap}
+
+function render(){
+  $('tabs').replaceChildren(...tabs.map(t=>{let b=el('button',{class:'tab'+(active===t?' active':'')},t);b.onclick=()=>{active=t;render()};return b}));
+  let dst=$('report');dst.replaceChildren();dst.className=report?'':'empty';
+  $('stats').replaceChildren(...(report?.metrics||[['Overall Cα RMSD','—',''],['Sequence changes','—',''],['Causal back mutations','—',''],['VH–VL contacts','—','']]).map(([k,v,s])=>{let d=el('div',{class:'stat'});d.append(el('div',{class:'stat-k'},k),el('div',{class:'stat-v'},v),el('div',{class:'stat-desc'},s));return d}));
+  if(!report){dst.textContent='No results yet.';return}
+  if(active==='Overview'||active==='CDR RMSD'){
+    let b=el('div');
+    let max=Math.max(1,...report.cdr.map(r=>Number(r[2])||0));
+    for(let r of report.cdr){
+      let d=el('div',{class:'barline'}),t=el('div',{class:'track'}),i=el('i');
+      i.style.width=(100*(Number(r[2])||0)/max)+'%';
+      t.append(i);
+      d.append(el('strong',{},'CDR-'+r[0]),t,el('span',{},r[2]+' Å'));
+      if(r[10]){
+        const note=el('span',{class:'loop-confidence'},r[10]);
+        if(r[10].startsWith('Caution'))note.className+=' low-site';
+        d.append(note);
+      }
+      b.append(d);
+    }
+    dst.append(b,el('p',{class:'help'},($('conf').checked?'Confidence uses matched Cα sites in both models. A single site below 70 triggers caution (below 50: very low). ':'For two AlphaFold predictions, enable “Interpret Cα B-factor as pLDDT” to inspect local confidence. ')+'Global RMSD uses the common superposition; Local shape RMSD fits each loop independently to separate internal distortion from rigid-body tilt.'));
+  }
+  if(active==='Sequences'){
+    for(let kind of ['H','L']){
+      let m=report.map[kind],seqA='',seqB='',marks='';
+      for(let [i,j] of m.al){let a=m.a.rs[i]?.aa||'-',b=m.b.rs[j]?.aa||'-';seqA+=a;seqB+=b;marks+=a===b?'|':'*'}
+      let p=el('pre',{class:'sequence'});p.textContent='VH/VL: '+kind+'\n';
+      for(let i=0;i<seqA.length;i+=70)p.textContent+=`WT   ${seqA.slice(i,i+70)}\n     ${marks.slice(i,i+70)}\nHU   ${seqB.slice(i,i+70)}\n\n`;
+      dst.append(p);
+    }
+  }
+  dst.append(makeTable(report.tables[active],row=>{
+    if(active==='Back mutations'){
+      const rank=Number(row[0])-1;
+      const item=report.fw[rank];
+      if(item){highlight={primary:item.o,target:item.targetPair};draw();return;}
+    }
+    let p=report.pairs.find(p=>row.includes(label(p.a))||row.includes(label(p.b)));
+    if(p){highlight={primary:p,target:null};draw();}
+  }));
+  if(active==='Back mutations')dst.append(el('p',{class:'warn'},'Candidates are ranked by geometric and biophysical root-cause attribution toward deformed CDRs. Click any row to visualize the FR–CDR causal link in the 3D viewer.'));
+}
+
+let canvas=$('viewer'),ctx=canvas.getContext('2d'),rx=.35,ry=-.45,zoom=1,drag=null;
+function draw(){
+  let rect=canvas.getBoundingClientRect(),D=devicePixelRatio||1;
+  canvas.width=rect.width*D;canvas.height=rect.height*D;
+  ctx.setTransform(D,0,0,D,0,0);
+  let W=rect.width,H=rect.height;
+  if(!report)return;
+  let groups=[
+    {c:report.rh,mode:'ref',cdr:report.cdrSetRef},
+    {c:report.rl,mode:'ref',cdr:report.cdrSetRef},
+    {c:report.mh,mode:'mob',cdr:report.cdrSetComp},
+    {c:report.ml,mode:'mob',cdr:report.cdrSetComp}
+  ].map(g=>({...g,p:g.c.rs.map(r=>({r,isCdr:g.cdr.has(r),p:g.mode==='mob'?report.T.apply(r.ca):r.ca}))}));
+  let pts=groups.flatMap(g=>g.p.map(x=>x.p)),center=point([0,1,2].map(k=>mean(pts.map(p=>coord(p)[k])))),radius=Math.max(1,...pts.map(p=>Math.sqrt(d2(p,center)))),scale=Math.min(W,H)/(2.3*radius)*zoom;
+  function proj(p){
+    let [x,y,z]=coord(p).map((v,k)=>v-coord(center)[k]);
+    let a=x*Math.cos(ry)+z*Math.sin(ry),b=z*Math.cos(ry)-x*Math.sin(ry);
+    let yRot=y*Math.cos(rx)-b*Math.sin(rx);
+    let zDepth=y*Math.sin(rx)+b*Math.cos(rx);
+    return {x:W/2+a*scale,y:H/2-yRot*scale,z:zDepth};
+  }
+  const drawList=[];
+  let primScr=null,targScr=null;
+  for(let g of groups){
+    if($('viewmode').value!=='both'&&$('viewmode').value!==g.mode)continue;
+    let col=g.mode==='ref'?'#397db4':'#df8a40';
+    let projPts=g.p.map(o=>({...o,scr:proj(o.p)}));
+    for(let i=1;i<projPts.length;i++){
+      if(d2(projPts[i-1].p,projPts[i].p)>25)continue;
+      let isCdrSeg=projPts[i-1].isCdr||projPts[i].isCdr;
+      let zAvg=(projPts[i-1].scr.z+projPts[i].scr.z)*0.5;
+      drawList.push({type:'seg',z:zAvg,a:projPts[i-1].scr,b:projPts[i].scr,col,isCdr:isCdrSeg});
+    }
+    for(let o of projPts){
+      let isPrim=highlight?.primary&&(o.r===highlight.primary.a||o.r===highlight.primary.b);
+      let isTarg=highlight?.target&&(o.r===highlight.target.a||o.r===highlight.target.b);
+      if(isPrim && (!primScr || g.mode==='ref')) primScr=o.scr;
+      if(isTarg && (!targScr || g.mode==='ref')) targScr=o.scr;
+      drawList.push({type:'dot',z:o.scr.z+(isPrim?1000:isTarg?900:0),scr:o.scr,col,isPrim,isTarg,isCdr:o.isCdr,r:o.r});
+    }
+  }
+  drawList.sort((a,b)=>a.z-b.z);
+  for(const item of drawList){
+    if(item.type==='seg'){
+      ctx.strokeStyle=item.col;
+      ctx.globalAlpha=item.isCdr?0.95:0.55;
+      ctx.lineWidth=item.isCdr?3.6:1.6;
+      ctx.beginPath();
+      ctx.moveTo(item.a.x,item.a.y);
+      ctx.lineTo(item.b.x,item.b.y);
+      ctx.stroke();
+    }else{
+      ctx.globalAlpha=1;
+      ctx.fillStyle=item.isPrim?'#bb5547':item.isTarg?'#8b3d88':item.col;
+      ctx.beginPath();
+      ctx.arc(item.scr.x,item.scr.y,item.isPrim?6:item.isTarg?5:(item.isCdr?2.3:1.4),0,2*Math.PI);
+      ctx.fill();
+      if(item.isPrim||item.isTarg){
+        ctx.font='bold 12px monospace';
+        ctx.fillText(label(item.r),item.scr.x+8,item.scr.y-8);
+      }
+    }
+  }
+  if(primScr && targScr){
+    ctx.save();
+    ctx.strokeStyle='#8b3d88';
+    ctx.lineWidth=2;
+    ctx.setLineDash([5,4]);
+    ctx.beginPath();
+    ctx.moveTo(primScr.x,primScr.y);
+    ctx.lineTo(targScr.x,targScr.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha=1;
+}
+
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.009;rx+=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];draw()};
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.3,Math.min(5,zoom*(e.deltaY>0?.9:1.1)));draw()},{passive:false});
+new ResizeObserver(draw).observe(canvas);
+$('viewmode').onchange=draw;
+$('reset').onclick=()=>{rx=.35;ry=-.45;zoom=1;draw()};
+
+function dl(s,name,mime='text/plain'){let a=el('a',{download:name});a.href=URL.createObjectURL(new Blob([s],{type:mime}));document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const csvline=a=>a.map(v=>'"'+String(v).replace(/^[=+@]/,"'$&").replace(/"/g,'""')+'"').join(',');
+function csv(t){return [t.headers,...t.rows].map(csvline).join('\r\n')}
+$('csv').onclick=()=>report&&dl('\ufeff'+csv(report.tables[active]),active.replace(/[^a-z0-9]+/gi,'_')+'.csv','text/csv');
+$('allcsv').onclick=()=>report&&dl('\ufeff'+Object.entries(report.tables).map(([n,t])=>csvline([n])+'\r\n'+csv(t)).join('\r\n\r\n'),'Antibody_analysis_all.csv','text/csv');
+$('fasta').onclick=()=>report&&dl(report.tables.Sequences.rows.map(r=>`>${r[0]}_${r[1]}_chain_${r[2]}\n${r[3]}`).join('\n')+'\n','Antibody_sequences.fasta');
+$('pdb').onclick=()=>{if(!report)return;let lines=['REMARK  Reference model 1; aligned comparison model 2; VH H / VL L'];for(let [i,chains] of [[1,[report.rh,report.rl]],[2,[report.mh,report.ml]]]){lines.push('MODEL     '+String(i).padStart(4));let serial=1;for(let [k,c] of chains.entries()){for(let r of c.rs)for(let a of r.atoms){let p=i===1?a:report.T.apply(a),num=String(r.seqN).padStart(4),ins=r.seq.match(/[A-Za-z]$/)?.[0]||' ',bfStr=(Number.isFinite(a.b)?a.b.toFixed(2):'0.00').padStart(6);lines.push('ATOM  '+String(serial++).padStart(5)+' '+a.atom.padStart(4)+' '+r.res3.padStart(3)+' '+(k?'L':'H')+num+ins+'   '+[p.x,p.y,p.z].map(v=>v.toFixed(3).padStart(8)).join('')+'  1.00'+bfStr+'          '+a.elem.padStart(2))}lines.push('TER')}lines.push('ENDMDL')}lines.push('END');dl(lines.join('\n')+'\n','Aligned_antibody_models.pdb')};
+
+async function load(files){let errs=[],added=0;status('Reading local coordinate records…');for(let f of files){try{if(f.size>100*1024*1024)throw Error('File exceeds 100 MB limit');let ext=f.name.split('.').pop().toLowerCase(),ms=ext==='pse'?await pseModels(new Uint8Array(await f.arrayBuffer()),f.name):ext==='pdb'||ext==='ent'?pdbModels(await f.text(),f.name):cifModels(await f.text(),f.name);ms.forEach(m=>m.source=f.name);models.push(...ms);added+=ms.length}catch(e){errs.push(f.name+': '+e.message)}}$('filename').textContent=models.length+' model objects · '+models.reduce((s,m)=>s+m.atoms,0).toLocaleString()+' protein atoms';if(added)await sync();if(errs.length)status($('status').textContent+' | '+errs.join(' | '))}
+
+$('file-input').onchange=e=>{load([...e.target.files]);e.target.value=''};
+$('dropzone').onclick=()=>$('file-input').click();
+$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file-input').click()}};
+for(let x of ['dragenter','dragover'])$('dropzone').addEventListener(x,e=>{e.preventDefault();$('dropzone').classList.add('drag')});
+$('dropzone').ondragleave=()=>$('dropzone').classList.remove('drag');
+$('dropzone').ondrop=e=>{e.preventDefault();$('dropzone').classList.remove('drag');load([...e.dataTransfer.files])};
+$('clear').onclick=()=>{rangeRequest++;$('number-note').textContent='';models=[];report=null;highlight=null;for(let id of ['ref','mob','rh','rl','mh','ml'])$(id).replaceChildren();for(let id of ['csv','allcsv','pdb','pml','fasta','analyze'])$(id).disabled=true;$('ranges').value='';$('filename').textContent='Files are processed locally';$('viewer-empty').style.display='grid';status('Workspace cleared.');render();draw()};
+$('ref').onchange=$('mob').onchange=assign;
+$('rh').onchange=$('rl').onchange=autoRanges;
+$('auto').onclick=autoRanges;
+$('scheme').onchange=async()=>{invalidateComparison();if(await autoRanges() && models.length>=2)await run()};
+$('analyze').onclick=run;
+$('conf').onchange=()=>{if(report)run()};
+render();
 
 $('pml').onclick=()=>report&&dl(pymolScript(),'Antibody_review.pml');
 for(const id of ['ref','mob','rh','rl','mh','ml','fit','cut','fwcut','ranges','auto']){
   $(id).addEventListener(id==='auto'?'click':['cut','fwcut','ranges'].includes(id)?'input':'change',invalidateComparison);
 }
-$('score-code').textContent=siteScore.toString();
-
-function offlineCheck(){
-  const formats=[['PDB',pdbModels,"ATOM   7118  N   ARG E  68      43.477   4.492  56.916  1.00 15.20           N\nATOM   7119  CA  ARG E  68      44.577   5.229  57.504  1.00 13.92           C\nATOM   7120  C   ARG E  68      45.212   4.710  58.757  1.00 15.02           C\nATOM   7121  O   ARG E  68      46.145   5.401  59.218  1.00 15.74           O\nATOM   7122  CB  ARG E  68      44.262   6.671  57.855  1.00 11.64           C\nATOM   7123  CG  ARG E  68      42.852   7.070  58.158  1.00  8.73           C\nATOM   7124  CD  ARG E  68      42.773   8.121  59.137  1.00  7.04           C\nATOM   7125  NE  ARG E  68      42.118   9.345  59.088  1.00  5.63           N\nATOM   7126  CZ  ARG E  68      41.407  10.034  59.965  1.00  6.29           C\nATOM   7127  NH1 ARG E  68      40.897   9.656  61.126  1.00  4.25           N\nATOM   7128  NH2 ARG E  68      41.494  11.401  59.752  1.00  6.26           N\nATOM   2046  N   GLU B  50      39.277  17.481  58.786  1.00  9.76           N\nATOM   2047  CA  GLU B  50      38.923  16.358  57.859  1.00 10.32           C\nATOM   2048  C   GLU B  50      37.433  16.128  57.853  1.00 10.78           C\nATOM   2049  O   GLU B  50      36.746  16.428  58.882  1.00 11.57           O\nATOM   2050  CB  GLU B  50      39.658  15.148  58.504  1.00  9.35           C\nATOM   2051  CG  GLU B  50      38.979  14.687  59.822  1.00  9.11           C\nATOM   2052  CD  GLU B  50      39.897  13.816  60.599  1.00  9.00           C\nATOM   2053  OE1 GLU B  50      41.002  13.837  60.102  1.00  7.36           O\nATOM   2054  OE2 GLU B  50      39.533  13.156  61.554  1.00 11.73           O"],['mmCIF',cifModels,"data_excerpt\nloop_\n_atom_site.group_PDB\n_atom_site.type_symbol\n_atom_site.label_atom_id\n_atom_site.label_comp_id\n_atom_site.auth_asym_id\n_atom_site.auth_seq_id\n_atom_site.Cartn_x\n_atom_site.Cartn_y\n_atom_site.Cartn_z\n_atom_site.B_iso_or_equiv\nATOM N N ARG E 68 43.477 4.492 56.916 15.2\nATOM C CA ARG E 68 44.577 5.229 57.504 13.92\nATOM C C ARG E 68 45.212 4.71 58.757 15.02\nATOM O O ARG E 68 46.145 5.401 59.218 15.74\nATOM C CB ARG E 68 44.262 6.671 57.855 11.64\nATOM C CG ARG E 68 42.852 7.07 58.158 8.73\nATOM C CD ARG E 68 42.773 8.121 59.137 7.04\nATOM N NE ARG E 68 42.118 9.345 59.088 5.63\nATOM C CZ ARG E 68 41.407 10.034 59.965 6.29\nATOM N NH1 ARG E 68 40.897 9.656 61.126 4.25\nATOM N NH2 ARG E 68 41.494 11.401 59.752 6.26\nATOM N N GLU B 50 39.277 17.481 58.786 9.76\nATOM C CA GLU B 50 38.923 16.358 57.859 10.32\nATOM C C GLU B 50 37.433 16.128 57.853 10.78\nATOM O O GLU B 50 36.746 16.428 58.882 11.57\nATOM C CB GLU B 50 39.658 15.148 58.504 9.35\nATOM C CG GLU B 50 38.979 14.687 59.822 9.11\nATOM C CD GLU B 50 39.897 13.816 60.599 9\nATOM O OE1 GLU B 50 41.002 13.837 60.102 7.36\nATOM O OE2 GLU B 50 39.533 13.156 61.554 11.73\n#\n"]];
-  const messages=[];
-  for(const [format,parse,source] of formats){
-    const model=parse(source,'1MLC excerpt')[0];
-    const antigen=model.cs.find(c=>c.id==='E'),binder=model.cs.find(c=>c.id==='B');
-    const salt=pairContacts(antigen.rs,binder.rs).find(c=>c.type==='Salt bridge');
-    const his=calDistance(binder.rs[0],antigen.rs,antigen.rs[0].atoms);
-    if(model.atoms!==20 || salt?.a.label!=='NH2' || salt?.b.label!=='OE1' || f(salt.d,3)!=='2.510' || f(his.closest.d)!=='5.90' || siteScore(his)!==39)
-      throw Error(format+' coordinate regression');
-    messages.push(format+' passed');
-  }
-  return messages.join(' · ')+' · 1MLC E:Arg68 NH2 ↔ B:Glu50 OE1 = 2.510 Å. His screening score = 39 for the isolated residue pair.';
-}
-
 </script></body></html>
