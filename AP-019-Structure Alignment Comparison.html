@@ -6,13 +6,13 @@
 body{font:14px/1.52 Inter,"Segoe UI",sans-serif}.app{max-width:1440px;padding:clamp(16px,3.5vw,46px)}.back{margin:0 0 18px}.back a{color:#496452;text-decoration:none}.back a:hover{text-decoration:underline}.hero{background:#193e33;border-radius:16px;padding:clamp(20px,3vw,38px)}.hero:after{display:none}.hero h1{font:500 clamp(33px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0 0 10px}.hero p{color:#d7e7d8;font-size:14px}.panel,.stat{border-color:var(--line)}.pane-title,.contenthead h2{font-size:18px;font-weight:650}.section-lbl,.stat-k,th{color:#41604d}.btn,.tab,.help,.upload .desc,.stat-desc,td,th{font-size:12px}.upload{background:#f5f9f3;border-color:#9db4a1}.visbox{background:#edf4ef}.tabs{background:#e7eee6;max-width:100%;flex-wrap:wrap}.tab.active{background:#204c3d;color:white}.table-wrap th{background:#edf3eb}.stat-v{font:500 30px Georgia,serif;margin:7px 0}.viewer-top,.viewer-foot{flex-wrap:wrap}.scoring summary{cursor:pointer;font-size:16px;font-weight:650}.scoring .method{font-size:13px}.range-head{gap:12px}.range-head b{white-space:nowrap}.control:focus-visible,button:focus-visible,.upload:focus-visible{outline:3px solid #8db09c;outline-offset:2px}.app footer{margin:24px 0 0;color:#5e7264;font-size:12px}.toolbar,.contenthead,.left,.panel{min-width:0}.tab,.toolbar .control{max-width:100%}@media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}.left{display:flex;flex-direction:column}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:16px}.tabs{gap:2px}.tab{white-space:normal;padding:7px}.viewer-top{gap:8px}}
 
 body{font-size:13px}.layout{grid-template-columns:310px minmax(0,1fr)}.hero h1{font-size:clamp(30px,4vw,48px)}.panel{min-width:0}.table-wrap{max-height:460px}.table-wrap th{position:sticky;top:0;z-index:1}.stat-desc{white-space:normal}.sequence{font:12px/1.9 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}.seqcdr{color:#a45e16;font-weight:700;background:#fff1d9}.seqmut{color:#ac453d;font-weight:700;text-decoration:underline}.barline{display:grid;grid-template-columns:85px 1fr 72px;align-items:center;gap:12px;margin:9px 0}.barline i{display:block;height:9px;background:#548b70;border-radius:8px}.barline .track{background:#e7eee6;border-radius:8px}.warn{padding:10px;background:#fff5e6;color:#80551d;border-radius:8px;font-size:12px}.visbox{height:400px}.compact td{padding:7px 9px}.panel[hidden]{display:none}.subheading{font-size:13px;font-weight:700;margin:14px 0 8px}.modelpick{margin-bottom:10px}.details{font-size:12px;color:var(--sub)}.nowrap{white-space:nowrap}.tabs .tab{white-space:normal}.status{min-height:20px;overflow-wrap:anywhere}.rowgap{display:flex;gap:7px;flex-wrap:wrap}.sequence mark{background:#fff1d9;color:#92551d}.switchline{display:flex;gap:10px;align-items:center;margin:8px 0}.switchline input{accent-color:var(--teal)}@media(max-width:800px){.layout{display:flex;flex-direction:column}.visbox{height:320px}}
-.hero{background:#173e34}.hero h1{margin:0;font-size:clamp(33px,4.1vw,58px)}.barline:has(.loop-confidence){grid-template-columns:80px minmax(28px,1fr) 70px minmax(100px,155px)}.loop-confidence{font-size:12px}.loop-confidence.low-site{color:#88490e;font-weight:700}@media(max-width:600px){.barline:has(.loop-confidence){grid-template-columns:64px 1fr 62px}.loop-confidence{grid-column:2/-1}}</style></head><body><div class="app"><nav class="back" aria-label="Main navigation"><a href="AP-000-Main.html">← Back to Main</a></nav><header class="hero"><div><h1 style="margin-bottom:10px">Structural Alignment Comparison</h1><p>Align reference and variant antibody structures to measure CDR deviations and rank back-mutation candidates from PSE, PDB, or mmCIF files.</p></div></header><div class="layout"><aside class="left">
-<section class="panel"><h2 class="pane-title">Structure input</h2><div id="dropzone" class="upload" role="button" tabindex="0"><span class="upload-icon">⇪</span><strong>Choose PyMOL session / structure</strong><span class="desc">PSE · PDB · mmCIF · select multiple files</span><div class="file-text" id="filename">Files are processed locally</div></div><input type="file" id="file-input" accept=".pse,.pdb,.ent,.cif,.mmcif" multiple hidden><div class="sp12"></div><button class="btn full" id="clear">Clear workspace</button><p class="help status" id="status" aria-live="polite">Load a session containing two aligned structures to compare.</p></section>
-<section class="panel"><h2 class="pane-title">Model & chain assignment</h2><label class="section-lbl">Reference (WT)</label><select id="ref" class="control modelpick"></select><label class="section-lbl">Comparison (humanized)</label><select id="mob" class="control modelpick"></select><div class="fieldrow"><div><label class="section-lbl">Reference VH</label><select id="rh" class="control"></select></div><div><label class="section-lbl">Comparison VH</label><select id="mh" class="control"></select></div><div><label class="section-lbl">Reference VL</label><select id="rl" class="control"></select></div><div><label class="section-lbl">Comparison VL</label><select id="ml" class="control"></select></div></div><div class="sp12"></div><label class="section-lbl" for="scheme">CDR numbering scheme</label><select class="control" id="scheme"><option value="kabat">Kabat</option><option value="imgt">IMGT</option><option value="chothia">Chothia</option><option value="manual">Manual / approximate</option></select><label class="section-lbl">CDR ranges · reference residue IDs</label><textarea id="ranges" class="control" placeholder="B:25-34=H1; B:49-60=H2; ..."></textarea><button id="auto" class="btn smallbtn" style="margin-top:6px">Auto-detect CDRs</button><p class="help">Ranges use reference structure residue IDs. Standard numbering independently annotates both models via immunum. Select Manual / approximate to edit ranges offline.</p><p class="help" role="status" id="number-note"></p></section>
+.hero{background:#173e34}.hero h1{margin:0;font-size:clamp(33px,4.1vw,58px)}.barline:has(.loop-confidence){grid-template-columns:80px minmax(28px,1fr) 70px minmax(100px,155px)}.loop-confidence{font-size:12px}.loop-confidence.low-site{color:#88490e;font-weight:700}@media(max-width:600px){.barline:has(.loop-confidence){grid-template-columns:64px 1fr 62px}.loop-confidence{grid-column:2/-1}}</style></head><body><div class="app"><nav class="back" aria-label="Main navigation"><a href="AP-000-Main.html">← Back to Main</a></nav><header class="hero"><div><h1 style="margin-bottom:10px">Structural Alignment Comparison</h1><p>Align reference and variant Fv or single-domain antibody (VHH/VH) structures to measure CDR deviations and rank back-mutation candidates from PSE, PDB, or mmCIF files.</p></div></header><div class="layout"><aside class="left">
+<section class="panel"><h2 class="pane-title">Structure input</h2><div id="dropzone" class="upload" role="button" tabindex="0"><span class="upload-icon">⇪</span><strong>Choose PyMOL session / structure</strong><span class="desc">PSE · PDB · mmCIF · select multiple files</span><div class="file-text" id="filename">Files are processed locally</div></div><input type="file" id="file-input" accept=".pse,.pdb,.ent,.cif,.mmcif" multiple hidden><div class="sp12"></div><button class="btn full" id="clear">Clear workspace</button><p class="help status" id="status" aria-live="polite">Load two structures (or a session with two model objects). Single-chain VHH models are supported.</p></section>
+<section class="panel"><h2 class="pane-title">Model & chain assignment</h2><label class="section-lbl" for="domain-mode">Antibody format</label><select id="domain-mode" class="control modelpick"><option value="auto">Auto-detect (single chain or Fv)</option><option value="single">Single domain · VHH / VH</option><option value="paired">Paired domains · VH + VL</option></select><p id="mode-note" class="help">Single-domain mode compares only the selected heavy-like chain in each model.</p><label class="section-lbl">Reference (WT)</label><select id="ref" class="control modelpick"></select><label class="section-lbl">Comparison (humanized)</label><select id="mob" class="control modelpick"></select><div class="fieldrow"><div><label class="section-lbl">Reference VH / VHH</label><select id="rh" class="control"></select></div><div><label class="section-lbl">Comparison VH / VHH</label><select id="mh" class="control"></select></div><div><label class="section-lbl">Reference VL</label><select id="rl" class="control"></select></div><div><label class="section-lbl">Comparison VL</label><select id="ml" class="control"></select></div></div><div class="sp12"></div><label class="section-lbl" for="scheme">CDR numbering scheme</label><select class="control" id="scheme"><option value="kabat">Kabat</option><option value="imgt">IMGT</option><option value="chothia">Chothia</option><option value="manual">Manual / approximate</option></select><label class="section-lbl">CDR ranges · reference residue IDs</label><textarea id="ranges" class="control" placeholder="B:25-34=H1; B:49-60=H2; ..."></textarea><button id="auto" class="btn smallbtn" style="margin-top:6px">Auto-detect CDRs</button><p class="help">Ranges use reference structure residue IDs. Standard numbering independently annotates both models via immunum. Select Manual / approximate to edit ranges offline.</p><p class="help" role="status" id="number-note"></p></section>
 <section class="panel"><h2 class="pane-title">Analysis settings</h2><label class="section-lbl">Superposition</label><select id="fit" class="control"><option value="framework">Framework Cα · VH + VL</option><option value="all">All matched Cα · VH + VL</option><option value="vh">VH framework Cα</option><option value="vl">VL framework Cα</option></select><div class="sp12"></div><label class="section-lbl">Heavy-atom contact cutoff (Å)</label><input id="cut" class="control" type="number" min="2" max="8" step="0.1" value="4.0"><div class="sp12"></div><label class="section-lbl">Framework–CDR cutoff (Å)</label><input id="fwcut" class="control" type="number" min="2" max="12" step="0.5" value="5.0"><label class="switchline"><input id="conf" type="checkbox"> Interpret Cα B-factor as pLDDT</label><button class="btn teal full" id="analyze" disabled>Analyze structures</button></section>
-</aside><main class="right"><div class="stat-grid" id="stats"></div><section class="panel viewer-panel"><div class="viewer-top"><b>Structural superposition · Cα trace</b><div class="toolbar"><select id="viewmode" class="control" style="width:140px"><option value="both">Overlay</option><option value="ref">Reference only</option><option value="mob">Comparison only</option></select><button class="btn smallbtn" id="reset">Reset view</button></div></div><div class="visbox"><canvas id="viewer"></canvas><div id="viewer-empty" class="empty-template" style="position:absolute;inset:0;pointer-events:none">Load two antibody structures to begin.</div></div><div class="viewer-foot"><span class="legend"><span><i class="dot" style="background:#397db4"></i>Reference</span><span><i class="dot" style="background:#df8a40"></i>Comparison</span><span><i class="bar-legend"></i>Thick = CDR</span><span><i class="dot" style="background:#bb5547"></i>Selected site</span><span><i class="dot" style="background:#8b3d88"></i>Target CDR site</span></span><span>Drag to rotate · Scroll to zoom</span></div></section>
+</aside><main class="right"><div class="stat-grid" id="stats"></div><section class="panel viewer-panel"><div class="viewer-top"><b>Structural superposition · Cα trace</b><div class="toolbar"><select id="viewmode" class="control" style="width:140px"><option value="both">Overlay</option><option value="ref">Reference only</option><option value="mob">Comparison only</option></select><button class="btn smallbtn" id="reset">Reset view</button></div></div><div class="visbox"><canvas id="viewer"></canvas><div id="viewer-empty" class="empty-template" style="position:absolute;inset:0;pointer-events:none">Load two antibody structures (Fv or VHH) to begin.</div></div><div class="viewer-foot"><span class="legend"><span><i class="dot" style="background:#397db4"></i>Reference</span><span><i class="dot" style="background:#df8a40"></i>Comparison</span><span><i class="bar-legend"></i>Thick = CDR</span><span><i class="dot" style="background:#bb5547"></i>Selected site</span><span><i class="dot" style="background:#8b3d88"></i>Target CDR site</span></span><span>Drag to rotate · Scroll to zoom</span></div></section>
 <section class="panel"><div class="contenthead"><h2>Analysis dashboard</h2><div class="toolbar"><button id="csv" class="btn smallbtn" disabled>↓ Current CSV</button><button id="allcsv" class="btn smallbtn" disabled>↓ All tables (CSV)</button><button id="pdb" class="btn smallbtn" disabled>↓ Aligned PDB</button><button id="pml" class="btn smallbtn" disabled>↓ PyMOL script</button><button id="fasta" class="btn smallbtn" disabled>↓ FASTA</button></div></div><div class="tabs" id="tabs"></div><div class="sp12"></div><div id="report" class="empty">No results yet.</div><p class="help">RMSD, displacement and SASA are calculated from the input coordinates. Causal back mutation candidates are hypotheses for experimental follow-up.</p></section>
-<details class="panel scoring"><summary>Methods & limitations</summary><div class="method"><p><strong>Session parser:</strong> data-only pickle interpreter; never executes Python classes or callbacks. Supports list-based PyMOL molecule records and first/individual coordinate states. Unsupported layouts fail explicitly. Session display transforms are not applied; each comparison is refitted using matched coordinates.</p><p><strong>Alignment & loop profiling:</strong> Gotoh global sequence alignment with affine gap penalties (match +3, mismatch −1, gap open −8, extend −1). Matched Cα coordinates are fitted by a proper rigid-body quaternion rotation. Global CDR RMSD is measured after the selected common fit, whereas local shape RMSD independently superposes each loop (≥3 Cα) to distinguish internal loop distortion from rigid-body loop tilt alongside Cα–Cβ side-chain vector flips (≥60°). Standard numbering independently annotates Reference and Comparison chains; Manual mode maps Reference ranges via sequence alignment.</p><p><strong>Contacts & causal back mutations:</strong> non-H atoms; unique residue pairs and atom pairs within the chosen cutoff. Framework back mutation candidates are evaluated by root-cause attribution against deformed CDRs rather than proximity alone, integrating side-chain volume change projected onto CDR Cα shift vectors (steric push vs. cavity collapse), loss of polar (≤3.5 Å) or aromatic (≤4.5 Å) interactions, 2-step domino relay through conserved framework mediators (≤4.5 Å), and VH–VL interface torque when CDR-H3/L3 tilts alongside domain reorientation. Disulfide candidates use Sγ–Sγ distance 1.8–2.3 Å. VH–VL orientation change reports relative rigid-body rotation and framework centroid shift (Δd) of independently fitted frameworks. Approximate SASA uses 64 surface samples per atom, 1.4 Å probe and elemental radii; apolar SASA sums carbon and sulfur atoms, while hydrophobic residue SASA sums whole-residue SASA for A/V/I/L/M/F/W/P/Y.</p><p><strong>Confidence:</strong> B-factors are raw values unless you explicitly enable pLDDT interpretation. pLDDT is not thermodynamic stability. PSE support is not guaranteed for other PyMOL serialization variants.</p><p><strong>Scope:</strong> use isolated Fv chains for Fv-specific results. Full Fab/IgG chains include constant domains in chain-wide metrics and fitting. Protein residues require observed Cα. Only blank/A/1 alternate conformers are accepted. FASTA contains coordinate-observed residues. Export aligned PDB and PyMOL script to the same working directory. The PDB uses H/L chain IDs and two MODEL records. Outputs describe calculations on the supplied coordinates, including when the coordinates come from an experimental structure.</p></div></details>
+<details class="panel scoring"><summary>Methods & limitations</summary><div class="method"><p><strong>Session parser:</strong> data-only pickle interpreter; never executes Python classes or callbacks. Supports list-based PyMOL molecule records and first/individual coordinate states. Unsupported layouts fail explicitly. Session display transforms are not applied; each comparison is refitted using matched coordinates.</p><p><strong>Alignment & loop profiling:</strong> Gotoh global sequence alignment with affine gap penalties (match +3, mismatch −1, gap open −8, extend −1). Matched Cα coordinates are fitted by a proper rigid-body quaternion rotation. Global CDR RMSD is measured after the selected common fit, whereas local shape RMSD independently superposes each loop (≥3 Cα) to distinguish internal loop distortion from rigid-body loop tilt alongside Cα–Cβ side-chain vector flips (≥60°). Standard numbering independently annotates Reference and Comparison chains; Manual mode maps Reference ranges via sequence alignment.</p><p><strong>Contacts & causal back mutations:</strong> non-H atoms; unique residue pairs and atom pairs within the chosen cutoff. Framework back mutation candidates are evaluated by root-cause attribution against deformed CDRs rather than proximity alone, integrating side-chain volume change projected onto CDR Cα shift vectors (steric push vs. cavity collapse), loss of polar (≤3.5 Å) or aromatic (≤4.5 Å) interactions, 2-step domino relay through conserved framework mediators (≤4.5 Å), and VH–VL interface torque when CDR-H3/L3 tilts alongside domain reorientation. Disulfide candidates use Sγ–Sγ distance 1.8–2.3 Å. VH–VL orientation change reports relative rigid-body rotation and framework centroid shift (Δd) of independently fitted frameworks. Approximate SASA uses 64 surface samples per atom, 1.4 Å probe and elemental radii; apolar SASA sums carbon and sulfur atoms, while hydrophobic residue SASA sums whole-residue SASA for A/V/I/L/M/F/W/P/Y.</p><p><strong>Confidence:</strong> B-factors are raw values unless you explicitly enable pLDDT interpretation. pLDDT is not thermodynamic stability. PSE support is not guaranteed for other PyMOL serialization variants.</p><p><strong>Single-domain mode:</strong> compares one selected VH/VHH per model (chain IDs may differ). H1–H3, structural alignment, SASA, disulfides and FR–CDR back-mutation analysis remain available. VH–VL contacts, interdomain rotation, buried interface SASA and torque are not applicable. Extra chains are excluded from SASA and fitting. Manual CDR detection is approximate; verify all loop ranges, especially for divergent VHH sequences.</p><p><strong>Scope:</strong> use isolated Fv chains for Fv-specific results. Full Fab/IgG chains include constant domains in chain-wide metrics and fitting. Protein residues require observed Cα. Only blank/A/1 alternate conformers are accepted. FASTA contains coordinate-observed residues. Export aligned PDB and PyMOL script to the same working directory. The PDB uses H/L chain IDs and two MODEL records. Outputs describe calculations on the supplied coordinates, including when the coordinates come from an experimental structure.</p></div></details>
 </main></div><footer>Copyright 2025–2026. Jun Sei-Yong. All rights reserved.</footer></div><script>
 'use strict';
 const AA3={ALA:'A',ARG:'R',ASN:'N',ASP:'D',CYS:'C',GLU:'E',GLN:'Q',GLY:'G',HIS:'H',ILE:'I',LEU:'L',LYS:'K',MET:'M',PHE:'F',PRO:'P',SER:'S',THR:'T',TRP:'W',TYR:'Y',VAL:'V',MSE:'M',SEC:'U'};
@@ -146,10 +146,10 @@ function align(a, b, match = 3, mismatch = -1, open = -8, ext = -1) {
   return out.reverse();
 }
 
-function chainKind(c){let s=c.seq.slice(0,150);if(/W[GQ]Q?G[TSA]/.test(s.slice(75))||/W[VIL][RQK]Q/.test(s.slice(25,50)))return 'H';if(/[FW]G.G[TSA]/.test(s.slice(75))||/WYQQ|WFQQ|WYLQ/.test(s.slice(25,50)))return 'L';return '?'}
+function chainKind(c){let s=c.seq.slice(0,150);if(/W[GQ]Q?G[TSA]/.test(s.slice(75))||/W[VILFY][RQK]Q/.test(s.slice(25,50)))return 'H';if(/[FW]G.G[TSA]/.test(s.slice(75))||/WYQQ|WFQQ|WYLQ/.test(s.slice(25,50)))return 'L';return '?'}
 
 function heavyH2(sequence) {
-  const left = ['WVRQAPGKGLEWVS','WVRQAPGQGLEWMG','WIRQPPGKGLEWIG','WVRQMPGKGLDWIG','WVRQSPGKGLEWLG'];
+  const left = ['WFRQTPGEEREGVS','WFRQAPGKEREGVS','WFRQAPGKERELVA','WVRQAPGKGLEWVS','WVRQAPGQGLEWMG','WIRQPPGKGLEWIG','WVRQMPGKGLDWIG','WVRQSPGKGLEWLG'];
   const right = ['GRFTISRDNAKNSLYL','GRVTMTRDTSISTAYM','DRVTISRDTSKNQFSL','GQVTMSVDKSITTAYL','SRLSINKDNSKSQVFF'];
   function candidates(patterns, low, high, minMatches) {
     const hits = [];
@@ -177,13 +177,19 @@ function heavyH2(sequence) {
   return pairs[0];
 }
 
-function guessCDR(c,kind){const s=c.seq,find=(re,a,b)=>{let z=s.slice(a,b).match(re);return z?a+z.index:-1},c1=find(/C/,17,28),c2raw=find(/[YF][YF]C[^\n]{2,32}[FW]G.G/,70,150),c2=c2raw>=0?c2raw+2:find(/C[^\n]{2,32}[FW]G.G/,75,150);let out=[];function add(a,b,n){if(a>=0&&b>=a&&b<s.length)out.push({chain:c.id,a:c.rs[a].seq,b:c.rs[b].seq,name:kind+n})}if(kind==='H'){const h2=heavyH2(s);if(h2)add(h2.first,h2.last,2)}if(c1<0||c2<0)return out;if(kind==='H'){let w=find(/W[VIL][RQK]Q/,c1+5,c1+30),j=find(/WG.G/,c2+3,c2+36);if(w>=0)add(c1+4,w-1,1);if(j>=0)add(c2+1,j-1,3)}else{let w=find(/W[YF][QYL]/,c1+5,c1+32),y=find(/[ILV]Y/,w+6,w+24),j=find(/[FW]G.G/,c2+3,c2+35);if(w>=0)add(c1+1,w-1,1);if(y>=0)add(y+2,y+8,2);if(j>=0)add(c2+1,j-1,3)}return out.sort((a,b)=>a.name.localeCompare(b.name))}
+function guessCDR(c,kind){const s=c.seq,find=(re,a,b)=>{let z=s.slice(a,b).match(re);return z?a+z.index:-1},c1=find(/C/,17,28),c2raw=find(/[YF][YF]C[^\n]{2,32}[FW]G.G/,70,150),c2=c2raw>=0?c2raw+2:find(/C[^\n]{2,32}[FW]G.G/,75,150);let out=[];function add(a,b,n){if(a>=0&&b>=a&&b<s.length)out.push({chain:c.id,a:c.rs[a].seq,b:c.rs[b].seq,name:kind+n})}if(kind==='H'){const h2=heavyH2(s);if(h2)add(h2.first,h2.last,2)}if(c1<0||c2<0)return out;if(kind==='H'){let w=find(/W[VILFY][RQK]Q/,c1+5,c1+30),j=find(/WG.G/,c2+3,c2+36);if(w>=0)add(c1+4,w-1,1);if(j>=0)add(c2+1,j-1,3)}else{let w=find(/W[YF][QYL]/,c1+5,c1+32),y=find(/[ILV]Y/,w+6,w+24),j=find(/[FW]G.G/,c2+3,c2+35);if(w>=0)add(c1+1,w-1,1);if(y>=0)add(y+2,y+8,2);if(j>=0)add(c2+1,j-1,3)}return out.sort((a,b)=>a.name.localeCompare(b.name))}
 
 function getModel(id){return models[Number($(id).value)]}
 function getChain(mid,cid){return getModel(mid)?.cs.find(c=>c.id===$(cid).value)}
 function options(id,arr,chosen){$(id).replaceChildren(...arr.map(([v,t])=>el('option',{value:v},t)));if(arr.some(a=>String(a[0])===String(chosen)))$(id).value=chosen}
 function chooseChain(m,kind,exclude){return m?.cs.find(c=>chainKind(c)===kind&&c.id!==exclude)?.id||m?.cs.find(c=>c.id!==exclude&&c.rs.length>=75)?.id||m?.cs.find(c=>c.id!==exclude)?.id||''}
-function assign(){for(const [mid,h,l] of [['ref','rh','rl'],['mob','mh','ml']]){let m=getModel(mid);if(!m)continue;let opts=m.cs.map(c=>[c.id,`${c.id} · ${c.rs.length} aa · ${chainKind(c)}`]);let vh=chooseChain(m,'H'),vl=chooseChain(m,'L',vh);options(h,opts,vh);options(l,opts,vl)}return autoRanges()}
+function singleMode(){const mode=$('domain-mode').value;return mode==='single'||(mode==='auto'&&[getModel('ref'),getModel('mob')].some(m=>m?.cs.length===1));}
+function updateMode(){const single=singleMode();for(const id of ['rl','ml']){$(id).disabled=single;if(single)$(id).value='';}
+ const fitMode=$('fit').value;
+ options('fit',single?[['framework','Framework Cα · VH / VHH'],['all','All matched Cα · VH / VHH']]:[['framework','Framework Cα · VH + VL'],['all','All matched Cα · VH + VL'],['vh','VH framework Cα'],['vl','VL framework Cα']],fitMode==='all'?'all':single?'framework':fitMode);
+ $('mode-note').textContent=single?'Single-domain mode: H1–H3 only; VL contacts, buried interface SASA and VH–VL torque are not applicable.':'Paired-domain mode: assign distinct VH and VL in each model. For VHH with antigen/extra chains, select Single domain manually.';
+}
+function assign(){const single=singleMode();for(const [mid,h,l] of [['ref','rh','rl'],['mob','mh','ml']]){let m=getModel(mid);if(!m)continue;let opts=m.cs.map(c=>[c.id,`${c.id} · ${c.rs.length} aa · ${chainKind(c)}`]);let vh=chooseChain(m,'H'),vl=chooseChain(m,'L',vh);options(h,opts,vh);options(l,[['','Not applicable / unassigned'],...opts],single?'':vl)}updateMode();return autoRanges()}
 
 let engineRequest;
 function numberingEngine() {
@@ -264,18 +270,18 @@ function numberedRanges(api, chain, role, scheme) {
 let rangeRequest=0;
 async function autoRanges() {
   const request=++rangeRequest; $('ranges').readOnly=$('scheme').value!=='manual';
-  const h=getChain('ref','rh'), l=getChain('ref','rl'), scheme=$('scheme').value;
+  const h=getChain('ref','rh'), l=singleMode()?null:getChain('ref','rl'), scheme=$('scheme').value;
   $('ranges').value='';
   $('number-note').textContent='';
-  if (!h || !l) return false;
+  if (!h || (!singleMode() && !l)) return false;
   try {
     let ranges;
-    if(scheme==='manual') ranges=[...guessCDR(h,'H'),...guessCDR(l,'L')];
+    if(scheme==='manual') ranges=[...guessCDR(h,'H'),...(l?guessCDR(l,'L'):[])];
     else {
       $('number-note').textContent='Loading numbering engine…';
       const api=await numberingEngine();
       if(request!==rangeRequest) return false;
-      ranges=[...numberedRanges(api,h,'H',scheme),...numberedRanges(api,l,'L',scheme)];
+      ranges=[...numberedRanges(api,h,'H',scheme),...(l?numberedRanges(api,l,'L',scheme):[])];
     }
     $('ranges').value=ranges.map(r=>r.chain+':'+r.a+'-'+r.b+'='+r.name).join('; ');
     $('number-note').textContent='';
@@ -346,7 +352,7 @@ function cbFlipAngle(o, T) {
   return Math.acos(cos) * 180 / Math.PI;
 }
 
-const release = '1.3.0';
+const release = '1.4.0';
 function pymolScript() {
   const lines=['# Antibody Structure Analyzer '+release,'# Run in the directory containing the exported Aligned_antibody_models.pdb.',
     'load Aligned_antibody_models.pdb, asa_aligned','create asa_ref, asa_aligned, 1, 1',
@@ -396,8 +402,9 @@ async function run(){
   try{
     if(!$('ranges').value.trim())throw Error('Set CDR ranges before running the analysis.');
     if(getModel('ref')===getModel('mob'))throw Error('Choose two different model objects');
-    let rh=getChain('ref','rh'),rl=getChain('ref','rl'),mh=getChain('mob','mh'),ml=getChain('mob','ml');
-    if(!rh||!rl||!mh||!ml||rh===rl||mh===ml)throw Error('Select distinct VH and VL chains for both models');
+    let single=singleMode(),rh=getChain('ref','rh'),rl=single?null:getChain('ref','rl'),mh=getChain('mob','mh'),ml=single?null:getChain('mob','ml');
+    if(!rh||!mh||(!single&&(!rl||!ml||rh===rl||mh===ml)))throw Error(single?'Select a VH / VHH chain in both models.':'Select distinct VH and VL chains for both models, or use Single domain mode.');
+    const refChains=[rh,...(single?[]:[rl])],mobChains=[mh,...(single?[]:[ml])],domains=[['H',rh,mh],...(single?[]:[['L',rl,ml]])],refRs=refChains.flatMap(c=>c.rs),mobRs=mobChains.flatMap(c=>c.rs);
     const scheme=$('scheme').value;
     let compMap=null;
     if(scheme!=='manual'){
@@ -405,12 +412,13 @@ async function run(){
       const api=await numberingEngine();
       compMap={
         H:numberedIndices(api,mh,'H',scheme).regMap,
-        L:numberedIndices(api,ml,'L',scheme).regMap
+        ...(single?{}:{L:numberedIndices(api,ml,'L',scheme).regMap})
       };
     }
     let pairs=[],all=[],map={},cdrSetRef=new Set(),cdrSetComp=new Set();
-    for(let [kind,a,b] of [['H',rh,mh],['L',rl,ml]]){
+    for(let [kind,a,b] of domains){
       let regA=regionsFor(a);
+      if(single&&['H1','H2','H3'].some(n=>![...regA.values()].includes(n)))throw Error('Assign all three VHH CDR ranges (H1, H2, H3). Use Manual / approximate to edit residue IDs if needed.');
       if(kind==='H'&&![...regA.values()].includes('H2'))throw Error('CDR-H2 could not be assigned. Check the Reference VH chain and enter its H2 residue range under CDR ranges.');
       let regB=compMap?compMap[kind]:null;
       let al=align(a.seq,b.seq);
@@ -440,7 +448,7 @@ async function run(){
 
     // Step 1: CDR Deformation Profiling (Global RMSD vs Local Shape RMSD vs Rotamer Flip)
     const cdrDiag={};
-    let cdr=['H1','H2','H3','L1','L2','L3'].map(n=>{
+    let cdr=(single?['H1','H2','H3']:['H1','H2','H3','L1','L2','L3']).map(n=>{
       let p=pairs.filter(x=>x.region===n);
       let gRmsd=rms(p);
       let lRmsd=NaN;
@@ -464,12 +472,13 @@ async function run(){
       return [n,p.length,f(gRmsd,3),f(lRmsd,3),Number.isFinite(maxFlip)?f(maxFlip,1)+'°':'—',diag,f(mean(p.map(o=>o.a.ca.b))),f(mean(p.map(o=>o.b.ca.b))),refSeq,compSeq,...(conf?cdrConfidence(p):[])];
     });
 
-    let rc=contacts(rh.rs,rl.rs,cut),mc=contacts(mh.rs,ml.rs,cut);
-    let refS=sasa([...rh.rs,...rl.rs]),mobS=sasa([...mh.rs,...ml.rs]),rhS=sasa(rh.rs),rlS=sasa(rl.rs),mhS=sasa(mh.rs),mlS=sasa(ml.rs);
-    let bsaR=rhS.total+rlS.total-refS.total,bsaM=mhS.total+mlS.total-mobS.total;
+    const emptyContacts=()=>({rows:[],pairs:0,setA:new Set(),setB:new Set()});
+    let rc=single?emptyContacts():contacts(rh.rs,rl.rs,cut),mc=single?emptyContacts():contacts(mh.rs,ml.rs,cut);
+    let refS=sasa(refRs),mobS=sasa(mobRs);
+    let bsaR=single?NaN:sasa(rh.rs).total+sasa(rl.rs).total-refS.total,bsaM=single?NaN:sasa(mh.rs).total+sasa(ml.rs).total-mobS.total;
 
     let angle=NaN,dShift=NaN;
-    try{
+    if(!single)try{
       let hFr=pairs.filter(p=>p.kind==='H'&&p.region==='FR'),lFr=pairs.filter(p=>p.kind==='L'&&p.region==='FR');
       let H=fit(hFr).R,L=fit(lFr).R;
       let tr=H.flat().reduce((s,x,i)=>s+x*L.flat()[i],0);
@@ -600,7 +609,7 @@ async function run(){
       // 4. VH–VL Interface Torque coupling
       let ifaceScore=0;
       const h3Diag=cdrDiag['H3'],l3Diag=cdrDiag['L3'];
-      const cdr3Tilted=(h3Diag.globalRmsd>=0.65 || l3Diag.globalRmsd>=0.65);
+      const cdr3Tilted=!single&&(h3Diag.globalRmsd>=0.65 || l3Diag.globalRmsd>=0.65);
       if(isIface && cdr3Tilted && ((Number.isFinite(angle)&&angle>=1.5)||(Number.isFinite(dShift)&&Math.abs(dShift)>=0.35))){
         const tiltCdr=h3Diag.globalRmsd>=l3Diag.globalRmsd?'H3':'L3';
         const tiltRmsd=Math.max(h3Diag.globalRmsd,l3Diag.globalRmsd);
@@ -655,31 +664,33 @@ async function run(){
     let bf=conf?'pLDDT (assumed)':'Cα B-factor';
     let tables={};
     tables['Overview']=table(['Metric','Reference','Comparison / result'],[
+      ['Antibody format',single?'Single domain (VH / VHH)':'Paired VH + VL',single?'Single domain (VH / VHH)':'Paired VH + VL'],
       ['CDR scheme',scheme,'Independent annotation (manual maps by alignment)'],
       ['Model',getModel('ref').name,getModel('mob').name],
-      ['VH residues',rh.rs.length,mh.rs.length],
-      ['VL residues',rl.rs.length,ml.rs.length],
-      ['Heavy atoms',[rh,rl].flatMap(c=>c.rs).reduce((n,r)=>n+r.atoms.length,0),[mh,ml].flatMap(c=>c.rs).reduce((n,r)=>n+r.atoms.length,0)],
+      [single?'VH / VHH residues':'VH residues',rh.rs.length,mh.rs.length],
+      ...(single?[]:[['VL residues',rl.rs.length,ml.rs.length]]),
+      ['Heavy atoms',refRs.reduce((n,r)=>n+r.atoms.length,0),mobRs.reduce((n,r)=>n+r.atoms.length,0)],
       ['VH mean '+bf,f(mean(rh.rs.map(r=>r.ca.b))),f(mean(mh.rs.map(r=>r.ca.b)))],
-      ['VL mean '+bf,f(mean(rl.rs.map(r=>r.ca.b))),f(mean(ml.rs.map(r=>r.ca.b)))],
+      ...(single?[]:[['VL mean '+bf,f(mean(rl.rs.map(r=>r.ca.b))),f(mean(ml.rs.map(r=>r.ca.b)))]]),
       ['Matched Cα / fit Cα',pairs.length,fitPairs.length],
       ['Overall / fit RMSD (Å)',f(rms(pairs),3),f(rms(fitPairs),3)],
       ['Substitutions / insertions / deletions',changes,`${ins} / ${del}`],
-      ['VH–VL atom contacts',rc.pairs,mc.pairs],
+      ...(single?[]:[['VH–VL atom contacts',rc.pairs,mc.pairs],
       ['VH–VL residue contacts',rc.rows.length,mc.rows.length],
-      ['VH–VL buried SASA total (Å²)',f(bsaR,1),f(bsaM,1)],
+      ['VH–VL buried SASA total (Å²)',f(bsaR,1),f(bsaM,1)]]),
+      ['Total SASA (Å²)',f(refS.total,1),f(mobS.total,1)],
       ['Apolar (C/S) SASA (Å²)',f(refS.apolar,1),f(mobS.apolar,1)],
       ['SASA on hydrophobic residue types (Å²)',f([...refS.res].filter(([r])=>HYDRO.has(r.aa)).reduce((s,[r,a])=>s+a,0),1),f([...mobS.res].filter(([r])=>HYDRO.has(r.aa)).reduce((s,[r,a])=>s+a,0),1)],
-      ['Relative VH–VL rotation / Δd','—',`${f(angle,2)}° / ${Number.isFinite(dShift)?(dShift>=0?'+':'')+dShift.toFixed(2)+' Å':'—'}`]
+      ...(single?[]:[['Relative VH–VL rotation / Δd','—',`${f(angle,2)}° / ${Number.isFinite(dShift)?(dShift>=0?'+':'')+dShift.toFixed(2)+' Å':'—'}`]])
     ]);
     tables['CDR RMSD']=table(['Region','Matched residues','Global RMSD (Å)','Local shape RMSD (Å)','Max Cα–Cβ flip','Deformation mode','Ref mean '+bf,'Comp mean '+bf,'Ref sequence','Comp sequence',...(conf?['Local confidence','Ref minimum','Comp minimum','Ref sites <70','Comp sites <70']:[])],cdr);
     tables['Residue shifts']=table(['Region','Ref residue','Ref 1-letter','Comp residue','Comp 1-letter','Cα shift (Å)','Cα–Cβ flip','Ref '+bf,'Comp '+bf], [...pairs].sort((a,b)=>b.shift-a.shift).map(o=>[o.region,label(o.a),o.a.aa,label(o.b),o.b.aa,f(o.shift,3),Number.isFinite(o.cbAngle)?f(o.cbAngle,1)+'°':'—',f(o.a.ca.b),f(o.b.ca.b)]));
     tables['Mutations']=table(['Domain','Region','Ref residue','Ref 1-letter','Comp residue','Comp 1-letter','Change','ΔVolume (Å³)','Cα shift (Å)'],mut.map(o=>[o.kind,!o.a&&o.rB&&o.rB!=='FR'&&o.rB!=='Insertion'?`${o.rB} (Insertion)`:o.region,label(o.a),o.a?.aa||'—',label(o.b),o.b?.aa||'—',o.a&&o.b?`${o.a.aa}${o.a.seq}→${o.b.aa}${o.b.seq}`:o.a?'Deletion':'Insertion',o.a&&o.b?((VOL[o.b.aa]-VOL[o.a.aa])>=0?'+':'')+(VOL[o.b.aa]-VOL[o.a.aa]):'—',f(o.shift,3)]));
     tables['Back mutations']=table(['Rank','Back mutation (comp ID)','Causal score','Target CDR','Root-cause mechanism','Evidence / pathway','Min CDR dist (Å)','Ref SASA (Å²)'],fw.map((item,idx)=>[idx+1,`${item.o.b.aa}${item.o.b.seq}${item.o.a.aa}`,f(item.score,2),item.targetLabel,item.mechs,item.evidence,f(item.minDist,2),f(item.sasaRefVal,1)]));
-    tables['VH–VL contacts']=table(['Model','VH residue','VL residue','VH 1-letter','VL 1-letter','Atom pairs','Minimum (Å)'],[...rc.rows.map(r=>['Reference',...r]),...mc.rows.map(r=>['Comparison',...r])]);
-    tables['Disulfides']=table(['Model','Cys 1','Cys 2','Sγ distance (Å)'],[...disulfides([...rh.rs,...rl.rs],'Reference'),...disulfides([...mh.rs,...ml.rs],'Comparison')]);
-    tables['Sequences']=table(['Model','Domain','Chain','Sequence'],[['Reference','VH',rh.id,rh.seq],['Reference','VL',rl.id,rl.seq],['Comparison','VH',mh.id,mh.seq],['Comparison','VL',ml.id,ml.seq]]);
-    report={tables,T,pairs,all,map,rh,rl,mh,ml,cdr,cdrSetRef,cdrSetComp,fw,metrics:[['Overall Cα RMSD',f(rms(pairs),3)+' Å',`${pairs.length} matched residues`],['Sequence changes',changes,`${ins} insertions · ${del} deletions`],['Causal back mutations',fw.length,`Top score: ${fw.length?f(fw[0].score,1):'—'}`],['VH–VL contacts',`${rc.rows.length} → ${mc.rows.length}`,`Residue pairs · ${cut} Å`]]};
+    if(!single)tables['VH–VL contacts']=table(['Model','VH residue','VL residue','VH 1-letter','VL 1-letter','Atom pairs','Minimum (Å)'],[...rc.rows.map(r=>['Reference',...r]),...mc.rows.map(r=>['Comparison',...r])]);
+    tables['Disulfides']=table(['Model','Cys 1','Cys 2','Sγ distance (Å)'],[...disulfides(refRs,'Reference'),...disulfides(mobRs,'Comparison')]);
+    tables['Sequences']=table(['Model','Domain','Chain','Sequence'],[...domains.map(([k,a,b])=>['Reference',single?'VH/VHH':k==='H'?'VH':'VL',a.id,a.seq]),...domains.map(([k,a,b])=>['Comparison',single?'VH/VHH':k==='H'?'VH':'VL',b.id,b.seq])]);
+    report={single,tables,T,pairs,all,map,rh,rl,mh,ml,cdr,cdrSetRef,cdrSetComp,fw,metrics:[['Overall Cα RMSD',f(rms(pairs),3)+' Å',`${pairs.length} matched residues`],['Sequence changes',changes,`${ins} insertions · ${del} deletions`],['Causal back mutations',fw.length,`Top score: ${fw.length?f(fw[0].score,1):'—'}`],(single?['Apolar SASA',`${f(refS.apolar,1)} → ${f(mobS.apolar,1)}`,'Å² · isolated selected domain']:['VH–VL contacts',`${rc.rows.length} → ${mc.rows.length}`,`Residue pairs · ${cut} Å`])]};
     highlight=null;render();draw();$('viewer-empty').style.display='none';
     for(let id of ['csv','allcsv','pdb','pml','fasta'])$(id).disabled=false;
     status('Analysis completed. Verify CDR ranges and chain roles. '+(cdr.some(r=>r[1]===0)?'Warning: one or more CDRs were not detected.':''))
@@ -692,7 +703,8 @@ async function run(){
 function makeTable(t,click){let wrap=el('div',{class:'table-wrap'}),tb=el('table',{class:'compact'}),head=el('thead'),tr=el('tr');t.headers.forEach(x=>tr.append(el('th',{},x)));head.append(tr);tb.append(head);let body=el('tbody');for(let row of t.rows){let r=el('tr');row.forEach(x=>r.append(el('td',{},String(x))));if(click)r.onclick=()=>{body.querySelectorAll('tr').forEach(tr=>tr.classList.remove('is-selected'));r.classList.add('is-selected');click(row)};body.append(r)}if(!t.rows.length){let r=el('tr');r.append(el('td',{colspan:t.headers.length},'No matching records'));body.append(r)}tb.append(body);wrap.append(tb);return wrap}
 
 function render(){
-  $('tabs').replaceChildren(...tabs.map(t=>{let b=el('button',{class:'tab'+(active===t?' active':'')},t);b.onclick=()=>{active=t;render()};return b}));
+  if(report&&!report.tables[active])active='Overview';
+  $('tabs').replaceChildren(...tabs.filter(t=>!report||report.tables[t]).map(t=>{let b=el('button',{class:'tab'+(active===t?' active':'')},t);b.onclick=()=>{active=t;render()};return b}));
   let dst=$('report');dst.replaceChildren();dst.className=report?'':'empty';
   $('stats').replaceChildren(...(report?.metrics||[['Overall Cα RMSD','—',''],['Sequence changes','—',''],['Causal back mutations','—',''],['VH–VL contacts','—','']]).map(([k,v,s])=>{let d=el('div',{class:'stat'});d.append(el('div',{class:'stat-k'},k),el('div',{class:'stat-v'},v),el('div',{class:'stat-desc'},s));return d}));
   if(!report){dst.textContent='No results yet.';return}
@@ -714,10 +726,10 @@ function render(){
     dst.append(b,el('p',{class:'help'},($('conf').checked?'Confidence uses matched Cα sites in both models. A single site below 70 triggers caution (below 50: very low). ':'For two AlphaFold predictions, enable “Interpret Cα B-factor as pLDDT” to inspect local confidence. ')+'Global RMSD uses the common superposition; Local shape RMSD fits each loop independently to separate internal distortion from rigid-body tilt.'));
   }
   if(active==='Sequences'){
-    for(let kind of ['H','L']){
+    for(let kind of Object.keys(report.map)){
       let m=report.map[kind],seqA='',seqB='',marks='';
       for(let [i,j] of m.al){let a=m.a.rs[i]?.aa||'-',b=m.b.rs[j]?.aa||'-';seqA+=a;seqB+=b;marks+=a===b?'|':'*'}
-      let p=el('pre',{class:'sequence'});p.textContent='VH/VL: '+kind+'\n';
+      let p=el('pre',{class:'sequence'});p.textContent=(report.single?'VH / VHH: ':'VH/VL: ')+kind+'\n';
       for(let i=0;i<seqA.length;i+=70)p.textContent+=`WT   ${seqA.slice(i,i+70)}\n     ${marks.slice(i,i+70)}\nHU   ${seqB.slice(i,i+70)}\n\n`;
       dst.append(p);
     }
@@ -746,7 +758,7 @@ function draw(){
     {c:report.rl,mode:'ref',cdr:report.cdrSetRef},
     {c:report.mh,mode:'mob',cdr:report.cdrSetComp},
     {c:report.ml,mode:'mob',cdr:report.cdrSetComp}
-  ].map(g=>({...g,p:g.c.rs.map(r=>({r,isCdr:g.cdr.has(r),p:g.mode==='mob'?report.T.apply(r.ca):r.ca}))}));
+  ].filter(g=>g.c).map(g=>({...g,p:g.c.rs.map(r=>({r,isCdr:g.cdr.has(r),p:g.mode==='mob'?report.T.apply(r.ca):r.ca}))}));
   let pts=groups.flatMap(g=>g.p.map(x=>x.p)),center=point([0,1,2].map(k=>mean(pts.map(p=>coord(p)[k])))),radius=Math.max(1,...pts.map(p=>Math.sqrt(d2(p,center)))),scale=Math.min(W,H)/(2.3*radius)*zoom;
   function proj(p){
     let [x,y,z]=coord(p).map((v,k)=>v-coord(center)[k]);
@@ -825,7 +837,7 @@ function csv(t){return [t.headers,...t.rows].map(csvline).join('\r\n')}
 $('csv').onclick=()=>report&&dl('\ufeff'+csv(report.tables[active]),active.replace(/[^a-z0-9]+/gi,'_')+'.csv','text/csv');
 $('allcsv').onclick=()=>report&&dl('\ufeff'+Object.entries(report.tables).map(([n,t])=>csvline([n])+'\r\n'+csv(t)).join('\r\n\r\n'),'Antibody_analysis_all.csv','text/csv');
 $('fasta').onclick=()=>report&&dl(report.tables.Sequences.rows.map(r=>`>${r[0]}_${r[1]}_chain_${r[2]}\n${r[3]}`).join('\n')+'\n','Antibody_sequences.fasta');
-$('pdb').onclick=()=>{if(!report)return;let lines=['REMARK  Reference model 1; aligned comparison model 2; VH H / VL L'];for(let [i,chains] of [[1,[report.rh,report.rl]],[2,[report.mh,report.ml]]]){lines.push('MODEL     '+String(i).padStart(4));let serial=1;for(let [k,c] of chains.entries()){for(let r of c.rs)for(let a of r.atoms){let p=i===1?a:report.T.apply(a),num=String(r.seqN).padStart(4),ins=r.seq.match(/[A-Za-z]$/)?.[0]||' ',bfStr=(Number.isFinite(a.b)?a.b.toFixed(2):'0.00').padStart(6);lines.push('ATOM  '+String(serial++).padStart(5)+' '+a.atom.padStart(4)+' '+r.res3.padStart(3)+' '+(k?'L':'H')+num+ins+'   '+[p.x,p.y,p.z].map(v=>v.toFixed(3).padStart(8)).join('')+'  1.00'+bfStr+'          '+a.elem.padStart(2))}lines.push('TER')}lines.push('ENDMDL')}lines.push('END');dl(lines.join('\n')+'\n','Aligned_antibody_models.pdb')};
+$('pdb').onclick=()=>{if(!report)return;let lines=['REMARK  Reference model 1; aligned comparison model 2; '+(report.single?'VHH/VH H':'VH H / VL L')];for(let [i,chains] of [[1,[report.rh,report.rl]],[2,[report.mh,report.ml]]]){lines.push('MODEL     '+String(i).padStart(4));let serial=1;for(let [k,c] of chains.entries()){if(!c)continue;for(let r of c.rs)for(let a of r.atoms){let p=i===1?a:report.T.apply(a),num=String(r.seqN).padStart(4),ins=r.seq.match(/[A-Za-z]$/)?.[0]||' ',bfStr=(Number.isFinite(a.b)?a.b.toFixed(2):'0.00').padStart(6);lines.push('ATOM  '+String(serial++).padStart(5)+' '+a.atom.padStart(4)+' '+r.res3.padStart(3)+' '+(k?'L':'H')+num+ins+'   '+[p.x,p.y,p.z].map(v=>v.toFixed(3).padStart(8)).join('')+'  1.00'+bfStr+'          '+a.elem.padStart(2))}lines.push('TER')}lines.push('ENDMDL')}lines.push('END');dl(lines.join('\n')+'\n','Aligned_antibody_models.pdb')};
 
 async function load(files){let errs=[],added=0;status('Reading local coordinate records…');for(let f of files){try{if(f.size>100*1024*1024)throw Error('File exceeds 100 MB limit');let ext=f.name.split('.').pop().toLowerCase(),ms=ext==='pse'?await pseModels(new Uint8Array(await f.arrayBuffer()),f.name):ext==='pdb'||ext==='ent'?pdbModels(await f.text(),f.name):cifModels(await f.text(),f.name);ms.forEach(m=>m.source=f.name);models.push(...ms);added+=ms.length}catch(e){errs.push(f.name+': '+e.message)}}$('filename').textContent=models.length+' model objects · '+models.reduce((s,m)=>s+m.atoms,0).toLocaleString()+' protein atoms';if(added)await sync();if(errs.length)status($('status').textContent+' | '+errs.join(' | '))}
 
@@ -837,6 +849,7 @@ $('dropzone').ondragleave=()=>$('dropzone').classList.remove('drag');
 $('dropzone').ondrop=e=>{e.preventDefault();$('dropzone').classList.remove('drag');load([...e.dataTransfer.files])};
 $('clear').onclick=()=>{rangeRequest++;$('number-note').textContent='';models=[];report=null;highlight=null;for(let id of ['ref','mob','rh','rl','mh','ml'])$(id).replaceChildren();for(let id of ['csv','allcsv','pdb','pml','fasta','analyze'])$(id).disabled=true;$('ranges').value='';$('filename').textContent='Files are processed locally';$('viewer-empty').style.display='grid';status('Workspace cleared.');render();draw()};
 $('ref').onchange=$('mob').onchange=assign;
+$('domain-mode').onchange=()=>{invalidateComparison();assign()};
 $('rh').onchange=$('rl').onchange=autoRanges;
 $('auto').onclick=autoRanges;
 $('scheme').onchange=async()=>{invalidateComparison();if(await autoRanges() && models.length>=2)await run()};
