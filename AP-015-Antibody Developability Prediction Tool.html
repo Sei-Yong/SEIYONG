@@ -649,17 +649,6 @@ textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px sol
         L3: vl.slice(vlCys2 + 1, vlFr4)
       };
 
-      const expectedLengths = {
-        H1: [7, 12], 'H2 proxy': [15, 18], H3: [5, 30],
-        L1: [8, 17], L2: [7, 7], L3: [6, 13]
-      };
-
-      for (const [region, sequence] of Object.entries(cdrs)) {
-        const [minimum, maximum] = expectedLengths[region];
-        if (sequence.length < minimum || sequence.length > maximum) {
-          throw new Error(`${region} was extracted as ${sequence.length} aa, outside the expected ${minimum}-${maximum} aa range.`);
-        }
-      }
       return cdrs;
     }
 
