@@ -1,79 +1,80 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Codon Usage Tables</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.55 Inter,"Segoe UI",sans-serif}
 main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,50px)}nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}
 header{margin:20px 0 16px;background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);border-radius:16px}h1{margin:0;font:500 clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.045em}header p{color:#d7e7d8;margin:12px 0 0}
 section{background:white;border:1px solid #cddbd0;border-radius:15px;padding:clamp(14px,3vw,28px)}h2{font-size:21px;margin:0 0 12px}
 .scroll{max-height:68vh;overflow:auto;border:1px solid #d5e1d7;border-radius:8px}
-table{border-spacing:0;width:100%;font-variant-numeric:tabular-nums}thead th{position:sticky;top:0;background:#e6eee6;color:#345541;font-size:14px}
+table{border-spacing:0;width:100%;min-width:680px;table-layout:fixed;font-variant-numeric:tabular-nums}col.codon{width:10%}col.amino{width:10%}col.host{width:20%}
+thead th{position:sticky;top:0;background:#e6eee6;color:#345541;font-size:14px;z-index:1}thead th i{display:block}thead th small{display:block;font-weight:500;font-size:12px}
 td,th{padding:8px 12px;border-bottom:1px solid #e3eae3;text-align:center}tbody th{font-family:ui-monospace,monospace}
 .highlight{background:#e5f1e5;color:#22543a;font-weight:700}footer{margin-top:18px;color:#526b59;font-size:13px}:focus-visible{outline:3px solid #83a990;outline-offset:2px}
+.note{font-size:12px;color:#526b59;margin:10px 0 0}
 @media(max-width:540px){td,th{padding:8px 6px}table{font-size:13px}thead th{font-size:12px}}
 </style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav>
-<header><h1>Codon Usage Tables</h1><p>Compare the usage fraction of each DNA codon across three hosts.</p></header>
-<section><h2 id="usage">Codon usage by host</h2><div class="scroll" tabindex="0" role="region" aria-labelledby="usage"><table><thead><tr><th>Codon</th><th>Amino acid</th><th><i>E. coli</i></th><th><i>S. cerevisiae</i></th><th><i>Homo sapiens</i></th></tr></thead><tbody>
-<tr><th scope="row">TTT</th><td>F</td><td class="highlight">0.58</td><td class="highlight">0.59</td><td>0.45</td></tr>
-<tr><th scope="row">TTC</th><td>F</td><td>0.42</td><td>0.41</td><td class="highlight">0.55</td></tr>
-<tr><th scope="row">TTA</th><td>L</td><td>0.14</td><td>0.28</td><td>0.07</td></tr>
-<tr><th scope="row">TTG</th><td>L</td><td>0.13</td><td class="highlight">0.29</td><td>0.13</td></tr>
-<tr><th scope="row">TAT</th><td>Y</td><td class="highlight">0.59</td><td class="highlight">0.56</td><td>0.43</td></tr>
-<tr><th scope="row">TAC</th><td>Y</td><td>0.41</td><td>0.44</td><td class="highlight">0.57</td></tr>
-<tr><th scope="row">TAA</th><td>*</td><td>0.61</td><td>0.48</td><td>0.28</td></tr>
-<tr><th scope="row">TAG</th><td>*</td><td>0.09</td><td>0.24</td><td>0.20</td></tr>
-<tr><th scope="row">CTT</th><td>L</td><td>0.12</td><td>0.13</td><td>0.13</td></tr>
-<tr><th scope="row">CTC</th><td>L</td><td>0.10</td><td>0.06</td><td>0.20</td></tr>
-<tr><th scope="row">CTA</th><td>L</td><td>0.04</td><td>0.14</td><td>0.07</td></tr>
-<tr><th scope="row">CTG</th><td>L</td><td class="highlight">0.47</td><td>0.11</td><td class="highlight">0.41</td></tr>
-<tr><th scope="row">CAT</th><td>H</td><td class="highlight">0.57</td><td class="highlight">0.64</td><td>0.41</td></tr>
-<tr><th scope="row">CAC</th><td>H</td><td>0.43</td><td>0.36</td><td class="highlight">0.59</td></tr>
-<tr><th scope="row">CAA</th><td>Q</td><td>0.34</td><td class="highlight">0.69</td><td>0.25</td></tr>
-<tr><th scope="row">CAG</th><td>Q</td><td class="highlight">0.66</td><td>0.31</td><td class="highlight">0.75</td></tr>
-<tr><th scope="row">ATT</th><td>I</td><td class="highlight">0.49</td><td class="highlight">0.46</td><td>0.36</td></tr>
-<tr><th scope="row">ATC</th><td>I</td><td>0.39</td><td>0.26</td><td class="highlight">0.48</td></tr>
-<tr><th scope="row">ATA</th><td>I</td><td>0.11</td><td>0.27</td><td>0.16</td></tr>
-<tr><th scope="row">ATG</th><td>M</td><td class="highlight">1.00</td><td class="highlight">1.00</td><td class="highlight">1.00</td></tr>
-<tr><th scope="row">AAT</th><td>N</td><td>0.49</td><td class="highlight">0.59</td><td>0.46</td></tr>
-<tr><th scope="row">AAC</th><td>N</td><td class="highlight">0.51</td><td>0.41</td><td class="highlight">0.54</td></tr>
-<tr><th scope="row">AAA</th><td>K</td><td class="highlight">0.74</td><td class="highlight">0.58</td><td>0.42</td></tr>
-<tr><th scope="row">AAG</th><td>K</td><td>0.26</td><td>0.42</td><td class="highlight">0.58</td></tr>
-<tr><th scope="row">GTT</th><td>V</td><td>0.28</td><td class="highlight">0.39</td><td>0.18</td></tr>
-<tr><th scope="row">GTC</th><td>V</td><td>0.20</td><td>0.21</td><td>0.24</td></tr>
-<tr><th scope="row">GTA</th><td>V</td><td>0.17</td><td>0.21</td><td>0.11</td></tr>
-<tr><th scope="row">GTG</th><td>V</td><td class="highlight">0.35</td><td>0.19</td><td class="highlight">0.47</td></tr>
-<tr><th scope="row">GAT</th><td>D</td><td class="highlight">0.63</td><td class="highlight">0.65</td><td>0.46</td></tr>
-<tr><th scope="row">GAC</th><td>D</td><td>0.37</td><td>0.35</td><td class="highlight">0.54</td></tr>
-<tr><th scope="row">GAA</th><td>E</td><td class="highlight">0.68</td><td class="highlight">0.71</td><td>0.42</td></tr>
-<tr><th scope="row">GAG</th><td>E</td><td>0.32</td><td>0.29</td><td class="highlight">0.58</td></tr>
-<tr><th scope="row">TCT</th><td>S</td><td>0.17</td><td class="highlight">0.26</td><td>0.18</td></tr>
-<tr><th scope="row">TCC</th><td>S</td><td>0.15</td><td>0.16</td><td>0.22</td></tr>
-<tr><th scope="row">TCA</th><td>S</td><td>0.14</td><td>0.21</td><td>0.15</td></tr>
-<tr><th scope="row">TCG</th><td>S</td><td>0.14</td><td>0.10</td><td>0.06</td></tr>
-<tr><th scope="row">TGT</th><td>C</td><td>0.46</td><td class="highlight">0.63</td><td>0.45</td></tr>
-<tr><th scope="row">TGC</th><td>C</td><td class="highlight">0.54</td><td>0.37</td><td class="highlight">0.55</td></tr>
-<tr><th scope="row">TGA</th><td>*</td><td>0.30</td><td>0.29</td><td>0.52</td></tr>
-<tr><th scope="row">TGG</th><td>W</td><td class="highlight">1.00</td><td class="highlight">1.00</td><td class="highlight">1.00</td></tr>
-<tr><th scope="row">CCT</th><td>P</td><td>0.18</td><td>0.31</td><td>0.28</td></tr>
-<tr><th scope="row">CCC</th><td>P</td><td>0.13</td><td>0.15</td><td class="highlight">0.33</td></tr>
-<tr><th scope="row">CCA</th><td>P</td><td>0.20</td><td class="highlight">0.41</td><td>0.27</td></tr>
-<tr><th scope="row">CCG</th><td>P</td><td class="highlight">0.49</td><td>0.12</td><td>0.11</td></tr>
-<tr><th scope="row">CGT</th><td>R</td><td class="highlight">0.36</td><td>0.15</td><td>0.08</td></tr>
-<tr><th scope="row">CGC</th><td>R</td><td class="highlight">0.36</td><td>0.06</td><td>0.19</td></tr>
-<tr><th scope="row">CGA</th><td>R</td><td>0.07</td><td>0.07</td><td>0.11</td></tr>
-<tr><th scope="row">CGG</th><td>R</td><td>0.11</td><td>0.04</td><td class="highlight">0.21</td></tr>
-<tr><th scope="row">ACT</th><td>T</td><td>0.19</td><td class="highlight">0.35</td><td>0.24</td></tr>
-<tr><th scope="row">ACC</th><td>T</td><td>0.40</td><td>0.22</td><td class="highlight">0.36</td></tr>
-<tr><th scope="row">ACA</th><td>T</td><td>0.17</td><td>0.30</td><td>0.28</td></tr>
-<tr><th scope="row">ACG</th><td>T</td><td class="highlight">0.25</td><td>0.13</td><td>0.12</td></tr>
-<tr><th scope="row">AGT</th><td>S</td><td>0.16</td><td>0.16</td><td>0.15</td></tr>
-<tr><th scope="row">AGC</th><td>S</td><td class="highlight">0.25</td><td>0.11</td><td class="highlight">0.24</td></tr>
-<tr><th scope="row">AGA</th><td>R</td><td>0.07</td><td class="highlight">0.48</td><td>0.20</td></tr>
-<tr><th scope="row">AGG</th><td>R</td><td>0.04</td><td>0.21</td><td>0.20</td></tr>
-<tr><th scope="row">GCT</th><td>A</td><td>0.18</td><td class="highlight">0.38</td><td>0.26</td></tr>
-<tr><th scope="row">GCC</th><td>A</td><td>0.26</td><td>0.22</td><td class="highlight">0.40</td></tr>
-<tr><th scope="row">GCA</th><td>A</td><td>0.23</td><td>0.29</td><td>0.23</td></tr>
-<tr><th scope="row">GCG</th><td>A</td><td class="highlight">0.33</td><td>0.11</td><td>0.11</td></tr>
-<tr><th scope="row">GGT</th><td>G</td><td>0.35</td><td class="highlight">0.47</td><td>0.16</td></tr>
-<tr><th scope="row">GGC</th><td>G</td><td class="highlight">0.37</td><td>0.19</td><td class="highlight">0.34</td></tr>
-<tr><th scope="row">GGA</th><td>G</td><td>0.13</td><td>0.22</td><td>0.25</td></tr>
-<tr><th scope="row">GGG</th><td>G</td><td>0.15</td><td>0.12</td><td>0.25</td></tr></tbody></table></div></section><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main></body></html>
+<header><h1>Codon Usage Tables</h1><p>Compare synonymous codon usage fractions across four expression hosts.</p></header>
+<section><h2 id="usage">Codon usage by host</h2><div class="scroll" tabindex="0" role="region" aria-labelledby="usage"><table><colgroup><col class="codon"><col class="amino"><col class="host" span="4"></colgroup><thead><tr><th scope="col">Codon</th><th scope="col">Amino acid</th><th scope="col"><i>E. coli</i></th><th scope="col"><i>S. cerevisiae</i></th><th scope="col"><i>Homo sapiens</i></th><th scope="col"><i>Cricetulus griseus</i><small>CHO (species reference)</small></th></tr></thead><tbody>
+<tr><th scope="row">TTT</th><td>F</td><td class="highlight">0.58</td><td class="highlight">0.59</td><td>0.45</td><td>0.47</td></tr>
+<tr><th scope="row">TTC</th><td>F</td><td>0.42</td><td>0.41</td><td class="highlight">0.55</td><td class="highlight">0.53</td></tr>
+<tr><th scope="row">TTA</th><td>L</td><td>0.14</td><td>0.28</td><td>0.07</td><td>0.07</td></tr>
+<tr><th scope="row">TTG</th><td>L</td><td>0.13</td><td class="highlight">0.29</td><td>0.13</td><td>0.14</td></tr>
+<tr><th scope="row">TAT</th><td>Y</td><td class="highlight">0.59</td><td class="highlight">0.56</td><td>0.43</td><td>0.44</td></tr>
+<tr><th scope="row">TAC</th><td>Y</td><td>0.41</td><td>0.44</td><td class="highlight">0.57</td><td class="highlight">0.56</td></tr>
+<tr><th scope="row">TAA</th><td>*</td><td class="highlight">0.61</td><td class="highlight">0.48</td><td>0.28</td><td>0.26</td></tr>
+<tr><th scope="row">TAG</th><td>*</td><td>0.09</td><td>0.24</td><td>0.20</td><td>0.22</td></tr>
+<tr><th scope="row">CTT</th><td>L</td><td>0.12</td><td>0.13</td><td>0.13</td><td>0.13</td></tr>
+<tr><th scope="row">CTC</th><td>L</td><td>0.10</td><td>0.06</td><td>0.20</td><td>0.19</td></tr>
+<tr><th scope="row">CTA</th><td>L</td><td>0.04</td><td>0.14</td><td>0.07</td><td>0.08</td></tr>
+<tr><th scope="row">CTG</th><td>L</td><td class="highlight">0.47</td><td>0.11</td><td class="highlight">0.41</td><td class="highlight">0.39</td></tr>
+<tr><th scope="row">CAT</th><td>H</td><td class="highlight">0.57</td><td class="highlight">0.64</td><td>0.41</td><td>0.44</td></tr>
+<tr><th scope="row">CAC</th><td>H</td><td>0.43</td><td>0.36</td><td class="highlight">0.59</td><td class="highlight">0.56</td></tr>
+<tr><th scope="row">CAA</th><td>Q</td><td>0.34</td><td class="highlight">0.69</td><td>0.25</td><td>0.24</td></tr>
+<tr><th scope="row">CAG</th><td>Q</td><td class="highlight">0.66</td><td>0.31</td><td class="highlight">0.75</td><td class="highlight">0.76</td></tr>
+<tr><th scope="row">ATT</th><td>I</td><td class="highlight">0.49</td><td class="highlight">0.46</td><td>0.36</td><td>0.35</td></tr>
+<tr><th scope="row">ATC</th><td>I</td><td>0.39</td><td>0.26</td><td class="highlight">0.48</td><td class="highlight">0.51</td></tr>
+<tr><th scope="row">ATA</th><td>I</td><td>0.11</td><td>0.27</td><td>0.16</td><td>0.14</td></tr>
+<tr><th scope="row">ATG</th><td>M</td><td class="highlight">1.00</td><td class="highlight">1.00</td><td class="highlight">1.00</td><td class="highlight">1.00</td></tr>
+<tr><th scope="row">AAT</th><td>N</td><td>0.49</td><td class="highlight">0.59</td><td>0.46</td><td>0.45</td></tr>
+<tr><th scope="row">AAC</th><td>N</td><td class="highlight">0.51</td><td>0.41</td><td class="highlight">0.54</td><td class="highlight">0.55</td></tr>
+<tr><th scope="row">AAA</th><td>K</td><td class="highlight">0.74</td><td class="highlight">0.58</td><td>0.42</td><td>0.39</td></tr>
+<tr><th scope="row">AAG</th><td>K</td><td>0.26</td><td>0.42</td><td class="highlight">0.58</td><td class="highlight">0.61</td></tr>
+<tr><th scope="row">GTT</th><td>V</td><td>0.28</td><td class="highlight">0.39</td><td>0.18</td><td>0.18</td></tr>
+<tr><th scope="row">GTC</th><td>V</td><td>0.20</td><td>0.21</td><td>0.24</td><td>0.24</td></tr>
+<tr><th scope="row">GTA</th><td>V</td><td>0.17</td><td>0.21</td><td>0.11</td><td>0.12</td></tr>
+<tr><th scope="row">GTG</th><td>V</td><td class="highlight">0.35</td><td>0.19</td><td class="highlight">0.47</td><td class="highlight">0.46</td></tr>
+<tr><th scope="row">GAT</th><td>D</td><td class="highlight">0.63</td><td class="highlight">0.65</td><td>0.46</td><td>0.47</td></tr>
+<tr><th scope="row">GAC</th><td>D</td><td>0.37</td><td>0.35</td><td class="highlight">0.54</td><td class="highlight">0.53</td></tr>
+<tr><th scope="row">GAA</th><td>E</td><td class="highlight">0.68</td><td class="highlight">0.71</td><td>0.42</td><td>0.41</td></tr>
+<tr><th scope="row">GAG</th><td>E</td><td>0.32</td><td>0.29</td><td class="highlight">0.58</td><td class="highlight">0.59</td></tr>
+<tr><th scope="row">TCT</th><td>S</td><td>0.17</td><td class="highlight">0.26</td><td>0.18</td><td class="highlight">0.22</td></tr>
+<tr><th scope="row">TCC</th><td>S</td><td>0.15</td><td>0.16</td><td>0.22</td><td class="highlight">0.22</td></tr>
+<tr><th scope="row">TCA</th><td>S</td><td>0.14</td><td>0.21</td><td>0.15</td><td>0.14</td></tr>
+<tr><th scope="row">TCG</th><td>S</td><td>0.14</td><td>0.10</td><td>0.06</td><td>0.05</td></tr>
+<tr><th scope="row">TGT</th><td>C</td><td>0.46</td><td class="highlight">0.63</td><td>0.45</td><td>0.47</td></tr>
+<tr><th scope="row">TGC</th><td>C</td><td class="highlight">0.54</td><td>0.37</td><td class="highlight">0.55</td><td class="highlight">0.53</td></tr>
+<tr><th scope="row">TGA</th><td>*</td><td>0.30</td><td>0.29</td><td class="highlight">0.52</td><td class="highlight">0.53</td></tr>
+<tr><th scope="row">TGG</th><td>W</td><td class="highlight">1.00</td><td class="highlight">1.00</td><td class="highlight">1.00</td><td class="highlight">1.00</td></tr>
+<tr><th scope="row">CCT</th><td>P</td><td>0.18</td><td>0.31</td><td>0.28</td><td>0.31</td></tr>
+<tr><th scope="row">CCC</th><td>P</td><td>0.13</td><td>0.15</td><td class="highlight">0.33</td><td class="highlight">0.32</td></tr>
+<tr><th scope="row">CCA</th><td>P</td><td>0.20</td><td class="highlight">0.41</td><td>0.27</td><td>0.29</td></tr>
+<tr><th scope="row">CCG</th><td>P</td><td class="highlight">0.49</td><td>0.12</td><td>0.11</td><td>0.08</td></tr>
+<tr><th scope="row">CGT</th><td>R</td><td class="highlight">0.36</td><td>0.15</td><td>0.08</td><td>0.11</td></tr>
+<tr><th scope="row">CGC</th><td>R</td><td class="highlight">0.36</td><td>0.06</td><td>0.19</td><td>0.18</td></tr>
+<tr><th scope="row">CGA</th><td>R</td><td>0.07</td><td>0.07</td><td>0.11</td><td>0.14</td></tr>
+<tr><th scope="row">CGG</th><td>R</td><td>0.11</td><td>0.04</td><td class="highlight">0.21</td><td class="highlight">0.19</td></tr>
+<tr><th scope="row">ACT</th><td>T</td><td>0.19</td><td class="highlight">0.35</td><td>0.24</td><td>0.26</td></tr>
+<tr><th scope="row">ACC</th><td>T</td><td class="highlight">0.40</td><td>0.22</td><td class="highlight">0.36</td><td class="highlight">0.37</td></tr>
+<tr><th scope="row">ACA</th><td>T</td><td>0.17</td><td>0.30</td><td>0.28</td><td>0.29</td></tr>
+<tr><th scope="row">ACG</th><td>T</td><td>0.25</td><td>0.13</td><td>0.12</td><td>0.08</td></tr>
+<tr><th scope="row">AGT</th><td>S</td><td>0.16</td><td>0.16</td><td>0.15</td><td>0.15</td></tr>
+<tr><th scope="row">AGC</th><td>S</td><td class="highlight">0.25</td><td>0.11</td><td class="highlight">0.24</td><td class="highlight">0.22</td></tr>
+<tr><th scope="row">AGA</th><td>R</td><td>0.07</td><td class="highlight">0.48</td><td>0.20</td><td class="highlight">0.19</td></tr>
+<tr><th scope="row">AGG</th><td>R</td><td>0.04</td><td>0.21</td><td>0.20</td><td class="highlight">0.19</td></tr>
+<tr><th scope="row">GCT</th><td>A</td><td>0.18</td><td class="highlight">0.38</td><td>0.26</td><td>0.32</td></tr>
+<tr><th scope="row">GCC</th><td>A</td><td>0.26</td><td>0.22</td><td class="highlight">0.40</td><td class="highlight">0.37</td></tr>
+<tr><th scope="row">GCA</th><td>A</td><td>0.23</td><td>0.29</td><td>0.23</td><td>0.23</td></tr>
+<tr><th scope="row">GCG</th><td>A</td><td class="highlight">0.33</td><td>0.11</td><td>0.11</td><td>0.07</td></tr>
+<tr><th scope="row">GGT</th><td>G</td><td>0.35</td><td class="highlight">0.47</td><td>0.16</td><td>0.20</td></tr>
+<tr><th scope="row">GGC</th><td>G</td><td class="highlight">0.37</td><td>0.19</td><td class="highlight">0.34</td><td class="highlight">0.34</td></tr>
+<tr><th scope="row">GGA</th><td>G</td><td>0.13</td><td>0.22</td><td>0.25</td><td>0.25</td></tr>
+<tr><th scope="row">GGG</th><td>G</td><td>0.15</td><td>0.12</td><td>0.25</td><td>0.21</td></tr></tbody></table></div><p class="note">Highlighted cells indicate the highest reported fraction among synonymous codons for each amino acid (or stop) in each host; ties at the displayed precision are retained. CHO uses the supplied <i>C. griseus</i> species-level reference, not a cell-line-specific dataset. All fractions are retained as supplied, including rounding.</p></section><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main></body></html>
