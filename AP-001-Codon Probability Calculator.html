@@ -1,143 +1,71 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Codon to Amino Acid Probability Calculator</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1d382f;font:15px/1.55 Inter,"Segoe UI",sans-serif}main{width:min(1120px,100%);margin:auto;padding:clamp(18px,4vw,50px)}nav a{color:#426351;text-decoration:none}nav a:hover{text-decoration:underline}header{margin:22px 0 26px}h1{font:500 clamp(33px,5vw,58px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:0}h2,summary{font-size:18px;font-weight:650;margin:0 0 12px}.work,.refs{display:grid;gap:16px;align-items:start}.work{grid-template-columns:1.12fr 1fr}.refs{grid-template-columns:1.65fr 1fr;margin-top:16px}section,details{border:1px solid #cdd9ce;border-radius:15px;padding:clamp(16px,2.5vw,27px);background:white;min-width:0}.entry{background:#193e33;color:white;border-color:#193e33}form label{font-size:20px;font-weight:600}p{color:#52695b;font-size:14px;margin:4px 0 15px}.entry p{color:#d1e2d6}.controls{display:flex;gap:8px;flex-wrap:wrap}input,button{font:inherit;border-radius:6px}input[type=text]{min-width:0;flex:1 1 130px;padding:11px 14px;border:1px solid #759c87;background:#fbfdf8;color:#1d382f;font:18px ui-monospace,monospace}button{background:#cfdfa4;color:#203b2d;font-weight:700;border:0;padding:10px 18px;cursor:pointer}button:hover{background:#e4edc7}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #91b888;outline-offset:2px}.result{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0 0;border-top:1px solid #557669;padding-top:14px}.result:empty{display:none}.stop{color:#ffb7b3}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font:14px/1.35 ui-monospace,monospace;font-variant-numeric:tabular-nums}th,td{text-align:center;padding:7px;border-bottom:1px solid #dce6dd}th{background:#edf3ea;color:#315740}.codon-table th[rowspan]{color:#1d523a}.stop-cell{color:#973e46;background:#fff0ef}input[type=number]{width:100%;min-width:35px;border:1px solid #b4c7b8;background:#f8faf5;text-align:center;padding:6px 2px;color:#193e33}.mix td{padding:4px}.mix table{table-layout:fixed}.mix th:first-child{width:48px}summary{cursor:pointer;color:#274936;margin:0}details[open] summary{margin-bottom:16px}footer{margin-top:24px;font-size:12px;color:#627367}@media(max-width:740px){.work,.refs{grid-template-columns:minmax(0,1fr)}.codon-table{min-width:520px}}
-</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav><header><h1>Codon to amino acid<br>probability calculator</h1></header>
-<div class="work"><section class="entry"><form onsubmit="event.preventDefault();calculateCodon()"><label for="codonInput">Input codon</label><p>Enter three bases. Use uppercase for standard or degenerate bases and lowercase a, t, g or c for a spiked base.</p><div class="controls"><input id="codonInput" type="text" placeholder="ATC, ATc or NNK" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Calculate</button></div></form><div class="result" id="result" role="status" aria-live="polite"></div></section>
-<section class="mix"><h2>Spiked oligo probabilities</h2><p>Enter the base mixture (%) for each lowercase input.</p><table>
-          <thead>
-            <tr>
-              <th>Base</th><th>A</th><th>T</th><th>G</th><th>C</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>a</td><td><input type="number" id="A_A" aria-label="Spiked a to A percent" value="70"></td><td><input type="number" id="A_T" aria-label="Spiked a to T percent" value="10"></td><td><input type="number" id="A_G" aria-label="Spiked a to G percent" value="10"></td><td><input type="number" id="A_C" aria-label="Spiked a to C percent" value="10"></td></tr>
-            <tr><td>t</td><td><input type="number" id="T_A" aria-label="Spiked t to A percent" value="10"></td><td><input type="number" id="T_T" aria-label="Spiked t to T percent" value="70"></td><td><input type="number" id="T_G" aria-label="Spiked t to G percent" value="10"></td><td><input type="number" id="T_C" aria-label="Spiked t to C percent" value="10"></td></tr>
-            <tr><td>g</td><td><input type="number" id="G_A" aria-label="Spiked g to A percent" value="10"></td><td><input type="number" id="G_T" aria-label="Spiked g to T percent" value="10"></td><td><input type="number" id="G_G" aria-label="Spiked g to G percent" value="70"></td><td><input type="number" id="G_C" aria-label="Spiked g to C percent" value="10"></td></tr>
-            <tr><td>c</td><td><input type="number" id="C_A" aria-label="Spiked c to A percent" value="10"></td><td><input type="number" id="C_T" aria-label="Spiked c to T percent" value="10"></td><td><input type="number" id="C_G" aria-label="Spiked c to G percent" value="10"></td><td><input type="number" id="C_C" aria-label="Spiked c to C percent" value="70"></td></tr>
-          </tbody>
-        </table></section></div><div class="refs"><details open><summary>Codon table</summary><div class="scroll"><table class="codon-table">
-          <tr><th rowspan="2"></th><th colspan="2">T</th><th colspan="2">C</th><th colspan="2">A</th><th colspan="2">G</th></tr>
-          <tr><th>Triplet</th><th>AA</th><th>Triplet</th><th>AA</th><th>Triplet</th><th>AA</th><th>Triplet</th><th>AA</th></tr>
-          <tr><th rowspan="4">T</th><td>TTT</td><td>F</td><td>TCT</td><td>S</td><td>TAT</td><td>Y</td><td>TGT</td><td>C</td></tr>
-          <tr><td>TTC</td><td>F</td><td>TCC</td><td>S</td><td>TAC</td><td>Y</td><td>TGC</td><td>C</td></tr>
-          <tr><td>TTA</td><td>L</td><td>TCA</td><td>S</td><td>TAA</td><td class="stop-cell">*(Ochre)</td><td>TGA</td><td class="stop-cell">*(Opal)</td></tr>
-          <tr><td>TTG</td><td>L</td><td>TCG</td><td>S</td><td>TAG</td><td class="stop-cell">*(Amber)</td><td>TGG</td><td>W</td></tr>
-          <tr><th rowspan="4">C</th><td>CTT</td><td>L</td><td>CCT</td><td>P</td><td>CAT</td><td>H</td><td>CGT</td><td>R</td></tr>
-          <tr><td>CTC</td><td>L</td><td>CCC</td><td>P</td><td>CAC</td><td>H</td><td>CGC</td><td>R</td></tr>
-          <tr><td>CTA</td><td>L</td><td>CCA</td><td>P</td><td>CAA</td><td>Q</td><td>CGA</td><td>R</td></tr>
-          <tr><td>CTG</td><td>L</td><td>CCG</td><td>P</td><td>CAG</td><td>Q</td><td>CGG</td><td>R</td></tr>
-          <tr><th rowspan="4">A</th><td>ATT</td><td>I</td><td>ACT</td><td>T</td><td>AAT</td><td>N</td><td>AGT</td><td>S</td></tr>
-          <tr><td>ATC</td><td>I</td><td>ACC</td><td>T</td><td>AAC</td><td>N</td><td>AGC</td><td>S</td></tr>
-          <tr><td>ATA</td><td>I</td><td>ACA</td><td>T</td><td>AAA</td><td>K</td><td>AGA</td><td>R</td></tr>
-          <tr><td>ATG</td><td>M</td><td>ACG</td><td>T</td><td>AAG</td><td>K</td><td>AGG</td><td>R</td></tr>
-          <tr><th rowspan="4">G</th><td>GTT</td><td>V</td><td>GCT</td><td>A</td><td>GAT</td><td>D</td><td>GGT</td><td>G</td></tr>
-          <tr><td>GTC</td><td>V</td><td>GCC</td><td>A</td><td>GAC</td><td>D</td><td>GGC</td><td>G</td></tr>
-          <tr><td>GTA</td><td>V</td><td>GCA</td><td>A</td><td>GAA</td><td>E</td><td>GGA</td><td>G</td></tr>
-          <tr><td>GTG</td><td>V</td><td>GCG</td><td>A</td><td>GAG</td><td>E</td><td>GGG</td><td>G</td></tr>
-        </table></div></details><details open><summary>Degenerate codon table</summary><table>
-          <tr><th>Symbol</th><th>Represents</th></tr>
-          <tr><td>R</td><td>A or G</td></tr>
-          <tr><td>Y</td><td>C or T</td></tr>
-          <tr><td>S</td><td>G or C</td></tr>
-          <tr><td>W</td><td>A or T</td></tr>
-          <tr><td>K</td><td>G or T</td></tr>
-          <tr><td>M</td><td>A or C</td></tr>
-          <tr><td>B</td><td>C or G or T</td></tr>
-          <tr><td>D</td><td>A or G or T</td></tr>
-          <tr><td>H</td><td>A or C or T</td></tr>
-          <tr><td>V</td><td>A or C or G</td></tr>
-          <tr><td>N</td><td>A or C or G or T</td></tr>
-        </table></details></div><footer>Copyright 2025–2026. Jun Sei-Yong. All rights reserved.</footer></main><script>
-    const staticBaseProbabilities = {
-      A: {'A': 1.0}, T: {'T': 1.0}, G: {'G': 1.0}, C: {'C': 1.0},
-      N: {'A': 0.25, 'C': 0.25, 'T': 0.25, 'G': 0.25},
-      K: {'G': 0.5, 'T': 0.5}, M: {'A': 0.5, 'C': 0.5},
-      R: {'A': 0.5, 'G': 0.5}, Y: {'C': 0.5, 'T': 0.5},
-      S: {'C': 0.5, 'G': 0.5}, W: {'A': 0.5, 'T': 0.5},
-      B: {'C': 1/3, 'G': 1/3, 'T': 1/3}, D: {'A': 1/3, 'G': 1/3, 'T': 1/3},
-      H: {'A': 1/3, 'C': 1/3, 'T': 1/3}, V: {'A': 1/3, 'C': 1/3, 'G': 1/3}
-    };
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Degenerate Codon &amp; Library Design Tool</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.55 Inter,"Segoe UI",sans-serif}main{max-width:1200px;margin:auto;padding:clamp(16px,4vw,48px)}nav a,a{color:#45634f}nav a{text-decoration:none}header{background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);border-radius:16px;margin:20px 0 16px}h1{font:500 clamp(34px,5vw,56px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}header p{color:#d7e7d8;margin:12px 0 0}section,details{background:white;border:1px solid #cddbd0;border-radius:15px;padding:clamp(16px,3vw,26px);margin:16px 0;min-width:0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:18px 0 8px}p,.hint{font-size:13px;color:#526b59;margin:6px 0 12px}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}input,select,textarea,button{font:inherit;border-radius:7px}input,select,textarea{width:100%;padding:8px 10px;border:1px solid #afc3b5;background:#f8faf6;color:#193d32}textarea{resize:vertical;font-family:monospace;min-height:76px}button{border:1px solid #205d48;background:#205d48;color:white;padding:9px 14px;font-weight:650;cursor:pointer}button:hover{background:#193d32}.secondary{background:white;color:#205d48}.secondary:hover{background:#edf4ed}button:disabled{opacity:.5;cursor:default}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.actions button{font-size:13px}.scroll{overflow:auto;border:1px solid #dce5dc;border-radius:8px;max-height:520px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:center;padding:7px 9px;border-bottom:1px solid #e0e8e0;border-right:1px solid #e0e8e0;font-size:13px}th:last-child,td:last-child{border-right:0}th{background:#edf3ed;color:#345541;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}.mix input{padding:5px;min-width:54px;text-align:center}.mix td{padding:5px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}.metric{background:#edf4ed;border:1px solid #dce8dc;padding:12px;border-radius:9px;min-width:0}.metric span{display:block;font-size:12px;color:#45634f}.metric strong{display:block;font:500 25px/1.25 Georgia,serif;overflow-wrap:anywhere}.danger{color:#a23842!important}.warn{padding:10px 12px;border-radius:8px;color:#81551d;background:#fff4dc;font-size:13px;margin:10px 0}.warn:empty{display:none}.barrow{display:grid;grid-template-columns:minmax(84px,125px) minmax(0,1fr) 70px;align-items:center;gap:8px;margin:4px 0;font-size:13px}.track{height:12px;background:#eaf0e9;border-radius:3px;overflow:hidden}.bar{height:100%;background:#568b68;border-radius:3px}.bar.stop{background:#bd6565}.num{text-align:right;font-variant-numeric:tabular-nums}.check{display:flex;gap:7px;align-items:center;font-size:14px}.check input{width:auto}.aa-picker{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0}.aa-picker button{padding:5px;background:#fff;color:#205d48;border-color:#b8c9ba}.aa-picker button[aria-pressed=true]{background:#205d48;color:white}.aa-picker.excl button[aria-pressed=true]{background:#a23842;color:white;border-color:#a23842}.heat{background:#e1eee1;font-weight:650}summary{cursor:pointer;font-weight:650}footer{font-size:12px;color:#526b59;margin:24px 0}:focus-visible{outline:3px solid #83a990;outline-offset:2px}.mono{font-family:ui-monospace,monospace}.toplinks{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}.empty{color:#526b59;font-size:13px} [hidden]{display:none!important}@media(max-width:730px){.grid{grid-template-columns:1fr}.aa-picker{grid-template-columns:repeat(5,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spike-panel{border-left:1px solid #dce5dc;padding-left:16px;min-width:0;scroll-margin-top:16px}.spike-heading{margin:18px 0 12px}.spike-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.spike-panel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.spike-panel .scroll{max-width:100%}.spike-panel textarea{min-height:72px}.spike-panel .actions button{font-size:12px}@media(max-width:730px){.spike-panel{border-left:0;border-top:1px solid #dce5dc;padding-left:0;padding-top:10px}}
 
-    const codonTable = {
-      'ATA': 'I', 'ATC': 'I', 'ATT': 'I', 'ATG': 'M', 'ACA': 'T', 'ACC': 'T', 'ACG': 'T', 'ACT': 'T',
-      'AAC': 'N', 'AAT': 'N', 'AAA': 'K', 'AAG': 'K', 'AGC': 'S', 'AGT': 'S', 'AGA': 'R', 'AGG': 'R',
-      'CTA': 'L', 'CTC': 'L', 'CTG': 'L', 'CTT': 'L', 'CCA': 'P', 'CCC': 'P', 'CCG': 'P', 'CCT': 'P',
-      'CAC': 'H', 'CAT': 'H', 'CAA': 'Q', 'CAG': 'Q', 'CGA': 'R', 'CGC': 'R', 'CGG': 'R', 'CGT': 'R',
-      'GTA': 'V', 'GTC': 'V', 'GTG': 'V', 'GTT': 'V', 'GCA': 'A', 'GCC': 'A', 'GCG': 'A', 'GCT': 'A',
-      'GAC': 'D', 'GAT': 'D', 'GAA': 'E', 'GAG': 'E', 'GGA': 'G', 'GGC': 'G', 'GGG': 'G', 'GGT': 'G',
-      'TCA': 'S', 'TCC': 'S', 'TCG': 'S', 'TCT': 'S', 'TTC': 'F', 'TTT': 'F', 'TTA': 'L', 'TTG': 'L',
-      'TAC': 'Y', 'TAT': 'Y', 'TAA': '*', 'TAG': '*', 'TGC': 'C', 'TGT': 'C', 'TGA': '*', 'TGG': 'W'
-    };
+.reference-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(150px,1fr);gap:18px;align-items:start}.reference-grid h3{margin:15px 0 9px}.codon-reference,.iupac-reference{max-height:none}.codon-matrix{table-layout:fixed;min-width:600px;white-space:normal}.codon-matrix th{position:static;text-align:center;background:#dce9dc;color:#244a35}.codon-matrix th.axis{width:53px}.codon-matrix th.row-base{background:#e5eee2;font-size:17px;vertical-align:middle}.codon-matrix td{padding:7px 8px;vertical-align:middle;border:1px solid #b8cbb9;background:#f8faf6;text-align:center}.codon-matrix tbody tr:nth-child(even) td{background:#eff5ed}.codon-matrix .codon-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:0;text-align:center;line-height:1.65;font-size:12px;white-space:nowrap}.codon-line .triplet{font-family:ui-monospace,monospace;font-weight:600;color:#193d32}.codon-line .stop-label{color:#a23842;font-weight:650}.iupac-reference th,.iupac-reference td{text-align:center;padding:6px 8px}.iupac-reference td:first-child{font-family:ui-monospace,monospace;font-weight:650}.iupac-reference tbody tr:nth-child(even){background:#f5f8f3}@media(max-width:730px){.reference-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav><header><h1>Library Design Tool</h1><p>Codon probabilities, spiked oligonucleotides, library diversity and reverse codon design.</p></header><nav class="toplinks"><a href="#single">Codon probability</a><a href="#spiked">Spiked oligo</a><a href="#multi">Multi-codon</a><a href="#reverse">Reverse design</a></nav>
+<section id="single"><h2>Codon probability calculator</h2><div class="grid"><div><label for="codon">Codon or codon mixture</label><input id="codon" value="NNK" class="mono" spellcheck="false"><p>One codon, a preset, or weighted mixtures (e.g. NDT:12+VHG:9+TGG:1). Uppercase IUPAC; lowercase a/t/g/c use the spiked-base table.</p><div class="actions" id="presets"></div><div class="actions"><button id="calcSingle">Calculate</button><button class="secondary" id="exportAA">Amino acid CSV</button></div><div id="singleErr" class="warn" role="alert"></div></div><div><h3 style="margin-top:0">Spiked oligo base mixtures (%)</h3><p>Used whenever a lowercase base appears. Each row must sum to 100%.</p><div class="scroll mix"><table><thead><tr><th>Base</th><th>A</th><th>T</th><th>G</th><th>C</th><th>Total</th></tr></thead><tbody id="mixBody"></tbody></table></div><div class="actions"><button class="secondary" id="resetMix">Reset 70/10/10/10</button><button class="secondary" id="normalize">Normalize rows</button></div><div id="mixErr" class="warn"></div></div></div><div id="singleMetrics" class="metrics"></div><div class="grid"><div><h3>Amino acid distribution</h3><div id="aaChart"></div><h3>Amino acid properties</h3><div id="propsChart"></div></div><div id="spiked" class="spike-panel"><h3 class="spike-heading">Spiked oligonucleotide mutation analysis</h3><div class="spike-stack"><div><label for="wt">Wild-type coding DNA (5′ → 3′)</label><textarea id="wt" spellcheck="false">GCT</textarea></div><div><label for="spike">Designed coding DNA (same reading frame)</label><textarea id="spike" spellcheck="false">gct</textarea></div></div><p>Spaces and line breaks are ignored. Equal lengths, complete codons and a stop-free wild-type sequence are required. Uses the base mixtures above.</p><div class="actions"><button id="calcSpike">Analyze mutations</button><button class="secondary" id="exportSpike">Mutation outcomes CSV</button><button class="secondary" id="exportMut">Mutation counts CSV</button></div><div class="warn" id="spikeErr"></div><div class="metrics" id="spikeMetrics"></div><div class="spike-stack"><div><h3>Mutation outcomes per codon</h3><div id="spikeTable" class="scroll"></div></div><div><h3>Mutation count distribution</h3><label for="mutationType">Count type</label><select id="mutationType"><option value="nt">Nucleotide substitutions</option><option value="aa">Amino acid substitutions (including stop)</option></select><div id="mutationChart"></div></div></div></div></div></section>
 
-    function getUserDefinedProbabilities() {
-      const bases = ["A'", "T'", "G'", "C'"];
-      const letters = ['A', 'T', 'G', 'C'];
-      const result = {};
-      for (const base of bases) {
-        result[base] = {};
-        let total = 0;
-        for (const letter of letters) {
-          const value = parseFloat(document.getElementById(`${base[0]}_${letter}`).value) || 0;
-          result[base][letter] = value;
-          total += value;
-        }
-        for (const letter of letters) {
-          result[base][letter] = result[base][letter] / total;
-        }
-      }
-      return result;
-    }
+<section id="multi"><h2>Multi-codon library analysis</h2><label for="library">Coding sequence / space-separated codon mixtures</label><textarea id="library" spellcheck="false">NNK NNK NDT VMA NNK</textarea><p>Enter a continuous DNA sequence or separate positions by spaces. Presets: 22c, SILM. Weighted mixture syntax: NDT:12+VHG:9+TGG:1. Positions are assumed independent.</p><div class="actions"><button id="calcMulti">Analyze library</button></div><div id="multiErr" class="warn"></div><div id="multiMetrics" class="metrics"></div><div id="multiTable" class="scroll"></div></section>
+<section id="reverse"><h2>Reverse degenerate codon design</h2><p>Exhaustive search of all 3,375 single IUPAC codons. Targets and exclusions are mutually exclusive. Unselected amino acids are treated as off-target.</p><label>Desired amino acids</label><div id="desired" class="aa-picker"></div><label>Excluded amino acids</label><div id="excluded" class="aa-picker excl"></div><div class="actions"><button class="secondary" id="allAA">Select all desired</button><button class="secondary" id="clearAA">Clear selection</button></div><div class="fields"><label class="check"><input type="checkbox" id="noStop" checked>Exclude stop codons</label><label class="check"><input type="checkbox" id="strictExcl" checked>Reject excluded amino acids</label><label class="check"><input type="checkbox" id="fullTarget" >Require full target coverage</label><div><label for="maxCandidates">Results to show</label><select id="maxCandidates"><option>20</option><option>50</option><option>100</option></select></div><div><label for="ranking">Ranking priority</label><select id="ranking"><option value="purity">Target probability</option><option value="compact">Minimum DNA diversity</option><option value="uniform">Target uniformity</option></select></div></div><p>All rankings prioritize target coverage, then lower stop and excluded-residue probabilities, then the selected priority. Stop and excluded residues can be hard filters. Uniformity is normalized entropy among desired residues actually covered.</p><div class="actions"><button id="calcReverse">Find codons</button><button class="secondary" id="exportReverse">Export CSV</button></div><div id="reverseErr" class="warn"></div><div id="reverseTable" class="scroll"></div></section>
 
-    function generateCodons(parts, probs) {
-      const combos = [];
-      const keys1 = Object.entries(probs[parts[0]]);
-      const keys2 = Object.entries(probs[parts[1]]);
-      const keys3 = Object.entries(probs[parts[2]]);
-      for (const [b1, p1] of keys1) {
-        for (const [b2, p2] of keys2) {
-          for (const [b3, p3] of keys3) {
-            combos.push([b1 + b2 + b3, p1 * p2 * p3]);
-          }
-        }
-      }
-      return combos;
-    }
-
-    function calculateCodon() {
-      let input = document.getElementById('codonInput').value.trim();
-      const resultDiv = document.getElementById('result');
-      if (input.length !== 3) {
-        resultDiv.innerText = '❌ Please enter exactly 3 characters.';
-        return;
-      }
-      const codonParts = Array.from(input).map(c => {
-        if (c === c.toUpperCase()) return c;
-        if (c === 'a') return "A'";
-        if (c === 't') return "T'";
-        if (c === 'g') return "G'";
-        if (c === 'c') return "C'";
-        return c.toUpperCase();
-      });
-      const custom = getUserDefinedProbabilities();
-      const baseProbs = { ...staticBaseProbabilities, ...custom };
-      if (!codonParts.every(part => baseProbs[part])) {
-        resultDiv.innerText = '❌ Invalid base detected.';
-        return;
-      }
-      const combos = generateCodons(codonParts, baseProbs);
-      const aaCounts = {};
-      let total = 0;
-      for (const [codon, prob] of combos) {
-        const aa = codonTable[codon] || '?';
-        aaCounts[aa] = (aaCounts[aa] || 0) + prob;
-        total += prob;
-      }
-      const stopCount = aaCounts['*'] ? 1 : 0;
-      const aaCount = Object.keys(aaCounts).length - stopCount;
-      let output = `INPUT CODON: ${input}\n\nPOSSIBLE AMINOACIDS AND PROPERTIES (${aaCount}EA${stopCount ? ' + Stop codon' : ''}):\n`;
-      for (const [aa, prob] of Object.entries(aaCounts).sort((a, b) => b[1] - a[1])) {
-        const line = aa === '*' ? `<span class="stop">  * (Stop): ${(prob / total * 100).toFixed(2)}%</span>` : `  ${aa}: ${(prob / total * 100).toFixed(2)}%`;
-        output += line + '\n';
-      }
-      resultDiv.innerHTML = output;
-    }
-  </script></body></html>
+<details open><summary>Codon table &amp; IUPAC reference</summary><div class="reference-grid"><div><h3>Standard DNA codon table</h3><div id="referenceCodons" class="scroll codon-reference"></div><p>Read the first base down the left and the second base across the top. Each cell lists third bases T, C, A, G in order. DNA notation (T rather than U).</p></div><div><h3>Degenerate bases (IUPAC)</h3><div id="referenceIupac" class="scroll iupac-reference"></div></div></div></details><details><summary>Calculation methods &amp; references</summary><p>Standard genetic code; independent positions and ideal base/primer mixing. DNA probabilities are products within a codon and weighted sums across whole-codon mixtures. Amino acid probabilities aggregate synonymous codons. Zero-probability variants are excluded. Stop-free AA diversity is the product of non-stop amino acid counts; effective diversity is exp(Shannon entropy). Mutation counts use convolution of independent per-position distributions.</p><p>22c-trick: NDT:12 + VHG:9 + TGG:1. Small-intelligent library (SILM): NDT:12 + VMA:6 + ATG:1 + TGG:1. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4507136/">Economical analysis of saturation mutagenesis experiments (2015)</a> and <a href="https://doi.org/10.2144/000113820">Tang et al. (2012)</a>. Reverse search is a single-codon ranking, not the global multi-position optimization in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4357694/">SwiftLib</a>.</p></details><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main><script>
+const $=id=>document.getElementById(id), BASES='ATGC', AA='ACDEFGHIKLMNPQRSTVWY', ALL=AA+'*';
+const IUP={A:'A',T:'T',G:'G',C:'C',R:'AG',Y:'CT',S:'GC',W:'AT',K:'GT',M:'AC',B:'CGT',D:'AGT',H:'ACT',V:'ACG',N:'ATGC'};
+const names=['Ala','Cys','Asp','Glu','Phe','Gly','His','Ile','Lys','Leu','Met','Asn','Pro','Gln','Arg','Ser','Thr','Val','Trp','Tyr','Stop'];
+const NAMES=Object.fromEntries([...ALL].map((a,i)=>[a,names[i]]));
+const GROUPS={'Nonpolar':'AVILMFWPG','Polar uncharged':'CNS TQY'.replace(/ /g,''),'Basic (incl. His)':'HKR','Acidic':'DE','Stop':'*'};
+const CODE={};let j=0;for(const a of 'TCAG')for(const b of 'TCAG')for(const c of 'TCAG')CODE[a+b+c]='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG'[j++];
+const PRESETS={NNN:'NNN',NNK:'NNK',NNS:'NNS',NNB:'NNB',NDT:'NDT',VHG:'VHG',VMA:'VMA','22c':'NDT:12+VHG:9+TGG:1',SILM:'NDT:12+VMA:6+ATG:1+TGG:1'};
+const exportsData={};let latestMulti=null,latestSpike=null,latestSingle=null;
+const pct=p=>(100*p).toFixed(3)+'%',fmt=x=>typeof x==='bigint'?(x.toString().length<=15?x.toLocaleString():x.toString()[0]+'.'+x.toString().slice(1,5)+'e+'+(x.toString().length-1)):!Number.isFinite(x)?'—':Math.abs(x)>=1e7?x.toExponential(4):Number(x.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:6});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((x,y)=>x+y,0), prod=a=>a.reduce((x,y)=>x*y,1), clamp=x=>Math.max(0,Math.min(1,x));
+function table(headers,rows){return '<table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function metrics(id,items){$(id).innerHTML=items.map(([k,v,cls])=>'<div class="metric"><span>'+esc(k)+'</span><strong class="'+(cls||'')+'">'+esc(v)+'</strong></div>').join('')}
+function bars(id,items){$(id).innerHTML=items.map(([k,p,stop])=>'<div class="barrow"><span>'+esc(k)+'</span><div class="track"><div class="bar '+(stop?'stop':'')+'" style="width:'+100*clamp(p)+'%"></div></div><span class="num">'+pct(p)+'</span></div>').join('')}
+function csv(id,header,rows){exportsData[id]=[header,...rows]}
+function download(id){if(!exportsData[id])return;const str=exportsData[id].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff',str],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function number(id,min,max=Infinity){const el=$(id),x=Number(el.value);if(!el.value.trim()||!Number.isFinite(x)||x<min||x>max)throw Error('Invalid value: '+id);return x}
+function buildMix(){ $('mixBody').innerHTML=[...BASES.toLowerCase()].map(x=>'<tr><td>'+x+'</td>'+[...BASES].map(y=>'<td><input id="mix_'+x+y+'" aria-label="'+x+' to '+y+' percent" type="number" min="0" max="100" step="any" value="'+(x.toUpperCase()===y?70:10)+'"></td>').join('')+'<td id="total_'+x+'">100</td></tr>').join('');$('mixBody').addEventListener('input',()=>{showMix();invalidateLibrary()})}
+function mixRow(x){return [...BASES].map(y=>number('mix_'+x+y,0,100))}
+function showMix(){let bad=[];for(const x of BASES.toLowerCase()){try{const t=sum(mixRow(x));$('total_'+x).textContent=t.toFixed(2);$('total_'+x).className=Math.abs(t-100)>1e-6?'danger':'';if(Math.abs(t-100)>1e-6)bad.push(x)}catch(e){$('total_'+x).textContent='Invalid';$('total_'+x).className='danger';bad.push(x)}}$('mixErr').textContent=bad.length?'Invalid mixture rows: '+bad.join(', ')+'. Correct to 100% before using these bases.':''}
+function invalidateLibrary(){latestMulti=null;delete exportsData.amino_acid;delete exportsData.spiked;delete exportsData.mutation_counts;latestSingle=null;latestSpike=null;for(const id of ['singleMetrics','aaChart','propsChart','spikeMetrics','spikeTable','mutationChart','multiMetrics','multiTable'])$(id).innerHTML='';$('multiErr').textContent='Recalculate after editing base mixtures.';$('singleErr').textContent='Calculate to update results.';$('spikeErr').textContent='Analyze to update results.'}
+function probs(c){if(IUP[c])return [...IUP[c]].map(x=>[x,1/IUP[c].length]);if('atgc'.includes(c)){const r=mixRow(c),s=sum(r);if(Math.abs(s-100)>1e-6||s<=0)throw Error('Base mixture '+c+' must total 100%.');return [...BASES].map((x,i)=>[x,r[i]/s]).filter(x=>x[1]>0)}throw Error('Invalid DNA symbol: '+c)}
+function triplet(s){if(s.length!==3)throw Error('Expected a three-base codon: '+s);const out={};for(const [a,p] of probs(s[0]))for(const [b,q] of probs(s[1]))for(const [c,r] of probs(s[2])){const w=p*q*r;if(w>0)out[a+b+c]=w}return out}
+function decode(token){token=token.trim();const raw=PRESETS[token]||token;const parts=raw.split('+').map(s=>{const a=s.split(':');const w=a.length===1?1:Number(a[1]);if(a.length>2||!a[0]||a.length===2&&!a[1].trim()||!Number.isFinite(w)||w<0)throw Error('Invalid mixture: '+s);return {d:triplet(a[0]),w}});const total=sum(parts.map(x=>x.w));if(!(total>0)||!Number.isFinite(total))throw Error('Mixture weights must have a finite positive sum.');const d={};for(const {d:dd,w} of parts)if(w>0)for(const [c,p] of Object.entries(dd)){const q=p*(w/total);if(q>0)d[c]=(d[c]||0)+q}const a=Object.fromEntries([...ALL].map(x=>[x,0]));for(const [c,p] of Object.entries(d))a[CODE[c]]+=p;return {d,a,n:Object.keys(d).length,k:[...AA].filter(x=>a[x]>0).length,stop:clamp(a['*']),sense:clamp(sum([...AA].map(x=>a[x])))}}
+function entropy(ps){return -sum(ps.filter(p=>p>0).map(p=>p*Math.log(p)))}
+function runSingle(){try{const input=$('codon').value.trim(),x=decode(input);latestSingle=x;const order=[...ALL];metrics('singleMetrics',[['DNA variants',x.n],['Sense amino acids',x.k],['Stop probability',pct(x.stop),x.stop?'danger':''],['Effective AA diversity (sense)',x.sense>0?logFormat(entropy([...AA].map(a=>x.a[a]/x.sense))):'—']]);bars('aaChart',order.map(a=>[a+' '+NAMES[a],x.a[a],a==='*']));bars('propsChart',Object.entries(GROUPS).map(([k,s])=>[k,sum([...s].map(a=>x.a[a])),k==='Stop']));csv('amino_acid',['Amino acid','Name','Property group','Probability'],order.map(a=>[a,NAMES[a],Object.keys(GROUPS).find(g=>GROUPS[g].includes(a)),x.a[a]]));$('singleErr').textContent=''}catch(e){latestSingle=null;delete exportsData.amino_acid;for(const id of ['singleMetrics','aaChart','propsChart'])$(id).innerHTML='';$('singleErr').textContent=e.message}}
+function conv(a,b){const c=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];return c}
+function mutation(wt,sp){const x=decode(sp),a=CODE[wt];let nt=[0,0,0,0],same=0,syn=0,miss=0,stop=0;for(const [c,p] of Object.entries(x.d)){let n=[...c].filter((b,i)=>b!==wt[i]).length;nt[n]+=p;if(c===wt)same+=p;else if(CODE[c]===a)syn+=p;else if(CODE[c]==='*')stop+=p;else miss+=p}return {same,syn,miss,stop,nt,aa:[same+syn,miss+stop],ret:same+syn}}
+function runSpike(){try{const w=$('wt').value.replace(/\s/g,'').toUpperCase(),s=$('spike').value.replace(/\s/g,'');if(!/^[ATGC]+$/.test(w)||w.length!==s.length||w.length%3||w.length>900)throw Error('Use equal non-empty coding sequences, up to 300 codons.');let nt=[1],aa=[1],rows=[],rr=[];for(let i=0;i<w.length;i+=3){const a=w.slice(i,i+3),b=s.slice(i,i+3);if(CODE[a]==='*')throw Error('Wild-type must be stop-free.');const m=mutation(a,b);nt=conv(nt,m.nt);aa=conv(aa,m.aa);rr.push(m);rows.push([i/3+1,a,b,CODE[a],m.same,m.syn,m.miss,m.stop,m.ret])}latestSpike={nt,aa};csv('mutation_counts',['Type','Mutation count','Probability'],[...nt.map((p,i)=>['Nucleotide',i,p]),...aa.map((p,i)=>['Amino acid incl. stop',i,p])]);metrics('spikeMetrics',[['WT DNA retention',pct(prod(rr.map(m=>m.same)))],['WT protein retention',pct(prod(rr.map(m=>m.ret)))],['Stop-free probability',pct(prod(rr.map(m=>1-m.stop)))],['Expected nt mutations',fmt(sum(nt.map((p,i)=>p*i)))],['Expected AA changes incl. stop',fmt(sum(aa.map((p,i)=>p*i)))]]);$('spikeTable').innerHTML=table(['Pos','WT','Design','WT AA','Unchanged','Synonymous','Missense','Nonsense','AA retention'],rows.map(r=>[...r.slice(0,4),...r.slice(4).map(pct)]));csv('spiked',['Position','WT','Design','WT AA','Unchanged','Synonymous','Missense','Nonsense','AA retention'],rows);showMut();$('spikeErr').textContent=''}catch(e){latestSpike=null;delete exportsData.spiked;delete exportsData.mutation_counts;for(const id of ['spikeMetrics','spikeTable','mutationChart'])$(id).innerHTML='';$('spikeErr').textContent=e.message}}
+function showMut(){if(!latestSpike)return;const a=latestSpike[$('mutationType').value];$('mutationChart').innerHTML='<div class="scroll" style="max-height:440px;padding:10px">'+a.map((p,i)=>p>0?'<div class="barrow"><span>'+i+'</span><div class="track"><div class="bar" style="width:'+100*clamp(p)+'%"></div></div><span class="num">'+pct(p)+'</span></div>':'').join('')+'</div>';}
+function tokenize(s){s=s.trim();if(!s)throw Error('Enter a coding sequence.');let parts=s.split(/\s+/).flatMap(t=>{if(PRESETS[t]||t.includes('+')||t.includes(':'))return [t];if(t.length%3)throw Error('Incomplete codon: '+t);return t.match(/.{3}/g)});if(parts.length>300)throw Error('Maximum 300 codon positions.');return parts}
+function libraryAnalysis(s){const tokens=tokenize(s),pos=tokens.map(decode);let dna=1n,aa=1n,senseDNA=1n;for(const x of pos){dna*=BigInt(x.n);aa*=BigInt(x.k);senseDNA*=BigInt(Object.keys(x.d).filter(c=>CODE[c]!=='*').length)}const stopFree=prod(pos.map(x=>x.sense));return {tokens,pos,dna,aa,senseDNA,stopFree,random:pos.filter(x=>x.n>1).length,logEffDNA:sum(pos.map(x=>entropy(Object.values(x.d)))),logEffAA:pos.every(x=>x.sense>0)?sum(pos.map(x=>entropy([...AA].map(a=>x.a[a]/x.sense)))):null}}
+function runMulti(){try{const x=libraryAnalysis($('library').value);latestMulti=x;metrics('multiMetrics',[['Codon positions',x.pos.length],['Randomized DNA positions',x.random],['DNA diversity',diversityFormat(x.dna)],['Stop-free DNA diversity',diversityFormat(x.senseDNA)],['Stop-free AA diversity',diversityFormat(x.aa)],['Stop-free probability',pct(x.stopFree)],['Effective DNA diversity',logFormat(x.logEffDNA)],['Effective AA diversity (sense)',x.logEffAA===null?'—':logFormat(x.logEffAA)]]);const rows=x.pos.map((p,i)=>[i+1,x.tokens[i],p.n,p.k,p.stop,...[...AA].map(a=>p.a[a])]);$('multiTable').innerHTML=table(['Position','Codon','DNA variants','Sense AAs','Stop',...AA],rows.map(r=>[...r.slice(0,4),...r.slice(4).map(pct)]));$('multiErr').textContent=''}catch(e){latestMulti=null;$('multiMetrics').innerHTML=$('multiTable').innerHTML='';$('multiErr').textContent=e.message}}
+function exponentText(e){const chars='⁰¹²³⁴⁵⁶⁷⁸⁹';return String(e).replace(/[0-9-]/g,c=>c==='-'?'⁻':chars[Number(c)])}
+function scientific(m,e){if(m>=9.95){m=1;e++}return m.toFixed(1)+' × 10'+exponentText(e)}
+function diversityFormat(x){if(typeof x==='bigint'){if(x===0n)return scientific(0,0);const t=x.toString();let a=Number((t+'00').slice(0,3))/100;return scientific(a,t.length-1)}if(!Number.isFinite(x)||x<0)return '—';if(x===0)return scientific(0,0);return logFormat(Math.log(x))}
+function logFormat(l){if(!Number.isFinite(l))return '—';const a=l/Math.LN10,e=Math.floor(a);return scientific(10**(a-e),e)}
+let desired=new Set(['F','W','Y']),excluded=new Set(['C']);
+function pickers(){for(const [id,set,other] of [['desired',desired,excluded],['excluded',excluded,desired]]){$(id).innerHTML=[...AA].map(a=>'<button type="button" title="'+NAMES[a]+'" data-aa="'+a+'" aria-pressed="'+set.has(a)+'">'+a+'</button>').join('');$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=b.dataset.aa;if(set.has(a))set.delete(a);else{set.add(a);other.delete(a)}pickers();clearReverse()})}}
+function clearReverse(){delete exportsData.reverse;$('reverseTable').innerHTML='';$('reverseErr').textContent='Run search to update candidates.'}
+let reverseCache=null;
+function getReverseCache(){if(reverseCache)return reverseCache;const list=[];for(const a of Object.keys(IUP))for(const b of Object.keys(IUP))for(const c of Object.keys(IUP)){const codon=a+b+c;list.push({codon,...decode(codon)})}return reverseCache=list}
+function runReverse(){try{if(!desired.size)throw Error('Select at least one desired amino acid.');const tar=[...desired],ex=[...excluded],mode=$('ranking').value;let list=[];for(const x of getReverseCache()){const covered=tar.filter(a=>x.a[a]>0),tp=sum(tar.map(a=>x.a[a])),ep=sum(ex.map(a=>x.a[a]));if(!covered.length||$('noStop').checked&&x.stop>0||$('strictExcl').checked&&ep>0||$('fullTarget').checked&&covered.length!==tar.length)continue;const uni=covered.length>1?entropy(covered.map(a=>x.a[a]/tp))/Math.log(covered.length):1;list.push({...x,covered,tp,ep,uni,off:clamp(1-tp-x.stop)})}const priority=(a,b)=>mode==='compact'?a.n-b.n||b.tp-a.tp:mode==='uniform'?b.uni-a.uni||b.tp-a.tp:b.tp-a.tp||b.uni-a.uni;list.sort((a,b)=>b.covered.length-a.covered.length||a.stop-b.stop||a.ep-b.ep||priority(a,b)||a.n-b.n||a.codon.localeCompare(b.codon));const selected=list.slice(0,+$('maxCandidates').value);const headers=['Codon','Targets covered','Missing','Target probability','Off-target sense','Excluded probability','Stop','DNA variants','Uniformity','Action'];$('reverseTable').innerHTML=table(headers,selected.map(x=>[x.codon,x.covered.length+'/'+tar.length,tar.filter(a=>!x.covered.includes(a)).join('')||'—',pct(x.tp),pct(x.off),pct(x.ep),pct(x.stop),x.n,pct(x.uni),'Inspect']));$('reverseTable').querySelectorAll('tbody tr').forEach((r,i)=>{const b=document.createElement('button');b.className='secondary';b.textContent='Inspect';b.onclick=()=>{$('codon').value=selected[i].codon;runSingle();$('single').scrollIntoView({behavior:'smooth'})};r.lastChild.replaceChildren(b)});csv('reverse',headers.slice(0,-1),selected.map(x=>[x.codon,x.covered.join(''),tar.filter(a=>!x.covered.includes(a)).join(''),x.tp,x.off,x.ep,x.stop,x.n,x.uni]));$('reverseErr').textContent=list.length?'Showing '+selected.length+' of '+list.length+' candidates.':'No candidates match the selected constraints.'}catch(e){delete exportsData.reverse;$('reverseTable').innerHTML='';$('reverseErr').textContent=e.message}}
+function clearOn(ids,fn){for(const id of ids)$(id).addEventListener('input',fn)}
+function clearSingle(){latestSingle=null;delete exportsData.amino_acid;for(const id of ['singleMetrics','aaChart','propsChart'])$(id).innerHTML='';$('singleErr').textContent='Calculate to update results.'}
+function clearSpike(){latestSpike=null;delete exportsData.spiked;delete exportsData.mutation_counts;for(const id of ['spikeMetrics','spikeTable','mutationChart'])$(id).innerHTML='';$('spikeErr').textContent='Analyze to update results.'}
+function clearMulti(){latestMulti=null;$('multiMetrics').innerHTML=$('multiTable').innerHTML='';$('multiErr').textContent='Analyze to update results.'}
+buildMix();showMix();$('presets').innerHTML=Object.keys(PRESETS).map(k=>'<button class="secondary" type="button" data-preset="'+k+'">'+k+'</button>').join('');$('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('codon').value=b.dataset.preset;runSingle()});
+$('resetMix').onclick=()=>{for(const x of BASES.toLowerCase())for(const y of BASES)$('mix_'+x+y).value=x.toUpperCase()===y?70:10;showMix();invalidateLibrary();runSingle();runSpike();runMulti()};
+$('normalize').onclick=()=>{try{const rows=[...BASES.toLowerCase()].map(x=>[x,mixRow(x)]);if(rows.some(([,r])=>sum(r)<=0))throw Error('Cannot normalize a zero-total row.');for(const [x,r] of rows){const t=sum(r);let out=r.map(v=>v/t*100);for(let i=0;i<4;i++)$('mix_'+x+BASES[i]).value=out[i].toFixed(10)}showMix();invalidateLibrary();runSingle();runSpike();runMulti()}catch(e){$('mixErr').textContent=e.message}};
+$('calcSingle').onclick=runSingle;$('calcSpike').onclick=runSpike;$('calcMulti').onclick=runMulti;$('calcReverse').onclick=runReverse;
+for(const [id,key] of [['exportAA','amino_acid'],['exportSpike','spiked'],['exportMut','mutation_counts'],['exportReverse','reverse']])$(id).onclick=()=>{if(exportsData[key])download(key);else alert('Calculate current results before exporting.')};
+$('mutationType').onchange=showMut;
+clearOn(['codon'],clearSingle);clearOn(['wt','spike'],clearSpike);clearOn(['library'],clearMulti);
+$('allAA').onclick=()=>{desired=new Set(AA);excluded.clear();pickers();clearReverse()};$('clearAA').onclick=()=>{desired.clear();excluded.clear();pickers();clearReverse()};pickers();for(const id of ['noStop','strictExcl','fullTarget','maxCandidates','ranking'])$(id).onchange=clearReverse;
+function codonReference(){const b=[...'TCAG'];return '<table class="codon-matrix" aria-label="Standard DNA genetic code, 4 by 4 codon groups"><thead><tr><th class="axis" scope="col">1st / 2nd</th>'+b.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+b.map(a=>'<tr><th class="row-base" scope="row">'+a+'</th>'+b.map(c=>'<td>'+b.map(d=>{const t=a+c+d,aa=CODE[t];return '<div class="codon-line"><span class="triplet">'+t+'</span><span class="'+(aa==='*'?'stop-label':'')+'">'+NAMES[aa]+' ('+aa+')</span></div>'}).join('')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+$('referenceCodons').innerHTML=codonReference();$('referenceIupac').innerHTML=table(['Symbol','Bases'],[...'RYWSKMBDHVN'].map(c=>[c,[...IUP[c]].join(' / ')]));
+runSingle();runSpike();runMulti();runReverse();
+</script></body></html>
