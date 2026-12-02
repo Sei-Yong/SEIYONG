@@ -1,96 +1,90 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protein Translation Tool</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Protein Translation Tool</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.55 Inter,"Segoe UI",sans-serif}
-main{max-width:1140px;margin:auto;padding:clamp(16px,4vw,50px)}nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}
-header{margin:20px 0 16px;background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);border-radius:16px}
-h1{margin:0;font:500 clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.045em}
-header p{color:#d7e7d8;margin:12px 0 0}
-section{padding:clamp(16px,3vw,28px);margin-bottom:16px;background:white;border:1px solid #cddbd0;border-radius:15px}
-.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:24px}
-h2{font-size:20px;margin:0 0 12px}.label,legend{font-weight:650}
-textarea{width:100%;margin-top:7px;padding:12px;background:#f8faf6;border:1px solid #afc3b5;border-radius:7px;resize:vertical;color:#193d32;font:15px/1.6 ui-monospace,Consolas,monospace}
-fieldset{margin:0;padding:0;border:0}legend{padding:0;margin-bottom:5px}.choice{display:block;padding:4px 0}input{accent-color:#215e48}
-.amber{margin-top:10px;border-top:1px solid #dce5dc;padding-top:10px}
-button{margin-top:12px;background:#215e48;color:white;border:0;border-radius:7px;padding:10px 18px;font:650 15px/1.5 inherit;font-family:inherit;font-size:15px;font-weight:650;cursor:pointer}button:hover{background:#193d32}
-:focus-visible{outline:3px solid #83a990;outline-offset:2px}
-h3{margin:16px 0 6px;font-size:15px}.frame{border-top:1px solid #dce5dc}
-pre{overflow:auto;background:#f5f8f3;padding:12px;margin:0 0 16px;border-radius:7px;font:14px/1.65 ui-monospace,Consolas,monospace}
-.met{background:#f8e6a3;color:#483900;font-weight:700}.stop,.sup{color:#a03639;font-weight:700}
-footer,.key{color:#526b59;font-size:13px}.key{margin:0 0 12px}#status:empty{display:none}
-@media(max-width:660px){.layout{grid-template-columns:1fr;gap:12px}}
-</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav>
-<header><h1>Protein Translation Tool</h1><p>Translate a DNA sequence in all six reading frames.</p></header>
-<section><form id="form"><div class="layout"><div><label class="label" for="dna">DNA sequence (5′ → 3′)</label>
-<textarea id="dna" rows="5" placeholder="Enter DNA using A, C, G and T" spellcheck="false" autocapitalize="off"></textarea></div>
-<div><fieldset><legend>Output format</legend><label class="choice"><input type="radio" name="format" checked> Protein only</label>
-<label class="choice"><input type="radio" name="format" id="aligned"> Align protein to DNA</label></fieldset>
-<label class="choice amber"><input type="checkbox" id="amber"> Amber suppression (TAG → Q)</label></div></div>
-<button type="submit">Translate</button><p id="status" role="status"></p></form></section>
-<section id="results" hidden><h2>Reading frames</h2><p class="key"><span class="met">M</span> Methionine &nbsp; <span class="stop">*</span> Stop<span id="amberKey" hidden> &nbsp; <span class="sup">Q</span> Suppressed TAG</span></p><div id="frames"></div></section>
-<footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.55 Inter,"Segoe UI",sans-serif}main{max-width:1140px;margin:auto;padding:clamp(16px,4vw,50px)}nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}header{margin:20px 0 16px;background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);border-radius:16px}h1{margin:0;font:500 clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.045em}header p{color:#d7e7d8;margin:12px 0 0}section{padding:clamp(16px,3vw,28px);margin-bottom:16px;background:white;border:1px solid #cddbd0;border-radius:15px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:24px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0}.label,legend,label.block{font-weight:650}textarea,select{width:100%;margin-top:7px;padding:12px;background:#f8faf6;border:1px solid #afc3b5;border-radius:7px;resize:vertical;color:#193d32;font:15px/1.6 ui-monospace,Consolas,monospace}select{font:inherit;padding:8px}fieldset{margin:0;padding:0;border:0}legend{padding:0;margin-bottom:5px}.choice{display:block;padding:4px 0}input{accent-color:#215e48}.amber{margin-top:12px;border-top:1px solid #dce5dc;padding-top:12px}button{background:#215e48;color:white;border:1px solid #215e48;border-radius:7px;padding:9px 15px;font:650 14px/1.5 inherit;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer}button:hover{background:#193d32}.secondary{background:#fff;color:#215e48;border-color:#b5c9b8}.secondary:hover{background:#edf3ed}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #83a990;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.frame{border-top:1px solid #dce5dc;padding:16px 0 4px}.frame-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.frame-head .actions{margin:0}.stats,.hint,.key,footer{color:#526b59;font-size:13px}.stats{margin:6px 0 10px;overflow-wrap:anywhere}pre{overflow:auto;background:#f5f8f3;padding:12px;margin:0 0 10px;border-radius:7px;font:14px/1.65 ui-monospace,Consolas,monospace}.met{background:#f8e6a3;color:#483900;font-weight:700}.stop{background:#f7e0df;color:#a03639;font-weight:700}.sup{background:#e5e2f2;color:#5e4683;font-weight:700}.amb{background:#dce8f4;color:#275b83;font-weight:700}.diff{background:#f7e0df;color:#a03639;font-weight:700}.gap{background:#f3e7d5;color:#80571e}.key{margin:0 0 12px}.error{color:#a03639;font-size:14px}.status:empty{display:none}.scroll{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:8px 10px;border-bottom:1px solid #dce5dc;text-align:left;white-space:nowrap}th{background:#edf3ed;color:#345541;position:sticky;top:0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.metric{padding:12px;background:#edf3ed;border-radius:8px}.metric span{display:block;color:#526b59;font-size:12px}.metric strong{font-size:21px;font-weight:600}.selected{background:#e2efe3}details{margin-top:12px}summary{cursor:pointer;font-weight:650}.inline{display:inline-block}footer{margin-top:20px}[hidden]{display:none!important}@media(max-width:660px){.layout{grid-template-columns:1fr;gap:12px}.frame-head .actions{width:100%}button{padding:8px 11px}}
+</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav><header><h1>Protein Translation Tool</h1><p>Six-frame translation, reference protein sequence comparison and reverse translation.</p></header>
+<section><form id="form"><div class="layout"><div><label class="label" for="dna">DNA / RNA sequence (5′ → 3′)</label><textarea id="dna" rows="6" placeholder="Enter a sequence or a single FASTA record" spellcheck="false" autocapitalize="off"></textarea><p class="hint">IUPAC ambiguous bases are supported. Whitespace is ignored; U is converted to T. Invalid characters are reported, not deleted.</p></div><div><fieldset><legend>Output format</legend><label class="choice"><input type="radio" name="format" value="protein" checked> Protein only</label><label class="choice"><input type="radio" name="format" value="aligned" id="aligned"> Align protein to DNA</label></fieldset><label class="choice"><input type="checkbox" id="numbering" checked> Show sequence positions</label><div class="amber"><label class="block" for="amber">Amber suppression (TAG)</label><select id="amber"><option value="*">Disabled — Stop (*)</option><option value="Q">Glutamine (Q)</option><option value="Y">Tyrosine (Y)</option><option value="S">Serine (S)</option></select><p class="hint">Assumes complete suppression when enabled; TAA and TGA remain stops.</p></div></div></div><div class="actions"><button type="submit">Translate</button><button type="button" class="secondary" id="reset">Reset</button></div><p id="status" class="status error" role="alert"></p></form></section>
+<section id="results" hidden><h2>Reading frames</h2><p id="inputInfo" class="stats"></p><p class="key"><span class="met">M</span> Methionine &nbsp; <span class="stop">*</span> Stop &nbsp; <span class="amb">X</span> Ambiguous residue <span id="amberKey" hidden> &nbsp; <span class="sup" id="amberSymbol">Q</span> Suppressed TAG</span></p><div class="actions"><button type="button" class="secondary" id="allFasta">Download all frames (FASTA)</button></div><div id="frames"></div></section>
+<section><h2>Reference sequence comparison</h2><label class="label" for="reference">Reference protein sequence (optional)</label><textarea id="reference" rows="4" placeholder="Enter the expected amino acid sequence or single FASTA record" spellcheck="false"></textarea><p class="hint">Align the full reference to each of the six translated frames, allowing unpenalized flanking residues in the query. Suitable for coding regions within sequencing reads.</p><div class="actions"><button type="button" id="compare">Compare reference</button><button type="button" class="secondary" id="clearRef">Clear reference</button></div><p id="refStatus" class="status error" role="alert"></p><div id="comparison" hidden></div><details><summary>Alignment method</summary><p class="hint">Semi-global pairwise alignment: exact match +3, mismatch −2, ambiguous residue X −1, stop mismatch −4, linear gap −5. Full reference is aligned; query flanks are not penalized. Frames are ranked by alignment score, then identity and reference coverage. Identity uses all alignment columns; X and stop symbols are not counted as identical. Insertions and deletions are relative to the reference protein. A protein-only alignment cannot establish synonymous changes or nucleotide-level frameshifts. A highest-scoring frame is a candidate, not proof of the correct coding sequence.</p></details></section><section id="reverseTranslation"><h2>Reverse translation</h2><p class="hint">Generate a DNA sequence from a protein using the selected host’s synonymous codon usage fractions.</p><form id="reverseForm"><div class="layout"><div><label class="label" for="reverseProtein">Protein sequence (N → C)</label><textarea id="reverseProtein" rows="5" placeholder="Enter a one-letter amino acid sequence or single FASTA record" spellcheck="false" autocapitalize="off"></textarea><p class="hint">Whitespace is ignored. Standard amino acids, * (stop) and X (unknown; translated as NNN) are supported.</p></div><div><label class="label" for="reverseHost">Host organism</label><select id="reverseHost"><option value="ecoli">E. coli</option><option value="yeast">S. cerevisiae</option><option value="human">Homo sapiens</option><option value="cho">CHO (Cricetulus griseus)</option></select><p class="hint">Codons with a synonymous usage fraction of 15% or higher are sampled by weight. CHO uses species-level codon usage fractions, not a cell-line-specific profile. Results may vary between runs. This is usage-weighted reverse translation, not comprehensive codon optimization.</p></div></div><div class="actions"><button type="submit">Reverse translate</button><button type="button" class="secondary" id="reverseReset">Reset</button></div><p id="reverseStatus" class="status error" role="alert"></p></form><div id="reverseResults" hidden><h3 style="margin-top:20px">DNA sequence (5′ → 3′)</h3><p id="reverseStats" class="stats"></p><div class="actions" style="margin-bottom:12px"><button type="button" class="secondary" id="reverseCopy">Copy DNA</button><button type="button" class="secondary" id="reverseFasta">DNA FASTA</button></div><pre id="reverseOutput" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div></section><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main>
 <script>
-const bases = 'TCAG';
-const aminoAcids = 'FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
-const table = {};
-for (const first of bases) for (const second of bases) for (const third of bases) {
-  const codon = first + second + third;
-  table[codon] = aminoAcids[Object.keys(table).length];
-}
-const complement = {A:'T', C:'G', G:'C', T:'A'};
-function reverseComplement(dna) {
-  return Array.from(dna).reverse().map(base => complement[base]).join('');
-}
-function proteinLine(dna, suppress, aligned) {
-  let line = '';
-  for (let i = 0; i + 2 < dna.length; i += 3) {
-    const codon = dna.slice(i, i + 3);
-    const amber = suppress && codon === 'TAG';
-    const aa = amber ? 'Q' : table[codon];
-    const style = amber ? 'sup' : aa === 'M' ? 'met' : aa === '*' ? 'stop' : '';
-    const symbol = style ? '<span class="' + style + '">' + aa + '</span>' : aa;
-    line += aligned ? ' ' + symbol + ' ' : symbol;
+'use strict';
+const $=id=>document.getElementById(id), BASES='TCAG', AA='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+const table={};let k=0;for(const a of BASES)for(const b of BASES)for(const c of BASES)table[a+b+c]=AA[k++];
+const IUPAC={A:'A',C:'C',G:'G',T:'T',R:'AG',Y:'CT',S:'GC',W:'AT',K:'GT',M:'AC',B:'CGT',D:'AGT',H:'ACT',V:'ACG',N:'ACGT'};
+const complement={A:'T',C:'G',G:'C',T:'A',R:'Y',Y:'R',S:'S',W:'W',K:'M',M:'K',B:'V',V:'B',D:'H',H:'D',N:'N'};
+const rc=s=>[...s].reverse().map(c=>complement[c]).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseSequence(raw,protein=false){
+ let name=protein?'Reference':'Sequence',seq='',header=false,normalizedU=0;
+ for(const [i,line] of raw.split(/\r?\n|\r/).entries()){
+  const t=line.trim();if(!t)continue;
+  if(t.startsWith('>')){if(header||seq)throw Error('Enter only one FASTA record. Extra header on line '+(i+1)+'.');header=true;name=t.slice(1).trim()||name;continue;}
+  for(let j=0;j<line.length;j++){
+   if(/\s/.test(line[j]))continue;let c=line[j].toUpperCase();
+   if(!protein&&c==='U'){c='T';normalizedU++;}
+   if(protein?!/^[ACDEFGHIKLMNPQRSTVWYX*]$/.test(c):!Object.hasOwn(IUPAC,c))throw Error('Invalid '+(protein?'protein':'nucleotide')+' character '+JSON.stringify(line[j])+' at line '+(i+1)+', column '+(j+1)+'.');
+   seq+=c;
   }
-  return line;
+ }
+ if(protein&&seq.endsWith('*'))seq=seq.slice(0,-1);
+ if(!seq||(!protein&&seq.length<3))throw Error(protein?'Enter a reference protein sequence.':'Enter at least three nucleotide bases.');
+ if(protein&&seq.includes('*'))throw Error('Reference protein contains an internal stop. Remove it or supply the intended protein sequence.');
+ if(!protein&&seq.length>60000)throw Error('Sequence limit: 60,000 nt per analysis.');
+ return {name,seq,normalizedU};
 }
-function formatFrame(dna, aligned, suppress) {
-  const width = aligned ? 114 : 342;
-  const lines = [];
-  for (let i = 0; i < dna.length; i += width) {
-    const segment = dna.slice(i, i + width);
-    const protein = proteinLine(segment, suppress, aligned);
-    if (aligned) lines.push(segment + '\n' + protein);
-    else if (protein) lines.push(protein);
-  }
-  return lines.join(aligned ? '\n\n' : '\n');
+function translateCodon(c,supp){
+ const possible=new Set();let hasTag=false;
+ for(const a of IUPAC[c[0]])for(const b of IUPAC[c[1]])for(const d of IUPAC[c[2]]){const triplet=a+b+d;hasTag||=triplet==='TAG';possible.add(triplet==='TAG'?supp:table[triplet]);}
+ return {codon:c,aa:possible.size===1?[...possible][0]:'X',possible:[...possible].sort(),suppressed:c==='TAG'&&supp!=='*',possibleTag:hasTag&&supp!=='*'};
 }
-const byId = id => document.getElementById(id);
-byId('form').onsubmit = event => {
-  event.preventDefault();
-  const dna = byId('dna').value.toUpperCase().replace(/[^ATGC]/g, '');
-  byId('results').hidden = true;
-  byId('frames').replaceChildren();
-  byId('status').textContent = '';
-  if (dna.length < 3) {
-    byId('status').textContent = 'Enter at least three DNA bases to translate.';
-    return;
-  }
-  const aligned = byId('aligned').checked;
-  const suppress = byId('amber').checked;
-  byId('amberKey').hidden = !suppress;
-  for (const [strand, sign] of [[dna, '+'], [reverseComplement(dna), '−']]) {
-    for (let frame = 0; frame < 3; frame++) {
-      const block = document.createElement('div');
-      block.className = 'frame';
-      const title = document.createElement('h3');
-      title.textContent = 'Frame ' + sign + (frame + 1) + (sign === '+' ? ' · Forward' : ' · Reverse complement');
-      const content = document.createElement('pre');
-      content.innerHTML = formatFrame(strand.slice(frame), aligned, suppress);
-      block.append(title, content);
-      byId('frames').append(block);
-    }
-  }
-  byId('results').hidden = false;
-};
+function buildFrames(seq,supp){
+ const n=seq.length,frames=[];
+ for(const [strand,sign] of [[seq,'+'],[rc(seq),'−']])for(let offset=0;offset<3;offset++){
+  const sub=strand.slice(offset),codons=[];for(let i=0;i+2<sub.length;i+=3){const x=translateCodon(sub.slice(i,i+3),supp),pos=offset+i;x.start=sign==='+'?pos+1:n-pos;x.end=sign==='+'?pos+3:n-pos-2;codons.push(x);}
+  frames.push({id:sign+(offset+1),sign,offset,codons,protein:codons.map(x=>x.aa).join(''),dna:codons.map(x=>x.codon).join(''),remainder:sub.slice(codons.length*3),length:n});
+ }
+ return frames;
+}
+function symbol(c){const style=c.suppressed?'sup':c.aa==='M'?'met':c.aa==='*'?'stop':c.aa==='X'?'amb':'';const tip=c.aa==='X'?` title="Possible: ${esc(c.possible.join(', '))}"`:'';return style?`<span class="${style}"${tip}>${c.aa}</span>`:c.aa;}
+const pad=(x,n=8)=>String(x).padStart(n,' ');
+function formatFrame(f,aligned,numbered){
+ const width=aligned?20:60,lines=[];for(let i=0;i<f.codons.length;i+=width){const arr=f.codons.slice(i,i+width),last=arr[arr.length-1],first=arr[0],protein=arr.map(c=>aligned?' '+symbol(c)+' ':symbol(c)).join('');
+ if(aligned){const dna=arr.map(c=>c.codon).join('');lines.push((numbered?pad(first.start)+'  ':'')+dna+(numbered?'  '+last.end:'')+'\n'+(numbered?pad(i+1)+'  ':'')+protein+(numbered?'  '+(i+arr.length):''));}
+ else lines.push((numbered?pad(i+1)+'  ':'')+protein+(numbered?'  '+(i+arr.length):''));}
+ return lines.join(aligned?'\n\n':'\n')||'No complete codons.';
+}
+function fasta(name,seq){return '>'+name.replace(/[\r\n]/g,' ')+'\n'+(seq.match(/.{1,60}/g)||[]).join('\n')+'\n';}
+function download(name,txt){const url=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function copy(txt,button){try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(txt);else throw Error();}catch{const el=document.createElement('textarea');el.value=txt;el.style.position='fixed';el.style.opacity='0';document.body.append(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok){button.textContent='Copy unavailable';return;}}const old=button.textContent;button.textContent='Copied';setTimeout(()=>button.textContent=old,1100);}
+function button(text,fn){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=text;b.onclick=()=>fn(b);return b;}
+let current=null;
+function clearComparison(){ $('comparison').hidden=true;$('comparison').replaceChildren();$('refStatus').textContent=''; }
+function renderFrames(){if(!current)return;const aligned=$('aligned').checked,numbered=$('numbering').checked;$('frames').replaceChildren();for(const f of current.frames){const block=document.createElement('div');block.className='frame';const head=document.createElement('div');head.className='frame-head';const h=document.createElement('h3');h.textContent='Frame '+f.id+(f.sign==='+'?' · Forward':' · Reverse complement');const actions=document.createElement('div');actions.className='actions';actions.append(button('Copy protein',b=>copy(f.protein,b)),button('Copy coding DNA',b=>copy(f.dna,b)),button('Protein FASTA',()=>download('frame_'+f.id.replace('−','minus').replace('+','plus')+'.fasta',fasta(current.name+' frame '+f.id,f.protein))));head.append(h,actions);const stats=document.createElement('p');stats.className='stats';const stops=f.codons.flatMap((c,i)=>c.aa==='*'?[`${i+1} (nt ${c.start}–${c.end})`]:[]),uncertain=f.codons.filter(c=>c.aa==='X'),possibleStops=uncertain.filter(c=>c.possible.includes('*')).length;stats.textContent=`${f.dna.length} coding nt · ${f.protein.length} translated codons · ${f.protein.length-stops.length} non-stop symbols · ${stops.length} definite stop(s) · ${uncertain.length} X${possibleStops?' ('+possibleStops+' possible stops)':''} · ${f.offset} skipped 5′ nt · ${f.remainder.length} trailing nt${f.remainder?' ('+f.remainder+')':''}`;const pre=document.createElement('pre');pre.innerHTML=formatFrame(f,aligned,numbered);block.append(head,stats,pre);if(stops.length){const detail=document.createElement('details');const sm=document.createElement('summary');sm.textContent='Stop codon positions ('+stops.length+')';const p=document.createElement('p');p.className='stats';p.textContent='AA position (original DNA coordinates): '+stops.join(', ');detail.append(sm,p);block.append(detail);}$('frames').append(block);}}
+function runTranslation(){clearComparison();$('status').textContent='';$('results').hidden=true;current=null;try{const parsed=parseSequence($('dna').value),supp=$('amber').value;current={...parsed,supp,frames:buildFrames(parsed.seq,supp)};$('inputInfo').textContent=`${parsed.name} · ${parsed.seq.length.toLocaleString()} nt · ${[...parsed.seq].filter(c=>IUPAC[c].length>1).length} ambiguous bases${parsed.normalizedU?' · '+parsed.normalizedU+' U converted to T':''}. DNA coordinates refer to the original normalized input (1-based; reverse frames descend).`;$('amberKey').hidden=supp==='*';$('amberSymbol').textContent=supp;renderFrames();$('results').hidden=false;return true;}catch(e){current=null;$('status').textContent=e.message;return false;}}
+// Fitting alignment: every reference residue is aligned, unpenalized query prefix/suffix.
+function scorePair(a,b){if(a==='X'||b==='X')return -1;if(a===b&&a!=='*')return 3;if(a==='*'||b==='*')return -4;return -2;}
+function align(ref,q){const m=ref.length,n=q.length,w=n+1;if((m+1)*w>6000000)throw Error('Reference comparison exceeds the alignment limit (6 million cells per frame). Use a shorter read or reference.');
+ const trace=new Uint8Array((m+1)*w);let prev=new Int32Array(w),cur=new Int32Array(w);for(let i=1;i<=m;i++){cur[0]=-5*i;trace[i*w]=2;for(let j=1;j<=n;j++){const d=prev[j-1]+scorePair(ref[i-1],q[j-1]),u=prev[j]-5,l=cur[j-1]-5;let best=d,t=1;if(u>best){best=u;t=2;}if(l>best){best=l;t=3;}cur[j]=best;trace[i*w+j]=t;}[prev,cur]=[cur,prev];}
+ let end=0;for(let j=1;j<=n;j++)if(prev[j]>prev[end])end=j;const score=prev[end];let i=m,j=end;const ar=[],aq=[];while(i>0){const t=trace[i*w+j];if(t===1){ar.push(ref[--i]);aq.push(q[--j]);}else if(t===2){ar.push(ref[--i]);aq.push('-');}else if(t===3){ar.push('-');aq.push(q[--j]);}else throw Error('Alignment traceback error.');}
+ const start=j;ar.reverse();aq.reverse();let matches=0,subs=0,ins=0,del=0,stops=0,amb=0,covered=0,rp=0,qp=start,changes=[];for(let x=0;x<ar.length;x++){const a=ar[x],b=aq[x];if(a!=='-')rp++;if(b!=='-')qp++;if(a!=='-'&&b!=='-')covered++;if(a===b&&a!=='X'&&a!=='*'){matches++;continue;}let type,change;if(a==='-'){ins++;type='Insertion';change=`after ${rp}: +${b}`;}else if(b==='-'){del++;type='Deletion';change=`${a}${rp}del`;}else if(a==='X'||b==='X'){amb++;type='Ambiguous';change=`${a}${rp}${b}`;}else if(b==='*'){stops++;type='Stop vs reference';change=`${a}${rp}*`;}else{subs++;type='Substitution';change=`${a}${rp}${b}`;}changes.push({type,change,refPos:a==='-'?null:rp,queryPos:b==='-'?null:qp});}
+ return {ar,aq,score,start,end,matches,subs,ins,del,stops,amb,covered,changes,identity:100*matches/ar.length,coverage:100*covered/m};}
+function compare(){clearComparison();if(!current&&!runTranslation())return;try{const ref=parseSequence($('reference').value,true);const ranked=current.frames.map(f=>({f,...align(ref.seq,f.protein)})).sort((a,b)=>b.score-a.score||b.identity-a.identity||b.coverage-a.coverage);renderComparison(ref,ranked,0);}catch(e){$('refStatus').textContent=e.message;}}
+function renderComparison(ref,ranked,index){const root=$('comparison'),a=ranked[index];root.hidden=false;root.replaceChildren();const lead=document.createElement('p');lead.className='stats';const tied=ranked.filter(x=>x.score===ranked[0].score).length;lead.textContent=`Reference: ${ref.name} · ${ref.seq.length} aa · ${tied>1?'Top score shared by '+tied+' frames. ':''}Select a frame to inspect its alignment.`;root.append(lead);
+ const rank=document.createElement('div');rank.className='scroll';rank.innerHTML='<table><thead><tr><th>Frame</th><th>Score</th><th>Identity</th><th>Reference coverage</th><th>Query AA range</th><th></th></tr></thead><tbody>'+ranked.map((x,i)=>`<tr class="${i===index?'selected':''}"><td>${x.f.id}${i===0?' · Top-ranked':''}</td><td>${x.score}</td><td>${x.identity.toFixed(2)}%</td><td>${x.coverage.toFixed(2)}%</td><td>${x.end>x.start?(x.start+1)+'–'+x.end:'—'}</td><td><button class="secondary" type="button" data-index="${i}">Inspect</button></td></tr>`).join('')+'</tbody></table>';rank.querySelectorAll('button').forEach(b=>b.onclick=()=>renderComparison(ref,ranked,Number(b.dataset.index)));root.append(rank);
+ const cards=document.createElement('div');cards.className='cards';for(const [label,value] of [['Selected frame',a.f.id],['Identity',a.identity.toFixed(2)+'%'],['Reference coverage',a.coverage.toFixed(2)+'%'],['Substitutions',a.subs],['Insertions (aa)',a.ins],['Deletions (aa)',a.del],['Stop vs reference',a.stops],['Ambiguous pairs',a.amb]]){const x=document.createElement('div');x.className='metric';x.innerHTML=`<span>${label}</span><strong>${value}</strong>`;cards.append(x);}root.append(cards);
+ const h=document.createElement('h3');h.textContent='Reference alignment · Frame '+a.f.id;root.append(h);const pre=document.createElement('pre');let rpos=0,qpos=a.start;const lines=[];for(let i=0;i<a.ar.length;i+=60){const rr=a.ar.slice(i,i+60),qq=a.aq.slice(i,i+60),rs=rpos+1,qs=qpos+1;rpos+=rr.filter(x=>x!=='-').length;qpos+=qq.filter(x=>x!=='-').length;const match=rr.map((x,j)=>x===qq[j]&&x!=='X'&&x!=='-'?'|':x==='-'||qq[j]==='-'?' ':'.').join('');const fmt=(x,j)=>x==='-'?'<span class="gap">-</span>':x==='X'?'<span class="amb">X</span>':x==='*'?'<span class="stop">*</span>':x!==rr[j]?`<span class="diff">${x}</span>`:x;lines.push('Ref '+pad(rs,6)+'  '+rr.join('')+'  '+rpos+'\n'+ ' '.repeat(12)+match+'\nQry '+pad(qs,6)+'  '+qq.map(fmt).join('')+'  '+qpos);}pre.innerHTML=lines.join('\n\n');root.append(pre);
+ const actions=document.createElement('div');actions.className='actions';actions.append(button('Copy aligned query protein',b=>copy(a.f.protein.slice(a.start,a.end),b)),button('Copy aligned coding DNA',b=>copy(a.f.dna.slice(a.start*3,a.end*3),b)),button('Aligned query FASTA',()=>download('reference_aligned_query.fasta',fasta(current.name+' frame '+a.f.id+' aligned query',a.f.protein.slice(a.start,a.end)))));if(a.end===a.start)actions.querySelectorAll('button').forEach(b=>b.disabled=true);root.append(actions);const p=document.createElement('p');p.className='stats';p.textContent=a.end>a.start?`Original DNA coordinates of aligned query: ${a.f.codons[a.start].start}–${a.f.codons[a.end-1].end}. Query flanks outside the aligned interval are excluded.`:'No query residues aligned.';root.append(p);
+ const mh=document.createElement('h3');mh.textContent='Sequence differences';root.append(mh);if(!a.changes.length){const p=document.createElement('p');p.className='stats';p.textContent='No differences within the alignment.';root.append(p);}else{const t=document.createElement('div');t.className='scroll';t.innerHTML='<table><thead><tr><th>Change</th><th>Type</th><th>Reference AA</th><th>Query AA</th><th>Query DNA coordinates</th><th>Query codon</th></tr></thead><tbody>'+a.changes.map(c=>{const x=c.queryPos?a.f.codons[c.queryPos-1]:null;return `<tr><td>${esc(c.change)}</td><td>${c.type}</td><td>${c.refPos??'—'}</td><td>${c.queryPos??'—'}</td><td>${x?x.start+'–'+x.end:'—'}</td><td>${x?x.codon:'—'}</td></tr>`;}).join('')+'</tbody></table>';root.append(t);}}
+$('form').onsubmit=e=>{e.preventDefault();runTranslation();};$('dna').oninput=()=>{current=null;$('results').hidden=true;$('status').textContent='';clearComparison();};$('amber').onchange=()=>{if(current)runTranslation();};$('aligned').onchange=renderFrames;document.querySelector('input[value="protein"]').onchange=renderFrames;$('numbering').onchange=renderFrames;$('compare').onclick=compare;$('reference').oninput=clearComparison;$('clearRef').onclick=()=>{$('reference').value='';clearComparison();};$('allFasta').onclick=()=>{if(current)download('six_frame_translation.fasta',current.frames.map(f=>fasta(current.name+' frame '+f.id,f.protein)).join(''));};$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call($('form'));$('reference').value='';current=null;$('results').hidden=true;$('frames').replaceChildren();$('status').textContent='';clearComparison();};
+</script><script>
+(()=>{
+'use strict';
+const usage={"ecoli":{"F":[["TTT",0.58],["TTC",0.42]],"L":[["TTA",0.14],["TTG",0.13],["CTT",0.12],["CTC",0.1],["CTA",0.04],["CTG",0.47]],"Y":[["TAT",0.59],["TAC",0.41]],"*":[["TAA",0.61],["TGA",0.3],["TAG",0.09]],"H":[["CAT",0.57],["CAC",0.43]],"Q":[["CAA",0.34],["CAG",0.66]],"I":[["ATT",0.49],["ATC",0.39],["ATA",0.11]],"M":[["ATG",1.0]],"N":[["AAT",0.49],["AAC",0.51]],"K":[["AAA",0.74],["AAG",0.26]],"V":[["GTT",0.28],["GTC",0.2],["GTA",0.17],["GTG",0.35]],"D":[["GAT",0.63],["GAC",0.37]],"E":[["GAA",0.68],["GAG",0.32]],"S":[["TCT",0.17],["TCC",0.15],["TCA",0.14],["TCG",0.14],["AGT",0.16],["AGC",0.25]],"C":[["TGT",0.46],["TGC",0.54]],"W":[["TGG",1.0]],"P":[["CCT",0.18],["CCC",0.13],["CCA",0.2],["CCG",0.49]],"R":[["CGT",0.36],["CGC",0.36],["CGA",0.07],["CGG",0.11],["AGA",0.07],["AGG",0.04]],"T":[["ACT",0.19],["ACC",0.4],["ACA",0.17],["ACG",0.25]],"A":[["GCT",0.18],["GCC",0.26],["GCA",0.23],["GCG",0.33]],"G":[["GGT",0.35],["GGC",0.37],["GGA",0.13],["GGG",0.15]]},"yeast":{"F":[["TTT",0.59],["TTC",0.41]],"L":[["TTA",0.28],["TTG",0.29],["CTT",0.13],["CTC",0.06],["CTA",0.14],["CTG",0.11]],"Y":[["TAT",0.56],["TAC",0.44]],"*":[["TAA",0.48],["TAG",0.24],["TGA",0.29]],"H":[["CAT",0.64],["CAC",0.36]],"Q":[["CAA",0.69],["CAG",0.31]],"I":[["ATT",0.46],["ATC",0.26],["ATA",0.27]],"M":[["ATG",1.0]],"N":[["AAT",0.59],["AAC",0.41]],"K":[["AAA",0.58],["AAG",0.42]],"V":[["GTT",0.39],["GTC",0.21],["GTA",0.21],["GTG",0.19]],"D":[["GAT",0.65],["GAC",0.35]],"E":[["GAA",0.71],["GAG",0.29]],"S":[["TCT",0.26],["TCC",0.16],["TCA",0.21],["TCG",0.1],["AGT",0.16],["AGC",0.11]],"C":[["TGT",0.63],["TGC",0.37]],"W":[["TGG",1.0]],"P":[["CCT",0.31],["CCC",0.15],["CCA",0.41],["CCG",0.12]],"R":[["CGT",0.15],["CGC",0.06],["CGA",0.07],["CGG",0.04],["AGA",0.48],["AGG",0.21]],"T":[["ACT",0.35],["ACC",0.22],["ACA",0.3],["ACG",0.13]],"A":[["GCT",0.38],["GCC",0.22],["GCA",0.29],["GCG",0.11]],"G":[["GGT",0.47],["GGC",0.19],["GGA",0.22],["GGG",0.12]]},"human":{"F":[["TTT",0.45],["TTC",0.55]],"L":[["TTA",0.07],["TTG",0.13],["CTT",0.13],["CTC",0.2],["CTA",0.07],["CTG",0.41]],"Y":[["TAT",0.43],["TAC",0.57]],"*":[["TAA",0.28],["TAG",0.2],["TGA",0.52]],"H":[["CAT",0.41],["CAC",0.59]],"Q":[["CAA",0.25],["CAG",0.75]],"I":[["ATT",0.36],["ATC",0.48],["ATA",0.16]],"M":[["ATG",1.0]],"N":[["AAT",0.46],["AAC",0.54]],"K":[["AAA",0.42],["AAG",0.58]],"V":[["GTT",0.18],["GTC",0.24],["GTA",0.11],["GTG",0.47]],"D":[["GAT",0.46],["GAC",0.54]],"E":[["GAA",0.42],["GAG",0.58]],"S":[["TCT",0.18],["TCC",0.22],["TCA",0.15],["TCG",0.06],["AGT",0.15],["AGC",0.24]],"C":[["TGT",0.45],["TGC",0.55]],"W":[["TGG",1.0]],"P":[["CCT",0.28],["CCC",0.33],["CCA",0.27],["CCG",0.11]],"R":[["CGT",0.08],["CGC",0.19],["CGA",0.11],["CGG",0.21],["AGA",0.2],["AGG",0.2]],"T":[["ACT",0.24],["ACC",0.36],["ACA",0.28],["ACG",0.12]],"A":[["GCT",0.26],["GCC",0.4],["GCA",0.23],["GCG",0.11]],"G":[["GGT",0.16],["GGC",0.34],["GGA",0.25],["GGG",0.25]]},"cho":{"A":[["GCT",0.32],["GCC",0.37],["GCA",0.23],["GCG",0.07]],"C":[["TGT",0.47],["TGC",0.53]],"D":[["GAT",0.47],["GAC",0.53]],"E":[["GAA",0.41],["GAG",0.59]],"F":[["TTT",0.47],["TTC",0.53]],"G":[["GGT",0.2],["GGC",0.34],["GGA",0.25],["GGG",0.21]],"H":[["CAT",0.44],["CAC",0.56]],"I":[["ATT",0.35],["ATC",0.51],["ATA",0.14]],"K":[["AAA",0.39],["AAG",0.61]],"L":[["TTA",0.07],["TTG",0.14],["CTT",0.13],["CTC",0.19],["CTA",0.08],["CTG",0.39]],"M":[["ATG",1.0]],"N":[["AAT",0.45],["AAC",0.55]],"P":[["CCT",0.31],["CCC",0.32],["CCA",0.29],["CCG",0.08]],"Q":[["CAA",0.24],["CAG",0.76]],"R":[["CGT",0.11],["CGC",0.18],["CGA",0.14],["CGG",0.19],["AGA",0.19],["AGG",0.19]],"S":[["TCT",0.22],["TCC",0.22],["TCA",0.14],["TCG",0.05],["AGT",0.15],["AGC",0.22]],"T":[["ACT",0.26],["ACC",0.37],["ACA",0.29],["ACG",0.08]],"V":[["GTT",0.18],["GTC",0.24],["GTA",0.12],["GTG",0.46]],"W":[["TGG",1.0]],"Y":[["TAT",0.44],["TAC",0.56]],"*":[["TAA",0.26],["TAG",0.22],["TGA",0.53]]}};
+const el=id=>document.getElementById(id);
+let result=null;
+function clear(){result=null;el('reverseResults').hidden=true;el('reverseOutput').textContent='';el('reverseStats').textContent='';el('reverseStatus').textContent='';}
+function parse(raw){let seq='',name='Protein',header=false;for(const [i,line] of raw.split(/\r?\n|\r/).entries()){const t=line.trim();if(!t)continue;if(t.startsWith('>')){if(header||seq)throw Error('Enter only one FASTA record. Extra header on line '+(i+1)+'.');header=true;name=t.slice(1).trim()||name;continue;}for(let j=0;j<line.length;j++){if(/\s/.test(line[j]))continue;const c=line[j].toUpperCase();if(!/^[ACDEFGHIKLMNPQRSTVWY*X]$/.test(c))throw Error('Invalid amino acid '+JSON.stringify(line[j])+' at line '+(i+1)+', column '+(j+1)+'.');seq+=c;}}if(!seq)throw Error('Enter a protein sequence.');return {seq,name};}
+function reverseTranslate(){clear();try{const {seq,name}=parse(el('reverseProtein').value),host=el('reverseHost').value;const codons=[];for(const aa of seq){const options=usage[host][aa]||[],expanded=[];for(const [codon,frequency] of options)if(frequency>=.15)for(let i=0;i<Math.round(frequency*100);i++)expanded.push(codon);codons.push(expanded.length?expanded[Math.floor(Math.random()*expanded.length)]:'NNN');}const dna=codons.join('');result={dna,name,host};const lines=[];for(let i=0;i<codons.length;i+=20)lines.push(codons.slice(i,i+20).join(' '));el('reverseOutput').textContent=lines.join('\n');const gc=100*(dna.match(/[GC]/g)||[]).length/dna.length;const unknown=codons.filter(c=>c==='NNN').length;el('reverseStats').textContent=`${seq.length.toLocaleString()} input symbols · ${dna.length.toLocaleString()} nt · GC ${unknown?'(known GC / total nt) ':''}${gc.toFixed(2)}%${unknown?' · '+unknown+' unknown codon(s) (NNN)':''}`;el('reverseResults').hidden=false;}catch(e){el('reverseStatus').textContent=e.message;}}
+el('reverseForm').onsubmit=e=>{e.preventDefault();reverseTranslate();};el('reverseProtein').oninput=clear;el('reverseHost').onchange=clear;el('reverseReset').onclick=()=>{HTMLFormElement.prototype.reset.call(el('reverseForm'));clear();};el('reverseCopy').onclick=()=>{if(result)copy(result.dna,el('reverseCopy'));};el('reverseFasta').onclick=()=>{if(result)download('reverse_translation.fasta',fasta(result.name+' | '+result.host+' | reverse translation',result.dna));};
+})();
 </script></body></html>
