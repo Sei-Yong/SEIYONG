@@ -1,76 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overlapping PCR Calculator</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Overlapping PCR Calculator</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.5 Inter,"Segoe UI",sans-serif}
-main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,50px)}
-nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}
-header{background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);margin:20px 0 16px;border-radius:16px}
-h1{font:500 clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}
-header p{color:#d7e7d8;margin:12px 0 0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:16px}
-section{background:white;border:1px solid #cddbd0;border-radius:15px;padding:clamp(14px,2.4vw,28px)}
-h2{font-size:21px;letter-spacing:-.025em;margin:0 0 16px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e3eae3}
-thead th{background:#edf3ed;color:#345541;font-size:13px}
-tbody th{font-weight:500}
-.result td,.result thead th:not(:first-child){text-align:right}
-.result tr:last-child{background:#f4f7ee}
-input{font:inherit;color:#193d32;border:1px solid #afc3b5;background:#f8faf6;border-radius:7px;width:100%;padding:8px;min-width:0}
-.inputs{table-layout:fixed}.inputs th:first-child{width:28%}
-.setting{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600}
-.setting input{width:7em}
-:focus-visible{outline:3px solid #83a990;outline-offset:2px}
-footer{margin-top:22px;font-size:13px;color:#526b59}
-@media(max-width:760px){.layout{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.5 Inter,"Segoe UI",sans-serif}main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,50px)}nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}header{background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);margin:20px 0 16px;border-radius:16px}h1{font:500 clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}header p{color:#d7e7d8;margin:12px 0 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:16px}section{background:white;border:1px solid #cddbd0;border-radius:15px;padding:clamp(14px,2.4vw,28px);min-width:0}h2{font-size:21px;letter-spacing:-.025em;margin:0 0 16px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #e3eae3}thead th{background:#edf3ed;color:#345541;font-size:13px}tbody th{font-weight:500}.result td,.result thead th:not(:first-child){text-align:right}.result tr:last-child{background:#f4f7ee}input,select{font:inherit;color:#193d32;border:1px solid #afc3b5;background:#f8faf6;border-radius:7px;width:100%;padding:8px;min-width:0}.inputs{table-layout:fixed}.inputs th:first-child{width:28%}.setting{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:13px}.setting input{width:7em;flex-shrink:0}#primerSettings .setting{display:block}#primerSettings .setting input{display:block;width:100%;margin-top:7px}:focus-visible{outline:3px solid #83a990;outline-offset:2px}footer{margin-top:22px;font-size:13px;color:#526b59}.protocol{margin-bottom:16px}.proto-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}.hint{font-size:12px;color:#526b59;margin:9px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}button{font:600 13px/1.4 Inter,"Segoe UI",sans-serif;color:#193d32;border:1px solid #afc3b5;background:#fff;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover{background:#edf3ed}button.primary{background:#205d48;color:white;border-color:#205d48}button:disabled{opacity:.5;cursor:not-allowed}.error{color:#9f442d;font-weight:600}.notice{padding:10px 12px;background:#fff5e6;color:#80551d;border-radius:8px;font-size:12px;margin:12px 0 0}.note{font-size:12px;color:#526b59}.note a{color:#205d48}.check{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:12px}.check input{width:auto;accent-color:#205d48}.tablewrap{overflow:auto}.result th:first-child{width:54%}.result td{white-space:nowrap}details{margin-top:16px;font-size:12px;color:#526b59}summary{cursor:pointer;font-weight:600}.divider{border:0;border-top:1px solid #e3eae3;margin:18px 0}.small{font-size:12px;color:#526b59}.total{font-weight:700}.result tr.total{background:#edf3ed}.result tr.total th{font-weight:700}[hidden]{display:none!important}@media(max-width:760px){.layout,.proto-grid{grid-template-columns:1fr}th,td{padding:8px 4px}}
 </style></head><body><main>
 <nav><a href="AP-000-Main.html">← Back to Main</a></nav>
-<header><h1>Overlapping PCR Calculator</h1><p>Enter fragment sizes and concentrations to compare standard and library reaction volumes.</p></header>
-<div class="layout"><section><h2>Fragment inputs</h2><table class="inputs"><thead><tr><th>Fragment</th><th>Size (bp)</th><th>Concentration (ng/µL)</th></tr></thead><tbody><tr><th scope="row">Fragment 1</th><td><input type="number" step="any" aria-label="Fragment 1 size in bp" id="f1Size"></td><td><input type="number" step="any" aria-label="Fragment 1 concentration in ng/µL" id="f1Conc"></td></tr>
-<tr><th scope="row">Fragment 2</th><td><input type="number" step="any" aria-label="Fragment 2 size in bp" id="f2Size"></td><td><input type="number" step="any" aria-label="Fragment 2 concentration in ng/µL" id="f2Conc"></td></tr>
-<tr><th scope="row">Fragment 3</th><td><input type="number" step="any" aria-label="Fragment 3 size in bp" id="f3Size"></td><td><input type="number" step="any" aria-label="Fragment 3 concentration in ng/µL" id="f3Conc"></td></tr>
-<tr><th scope="row">Fragment 4</th><td><input type="number" step="any" aria-label="Fragment 4 size in bp" id="f4Size"></td><td><input type="number" step="any" aria-label="Fragment 4 concentration in ng/µL" id="f4Conc"></td></tr>
-</tbody></table><label class="setting">Library reaction volume (µL)<input type="number" id="libVol" step="any" value="200"></label></section>
-<section><h2>Reaction volumes</h2><table class="result"><thead><tr><th>Component</th><th>Standard<br>100 µL</th><th>Library<br><span id="libHeading">200 µL</span></th></tr></thead><tbody><tr><th scope="row">Fragment 1</th><td id="f1Vol">—</td><td id="lib1">—</td></tr>
-<tr><th scope="row">Fragment 2</th><td id="f2Vol">—</td><td id="lib2">—</td></tr>
-<tr><th scope="row">Fragment 3</th><td id="f3Vol">—</td><td id="lib3">—</td></tr>
-<tr><th scope="row">Fragment 4</th><td id="f4Vol">—</td><td id="lib4">—</td></tr>
-<tr><th scope="row">2× Pfu</th><td>50.00</td><td id="pfu">—</td></tr>
-<tr><th scope="row">N-sol</th><td>8.00</td><td id="nsol">—</td></tr>
-<tr><th scope="row">Forward primer</th><td>0.40</td><td id="primerF">—</td></tr>
-<tr><th scope="row">Reverse primer</th><td>0.40</td><td id="primerR">—</td></tr>
-<tr><th scope="row">Ultrapure water</th><td id="fUpw">—</td><td id="upw">—</td></tr>
-</tbody></table></section></div><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main>
+<header><h1>Overlapping PCR Calculator</h1><p>Polymerase-specific reaction calculations for standard and library overlap-extension PCR, with equimolar fragment inputs and scalable reaction volumes.</p></header>
+<section class="protocol"><h2>Polymerase selection</h2><div class="proto-grid"><div><label for="protocol" class="label">PCR polymerase / formulation</label><select id="protocol"><option value="pp">NanoHelix · Premium-Pfu (PP250)</option><option value="q5">NEB · Q5 High-Fidelity DNA Polymerase (M0491)</option><option value="q5mix">NEB · Q5 High-Fidelity 2× Master Mix (M0492)</option><option value="q5hot">NEB · Q5 Hot Start High-Fidelity 2× Master Mix (M0494)</option><option value="max">Takara · PrimeSTAR Max DNA Polymerase (R045)</option><option value="gxl">Takara · PrimeSTAR GXL DNA Polymerase (R050)</option></select></div><div><label class="label" for="stock">Primer stock concentration (pmol/µL = µM)</label><input type="number" id="stock" value="100" min="0.000001" step="any"><p id="stocknote" class="hint"></p></div></div><p id="protoNote" class="hint"></p><label class="check" id="enhancerWrap" hidden><input type="checkbox" id="enhancer"> Include 5× Q5 High GC Enhancer</label><div id="ppSettings" class="proto-grid" hidden><label class="setting">Premium-Pfu (U per 50 µL)<input id="ppUnits" type="number" min="0.000001" step="any" value="1.25"></label><label class="setting">N-Solution (% v/v)<input id="ppNsol" type="number" min="0" max="10" step="any" value="0"></label></div><div id="primerSettings" class="proto-grid"><label class="setting">Final primer concentration – Standard (µM)<input type="number" step="any" min="0" id="primerStd" value="0.4"></label><label class="setting">Final primer concentration – Library (µM)<input type="number" step="any" min="0" id="primerLib" value="0.4"></label></div><p class="hint" id="primerDefaultNote"></p><p class="note" id="source"></p></section>
+<div class="layout"><section><h2>Fragment inputs</h2><div class="tablewrap"><table class="inputs"><thead><tr><th>Fragment</th><th>Size (bp)</th><th>Concentration (ng/µL)</th></tr></thead><tbody id="fragmentRows"></tbody></table></div><p class="hint">Leave both fields blank for unused fragments.</p><label class="setting">Standard reaction volume (µL)<input type="number" id="stdVol" min="0.000001" step="any" value="100"></label><label class="setting">Library reaction volume (µL)<input type="number" id="libVol" min="0.000001" step="any" value="200"></label><hr class="divider"><label class="setting">Standard fragment input (pmol / 100 µL)<input type="number" id="stdMol" min="0.000001" step="any" value="1"></label><label class="setting">Library fragment input (pmol / 100 µL)<input type="number" id="libMol" min="0.000001" step="any" value="2.5"></label><p class="hint">Equimolar amount per fragment, scaled with reaction volume. Defaults reproduce the original calculator (1515 bp reference factor).</p><div class="actions"><button id="reset">Reset defaults</button></div></section>
+<section><h2>Reaction volumes</h2><div class="tablewrap"><table class="result"><thead><tr><th>Component</th><th>Standard<br><span id="stdHeading">100 µL</span></th><th>Library<br><span id="libHeading">200 µL</span></th></tr></thead><tbody id="results"></tbody></table></div><p class="hint">All reaction volumes in µL. DNA mass is shown separately in ng.</p><div id="messages" aria-live="polite"></div><div class="actions"><button class="primary" id="csv">↓ Export CSV</button></div><details><summary>Calculation basis &amp; limitations</summary><p>The original fragment calculation uses mass (ng) = 1000 × fragment length (bp) / 1515 × target pmol, approximately 660 g/mol per bp for dsDNA. Target pmol is scaled to the selected reaction volume.</p><p>For NEB and Takara, reagent fractions are based on manufacturer routine PCR recipes. The fragment loading scheme is the existing laboratory overlap-PCR calculation, not a manufacturer-validated overlap-extension protocol. Larger reactions are arithmetic extrapolations. Verify template load, primer concentrations and cycling conditions experimentally. No cycling program is generated.</p><p>PP250 follows the supplied manufacturer instructions (Ver. 2505-03): 1× Reaction Mix [PP], 0.4 µM each primer, and optional N-Solution. The manufacturer specifies 1.25 U in both 25 and 50 µL reactions. This tool instead scales linearly from 1.25 U per 50 µL, as requested; this is not the manufacturer’s 25 µL recommendation. Enzyme input and N-Solution percentage are editable. Primer stock defaults to 100 pmol/µL (100 µM), rather than the manufacturer example of 10 µM. Final primer concentrations are per primer (forward and reverse separately). All products use C₁V₁ = C₂V₂. Switching products resets the final primer concentrations to the selected preset but retains the stock concentration.</p></details></section></div><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main>
 <script>
-const byId = id => document.getElementById(id);
-function calculate() {
-  const volume = byId('libVol').valueAsNumber;
-  const scale = volume / 100;
-  byId('libHeading').textContent = Number.isFinite(volume) ? volume + ' µL' : '—';
-  let baseTotal = 0;
-  let libraryTotal = 0;
-  function show(id, value) {
-    byId(id).textContent = Number.isFinite(value) ? value.toFixed(2) : '—';
-  }
-  for (let i = 1; i <= 4; i++) {
-    const size = byId('f' + i + 'Size').valueAsNumber;
-    const concentration = byId('f' + i + 'Conc').valueAsNumber;
-    const factor = concentration / 1000 * 1515 / size;
-    const standard = size && concentration ? 1 / factor : 0;
-    const library = (size && concentration ? 2.5 / factor : 0) * scale;
-    show('f' + i + 'Vol', standard);
-    show('lib' + i, library);
-    baseTotal += standard;
-    libraryTotal += library;
-  }
-  show('fUpw', 100 - baseTotal - (50 + 8 + 0.4 + 0.4));
-  for (const [id, amount] of Object.entries({pfu: 50, nsol: 8, primerF: 0.6, primerR: 0.6})) {
-    show(id, amount * scale);
-    libraryTotal += amount * scale;
-  }
-  show('upw', volume - libraryTotal);
+'use strict';
+const $=id=>document.getElementById(id);
+const presets={
+ pp:{rows:[['5× Reaction Mix [PP]',.2]],note:'Manufacturer protocol (Ver. 2505-03). Premium-Pfu scales from the 50 µL reference at 1.25 U; N-Solution is optional (0% by default; 2–10% when used).',primer:[.4,.4]},
+ q5:{rows:[['5× Q5 Reaction Buffer',.2],['dNTP mix (10 mM each)',.02],['Q5 DNA Polymerase (2 U/µL)',.01]],primer:[.5,.5],url:'https://www.neb.com/en-us/protocols/pcr-using-q5-high-fidelity-dna-polymerase-m0491',note:'Separate enzyme, buffer and dNTPs. Optional GC enhancer is available.'},
+ q5mix:{rows:[['Q5 High-Fidelity 2× Master Mix',.5]],primer:[.5,.5],url:'https://www.neb.com/en-us/protocols/protocol-for-q5-high-fidelity-2x-master-mix-m0492',note:'Premixed enzyme, buffer and dNTPs.'},
+ q5hot:{rows:[['Q5 Hot Start High-Fidelity 2× Master Mix',.5]],primer:[.5,.5],url:'https://www.neb.com/en/protocols/protocol-for-q5-hot-start-high-fidelity-2x-master-mix-m0494',note:'Hot-start 2× master mix.'},
+ max:{rows:[['PrimeSTAR Max Premix (2×)',.5]],primer:[.25,.25],url:'https://catalog.takara-bio.co.jp/product/basic_info.php?unitid=U100005117',note:'Default primer concentration 0.25 µM is the midpoint of the manufacturer range (0.2–0.3 µM).'},
+ gxl:{rows:[['5× PrimeSTAR GXL Buffer',.2],['dNTP mixture (2.5 mM each)',.08],['PrimeSTAR GXL DNA Polymerase (1.25 U/µL)',.02]],primer:[.25,.25],url:'https://catalog.takara-bio.co.jp/com/tech_info_detail.php?masterid=M100003283&mode=2&unitid=U100005215',note:'Standard GXL protocol; default primer concentration 0.25 µM (manufacturer range 0.2–0.3 µM).'}
+};
+for(let i=1;i<=4;i++){$('fragmentRows').insertAdjacentHTML('beforeend',`<tr><th scope="row">Fragment ${i}</th><td><input type="number" min="1" step="1" id="f${i}Size" aria-label="Fragment ${i} size in bp"></td><td><input type="number" min="0.000001" step="any" id="f${i}Conc" aria-label="Fragment ${i} concentration in ng/µL"></td></tr>`)}
+function setProtocol(){const key=$('protocol').value,p=presets[key];$('protoNote').textContent=p.note;$('enhancerWrap').hidden=key!=='q5';$('ppSettings').hidden=key!=='pp';$('stocknote').textContent='Default: 100 pmol/µL (100 µM). Editable; retained when switching products.';$('primerStd').value=p.primer[0];$('primerLib').value=p.primer[1];$('primerDefaultNote').textContent='Product defaults: '+p.primer[0]+' µM (Standard) / '+p.primer[1]+' µM (Library), per primer. Editable; switching products restores these defaults.';$('source').replaceChildren();if(key==='pp')$('source').textContent='Manufacturer protocol: NanoHelix Premium-Pfu Polymerase, Ver. 2505-03 (provided instructions).';if(p.url){const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Manufacturer protocol ↗';$('source').append(a)}calculate()}
+const num=id=>$(id).valueAsNumber;
+const positive=x=>Number.isFinite(x)&&x>0;
+const nonnegative=x=>Number.isFinite(x)&&x>=0;
+function format(x){if(!Number.isFinite(x))return '—';if(x!==0&&Math.abs(x)<.01)return x.toPrecision(3);return x.toFixed(2)}
+let exportData=[];let exportOK=false;
+function calculate(){
+ const key=$('protocol').value,p=presets[key],vol=[num('stdVol'),num('libVol')],mol=[num('stdMol'),num('libMol')],stock=num('stock'),prim=[num('primerStd'),num('primerLib')];
+ $('stdHeading').textContent=positive(vol[0])?vol[0]+' µL':'—';$('libHeading').textContent=positive(vol[1])?vol[1]+' µL':'—';
+ let errors=[],notes=[],rows=[],sums=[0,0],masses=[0,0],active=0;
+ let validSettings=vol.every(positive)&&mol.every(positive)&&positive(stock)&&prim.every(nonnegative);
+ if(key==='pp'&&(!positive(num('ppUnits'))||!nonnegative(num('ppNsol'))||num('ppNsol')>10)){validSettings=false;errors.push('Enter positive Premium-Pfu units and an N-Solution percentage between 0 and 10.');}
+ if(!validSettings)errors.push('Enter positive reaction volumes, fragment amounts and primer stock concentration; final primer concentrations must be nonnegative.');
+ let fragmentsValid=true;
+ function add(label,values,kind='volume'){rows.push({label,values,kind});if(kind==='volume')values.forEach((x,i)=>sums[i]+=x)}
+ for(let i=1;i<=4;i++){const sizeEl=$('f'+i+'Size'),concEl=$('f'+i+'Conc'),s=sizeEl.valueAsNumber,c=concEl.valueAsNumber;
+ if(!sizeEl.value&&!concEl.value&&!sizeEl.validity.badInput&&!concEl.validity.badInput){add('Fragment '+i,[0,0]);continue}
+ if(!positive(s)||!Number.isInteger(s)||!positive(c)){errors.push('Fragment '+i+': enter a positive whole-number size and positive concentration.');fragmentsValid=false;add('Fragment '+i,[NaN,NaN]);continue}
+ active++;const mass=vol.map((v,j)=>1000*s/1515*mol[j]*v/100);mass.forEach((x,j)=>masses[j]+=x);add('Fragment '+i,mass.map(x=>x/c));}
+ for(const [label,f] of p.rows)add(label,vol.map(v=>v*f));
+ if(key==='pp'){add('Premium-Pfu Polymerase (2.5 U/µL)',vol.map(v=>v/50*num('ppUnits')/2.5));add('N-Solution™',vol.map(v=>v*num('ppNsol')/100));if(num('ppNsol')>0&&num('ppNsol')<2)notes.push('N-Solution is below the manufacturer suggested 2–10% range when used.');}
+ if(key==='q5'&&$('enhancer').checked)add('5× Q5 High GC Enhancer',vol.map(v=>v*.2));
+ const primerVolumes=vol.map((v,j)=>v*prim[j]/stock);
+ add('Forward primer',primerVolumes);add('Reverse primer',primerVolumes);
+ let water=vol.map((v,j)=>v-sums[j]);if(!validSettings||!fragmentsValid)water=[NaN,NaN];water=water.map(x=>Math.abs(x)<1e-9?0:x);
+ if(water.some(x=>Number.isFinite(x)&&x<0))errors.push('Negative water volume: the selected components exceed the reaction volume. Reduce input or adjust the reaction settings before use.');
+ add('Ultrapure water',water,'water');add('Total reaction volume',water.map((x,j)=>Number.isFinite(x)&&x>=0?vol[j]:NaN),'total');add('Total fragment DNA (ng)',fragmentsValid&&validSettings?masses:[NaN,NaN],'mass');
+ if(!active)notes.push('Enter at least two fragments to plan an overlap-extension reaction.');else if(active===1)notes.push('Only one fragment entered; overlap-extension normally requires multiple fragments.');
+ if(validSettings&&fragmentsValid&&key.startsWith('q5')&&masses.some((x,j)=>x/vol[j]*50>1000))notes.push('DNA load exceeds the NEB routine PCR reference of 1,000 ng per 50 µL. This is not an overlap-PCR-specific limit.');
+ if(validSettings&&fragmentsValid&&key==='max'&&masses.some((x,j)=>x/vol[j]*50>200))notes.push('DNA load exceeds the PrimeSTAR Max rapid-PCR reference of 200 ng per 50 µL. Check suitability for your overlap-PCR workflow.');
+ if(key==='max'||key==='gxl'){if(prim.some(x=>x<.2||x>.3))notes.push('Final primer concentration is outside the selected Takara routine PCR range (0.2–0.3 µM).')}
+ if(validSettings&&fragmentsValid&&rows.some(r=>r.kind==='volume'&&r.values.some(x=>x>0&&x<.1)))notes.push('Some calculated reagent volumes are below 0.1 µL; check pipetting practicality.');
+ $('results').replaceChildren();for(const r of rows){const tr=document.createElement('tr');if(r.kind==='total')tr.className='total';const th=document.createElement('th');th.scope='row';th.textContent=r.label;tr.append(th);for(const x of r.values){const td=document.createElement('td');td.textContent=validSettings?format(x):'—';if(r.kind==='water'&&x<0)td.className='error';tr.append(td)}$('results').append(tr)}
+ $('messages').replaceChildren();for(const message of [...errors,...notes]){const div=document.createElement('p');div.className='notice';div.textContent=message;$('messages').append(div)}exportOK=validSettings&&fragmentsValid&&!errors.length&&active>=2;$('csv').disabled=!exportOK;exportData=[['Polymerase',$('protocol').selectedOptions[0].textContent],['Primer stock concentration','pmol/µL (= µM)',stock,stock],...(key==='pp'?[['Premium-Pfu reference dose','U/50 µL',num('ppUnits'),num('ppUnits')],['N-Solution','% v/v',num('ppNsol'),num('ppNsol')]]:[]),['Final primer concentration (per primer)','µM',...prim],['Component','Unit','Standard','Library'],...rows.map(r=>[r.label,r.kind==='mass'?'ng':'µL',...r.values.map(x=>Number.isFinite(x)?Number(x.toPrecision(12)):'')])];
 }
-document.querySelectorAll('input').forEach(input => input.addEventListener('input', calculate));
+$('protocol').addEventListener('change',setProtocol);document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calculate));$('reset').addEventListener('click',()=>{for(let i=1;i<=4;i++){$('f'+i+'Size').value='';$('f'+i+'Conc').value=''}$('protocol').value='pp';$('stdVol').value=100;$('libVol').value=200;$('stdMol').value=1;$('libMol').value=2.5;$('stock').value=100;$('ppUnits').value=1.25;$('ppNsol').value=0;$('enhancer').checked=false;setProtocol()});
+$('csv').addEventListener('click',()=>{if(!exportOK)return;const csv=exportData.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Overlapping_PCR_'+$('protocol').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});setProtocol();
 </script></body></html>
