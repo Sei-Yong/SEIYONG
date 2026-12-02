@@ -1,234 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Buffer Calculator</title>
-<style>*{box-sizing:border-box}
-body{margin:0;background:#f3f5ef;color:#1c392f;font:15px/1.55 Inter,"Segoe UI",sans-serif}
-main{max-width:1050px;margin:auto;padding:clamp(16px,4vw,48px)}
-nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}
-header{background:#193d32;color:#fbfff6;border-radius:16px;padding:clamp(23px,4vw,40px);margin:20px 0 16px}
-h1{font:500 clamp(36px,5vw,57px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}header p{color:#d7e7d8;margin:12px 0 0}
-section{padding:clamp(16px,3vw,28px);margin-bottom:16px;background:#fff;border:1px solid #cddbd0;border-radius:15px}
-h2{font-size:21px;margin:0 0 14px}.layout{display:grid;grid-template-columns:minmax(160px,.7fr) minmax(0,1.5fr);gap:clamp(16px,4vw,40px)}
-label,th{font-weight:600}select,input,button{font:inherit;border-radius:7px}
-select,input{width:100%;padding:8px 10px;border:1px solid #afc3b5;background:#f8faf6;color:#193d32}
-#bufferType{margin-top:7px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:8px;border-bottom:1px solid #e4ebe4}#commonInputs th{width:55%}
-button{margin-top:14px;padding:10px 18px;border:0;color:#fff;background:#215e48;font-weight:650;cursor:pointer}button:hover{background:#193d32}
-:focus-visible{outline:3px solid #83a990;outline-offset:2px}
-#results{overflow:auto}#results:empty{display:none}#results table th{background:#edf3ed;color:#345541}#results td:not(:first-child){white-space:nowrap}
-.warning-alert{color:#734a12;background:#fff4d8;border-radius:7px;padding:10px 14px;margin:10px 0}
-footer{color:#526b59;font-size:13px}@media(max-width:650px){.layout{grid-template-columns:1fr}button{width:100%}}</style>
-</head>
-
-<body>
-<main><nav><a href="AP-000-Main.html">← Back to Main</a></nav>
-<header><h1>Buffer Calculator</h1><p>Calculate reagent amounts per liter for your selected buffer.</p></header><section><h2>Buffer settings</h2>
-
-<div role="status" id="warningContainer" style="display:none;"></div>
-
-<div class="layout"><div>
-  <label for="bufferType">Buffer type</label>
-  <select id="bufferType" class="yellow" onchange="updateBufferForm()">
-    <option value="phosphate">Phosphate Buffer</option>
-    <option value="acetate">Acetate Buffer</option>
-    <option value="histidine">Histidine-Acetate Buffer</option>
-    <option value="citrate">Citrate Buffer</option>
-    <option value="goods">Good's Buffer</option>
-  </select>
-</div>
-
-<div id="commonInputs" class="center">
-  <table>
-    <tr id="goodsBufferRow" style="display:none;">
-      <th><label for="goodsBufferSelect">Select Good's Buffer</label></th>
-      <td>
-        <select id="goodsBufferSelect" class="yellow" onchange="updateGoodsDefault()">
-          <option value="HEPES">HEPES</option>
-          <option value="MES">MES</option>
-          <option value="MOPS">MOPS</option>
-          <option value="PIPES">PIPES</option>
-          <option value="Tricine">Tricine</option>
-          <option value="TAPS">TAPS</option>
-        </select>
-      </td>
-    </tr>
-    <tr id="pHRow">
-      <th><label for="pH">Target pH</label></th>
-      <td><input type="number" id="pH" class="yellow" step="0.01" value="7.40" min="2" max="12"></td>
-    </tr>
-    <tr id="pHRangeRow" style="display:none;">
-      <th>Recommended pH Range (Good's buffer)</th>
-      <td id="pHRangeText">–</td>
-    </tr>
-    <tr>
-      <th><label for="strength">Buffer Strength (mM)</label></th>
-      <td><input type="number" id="strength" class="yellow" step="0.1" value="100" min="10" max="500"></td>
-    </tr>
-    <tr id="NaClRow">
-      <th><label for="NaCl">NaCl Concentration (mM)</label></th>
-      <td><input type="number" id="NaCl" class="yellow" step="0.1" value="137" min="0"></td>
-    </tr>
-    <tr id="KClRow">
-      <th><label for="KCl">KCl Concentration (mM)</label></th>
-      <td><input type="number" id="KCl" class="yellow" step="0.1" value="2.7" min="0"></td>
-    </tr>
-  </table>
-
-  <div class="center">
-    <button onclick="calculateBuffer()">Calculate Buffer</button>
-  </div>
-</div>
-
-</div></section><section id="results" aria-live="polite"></section>
-<footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main>
-<script>
-const goodsBufferData = {
-  HEPES: { defaultStrength: 25, mw: 238.3, pHRange: "6.8–8.2" },
-  MES: { defaultStrength: 20, mw: 195.2, pHRange: "5.5–6.7" },
-  MOPS: { defaultStrength: 25, mw: 209.3, pHRange: "6.5–7.9" },
-  PIPES: { defaultStrength: 20, mw: 302.4, pHRange: "6.1–7.5" },
-  Tricine: { defaultStrength: 50, mw: 179.2, pHRange: "7.4–8.8" },
-  TAPS: { defaultStrength: 25, mw: 243.3, pHRange: "7.7–9.1" }
-};
-
-function updateBufferForm() {
-  const type = document.getElementById("bufferType").value;
-  document.getElementById("goodsBufferRow").style.display = (type === "goods") ? "table-row" : "none";
-  document.getElementById("pHRow").style.display = (type !== "goods") ? "table-row" : "none";
-  document.getElementById("pHRangeRow").style.display = (type === "goods") ? "table-row" : "none";
-  document.getElementById("NaClRow").style.display = (type === "phosphate") ? "table-row" : "none";
-  document.getElementById("KClRow").style.display = (type === "phosphate") ? "table-row" : "none";
-  if (type !== "goods") {
-    document.getElementById("pHRangeText").textContent = "–";
-  } else {
-    updateGoodsDefault();
-  }
-}
-
-function updateGoodsDefault() {
-  const buffer = document.getElementById("goodsBufferSelect").value;
-  if (goodsBufferData[buffer]) {
-    document.getElementById("pHRangeText").textContent = goodsBufferData[buffer].pHRange;
-    document.getElementById("strength").value = goodsBufferData[buffer].defaultStrength;
-  }
-}
-
-function validateBufferConditions() {
-  const pH = parseFloat(document.getElementById("pH").value);
-  const strength_mM = parseFloat(document.getElementById("strength").value);
-  const type = document.getElementById("bufferType").value;
-  let warnings = [];
-
-  if (type === "phosphate") {
-    if (pH < 6.2 || pH > 8.2) {
-      warnings.push("Warning: Phosphate buffer is most effective between pH 6.2–8.2");
-    }
-  } else if (type === "acetate") {
-    if (pH < 4.0 || pH > 6.0) {
-      warnings.push("Warning: Acetate buffer is most effective between pH 4.0–6.0");
-    }
-  } else if (type === "histidine") {
-    if (pH < 5.5 || pH > 7.0) {
-      warnings.push("Warning: Histidine-acetate buffer is most effective between pH 5.5–7.0");
-    }
-  } else if (type === "citrate") {
-    if (pH < 3.0 || pH > 6.2) {
-      warnings.push("Warning: Citrate buffer is most effective between pH 3.0–6.2");
-    }
-  }
-  // Good's buffer는 pH 경고 없음
-
-  if (strength_mM < 10) {
-    warnings.push("Warning: Buffer strength is very low (<10 mM)");
-  }
-  if (strength_mM > 500) {
-    warnings.push("Warning: Buffer strength is very high (>500 mM)");
-  }
-
-  const warningContainer = document.getElementById("warningContainer");
-  if (warnings.length > 0) {
-    warningContainer.innerHTML = warnings.map(w => `<div class="warning-alert">${w}</div>`).join('');
-    warningContainer.style.display = 'block';
-  } else {
-    warningContainer.style.display = 'none';
-  }
-}
-
-function calculateBuffer() {
-  validateBufferConditions();
-
-  const type = document.getElementById("bufferType").value;
-  const pH = parseFloat(document.getElementById("pH").value);
-  const strength_mM = parseFloat(document.getElementById("strength").value);
-  let html = `<h2>Buffer components</h2><table><tr><th>Reagent</th><th>Concentration</th><th>Mass per liter</th><th>Stock volume per liter</th></tr>`;
-
-  if (type === "phosphate") {
-    const NaCl_mM = parseFloat(document.getElementById("NaCl").value);
-    const KCl_mM = parseFloat(document.getElementById("KCl").value);
-    const MW_NaH2PO4 = 156.01, MW_Na2HPO4 = 141.00, MW_NaCl = 58.44, MW_KCl = 74.55;
-    const pKa2 = 7.20;
-    const ratio = Math.pow(10, pH - pKa2);
-    const base_mM = (ratio / (1 + ratio)) * strength_mM;
-    const acid_mM = strength_mM - base_mM;
-    const acid_gL = acid_mM / 1000 * MW_NaH2PO4;
-    const base_gL = base_mM / 1000 * MW_Na2HPO4;
-    const NaCl_gL = NaCl_mM / 1000 * MW_NaCl;
-    const KCl_gL = KCl_mM / 1000 * MW_KCl;
-    html += `<tr><td>Monosodium phosphate (156.01g/mol)</td><td>${acid_mM.toFixed(2)} mM</td><td>${acid_gL.toFixed(2)} g/L</td><td>–</td></tr>`;
-    html += `<tr><td>Disodium phosphate (141.00g/mol)</td><td>${base_mM.toFixed(2)} mM</td><td>${base_gL.toFixed(2)} g/L</td><td>–</td></tr>`;
-    html += `<tr><td>NaCl (58.44g/mol)</td><td>${NaCl_mM.toFixed(2)} mM</td><td>${NaCl_gL.toFixed(2)} g/L</td><td>–</td></tr>`;
-    html += `<tr><td>KCl (74.55g/mol)</td><td>${KCl_mM.toFixed(2)} mM</td><td>${KCl_gL.toFixed(2)} g/L</td><td>–</td></tr>`;
-  } else if (type === "acetate") {
-    const pKa = 4.76;
-    const MW_acid = 60.05, MW_base = 136.08;
-    const acidStockM = 17.4;
-    const ratio = Math.pow(10, pH - pKa);
-    const base_mM = (ratio / (1 + ratio)) * strength_mM;
-    const acid_mM = strength_mM - base_mM;
-    const base_gL = base_mM / 1000 * MW_base;
-    const acid_gL = acid_mM / 1000 * MW_acid;
-    const acid_mL = acid_mM / 1000 / acidStockM * 1000;
-    html += `<tr><td>Acetic acid (60.05g/mol)</td><td>${acid_mM.toFixed(2)} mM</td><td>${acid_gL.toFixed(3)} g/L</td><td>${acid_mL.toFixed(2)} mL/L</td></tr>`;
-    html += `<tr><td>Sodium acetate (136.08g/mol)</td><td>${base_mM.toFixed(2)} mM</td><td>${base_gL.toFixed(3)} g/L</td><td>–</td></tr>`;
-  } else if (type === "histidine") {
-    const pKa = 6.00;
-    const MW_His = 155.16, MW_AcOH = 60.05;
-    const AcOH_stock_M = 17.4;
-    const ratio = Math.pow(10, pH - pKa);
-    const his_mM = (ratio / (1 + ratio)) * strength_mM;
-    const acetic_mM = strength_mM - his_mM;
-    const his_gL = his_mM / 1000 * MW_His;
-    const acetic_gL = acetic_mM / 1000 * MW_AcOH;
-    const acetic_mL = acetic_mM / 1000 / AcOH_stock_M * 1000;
-    html += `<tr><td>L-Histidine (155.16g/mol)</td><td>${his_mM.toFixed(2)} mM</td><td>${his_gL.toFixed(3)} g/L</td><td>–</td></tr>`;
-    html += `<tr><td>Acetic acid (60.05g/mol)</td><td>${acetic_mM.toFixed(2)} mM</td><td>${acetic_gL.toFixed(3)} g/L</td><td>${acetic_mL.toFixed(2)} mL/L</td></tr>`;
-  } else if (type === "goods") {
-    const buffer = document.getElementById("goodsBufferSelect").value;
-    const mw = goodsBufferData[buffer].mw;
-    const gL = (strength_mM / 1000) * mw;
-    html += `<tr><td>${buffer} (${mw}g/mol)</td><td>${strength_mM.toFixed(1)} mM</td><td>${gL.toFixed(3)} g/L</td><td>–</td></tr>`;
-  } else if (type === "citrate") {
-    const pKa = 4.76;
-    const MW_acid = 192.12, MW_base = 294.10;
-    const ratio = Math.pow(10, pH - pKa);
-    const base_mM = (ratio / (1 + ratio)) * strength_mM;
-    const acid_mM = strength_mM - base_mM;
-    const base_gL = base_mM / 1000 * MW_base;
-    const acid_gL = acid_mM / 1000 * MW_acid;
-    html += `<tr><td>Citric acid(192.12g/mol)</td><td>${acid_mM.toFixed(2)} mM</td><td>${acid_gL.toFixed(3)} g/L</td><td>–</td></tr>`;
-    html += `<tr><td>Trisodium citrate dihydrate (294.10g/mol)</td><td>${base_mM.toFixed(2)} mM</td><td>${base_gL.toFixed(3)} g/L</td><td>–</td></tr>`;
-  }
-
-  html += `</table>`;
-  document.getElementById("results").innerHTML = html;
-}
-
-window.onload = () => updateBufferForm();
-</script>
-
-</body>
-</html>
-
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buffer Preparation &amp; Design Tool</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#1c392f;font:14px/1.55 Inter,"Segoe UI",sans-serif}main{max-width:1440px;margin:auto;padding:clamp(16px,3.5vw,46px)}nav a{color:#45634f;text-decoration:none}nav a:hover{text-decoration:underline}header{background:#193d32;color:#fbfff6;padding:clamp(23px,4vw,40px);margin:20px 0 18px;border-radius:16px}h1{font:500 clamp(33px,4.1vw,58px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}header p{color:#d7e7d8;margin:12px 0 0}.layout{display:grid;grid-template-columns:minmax(280px, .85fr) minmax(0,1.6fr);gap:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}section,details{background:white;border:1px solid #cddbd0;border-radius:15px;padding:clamp(16px,2.2vw,26px);min-width:0}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 14px}h3{font-size:14px;margin:15px 0 8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;min-width:0}.field.full{grid-column:1/-1}label,.label{font-weight:650;color:#41604d;font-size:12px}input,select,button{font:inherit;border-radius:7px}input,select{width:100%;padding:8px 10px;border:1px solid #afc3b5;background:#f8faf6;color:#193d32;min-width:0}button{background:#205d48;border:1px solid #205d48;color:white;padding:8px 13px;font-weight:650;cursor:pointer}button.secondary{background:white;color:#205d48;border-color:#afc3b5}button:hover{filter:brightness(.95)}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid #83a990;outline-offset:2px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.spread h2{margin:0}.help{font-size:12px;color:#51685b;margin:7px 0 0}.tablewrap{overflow:auto;border:1px solid #dce6dc;border-radius:9px;margin-top:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e4ebe4;vertical-align:top}thead th{background:#edf3ed;color:#345541;font-size:12px}tbody tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;white-space:nowrap}td{font-size:13px}.amount{font-weight:700;color:#205d48}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{border:1px solid #cddbd0;background:white;border-radius:12px;padding:15px}.stat span{display:block;font-size:12px;color:#41604d}.stat strong{font:500 29px Georgia,serif;display:block;margin:5px 0}.stat small{color:#51685b;font-size:11px}.warning{background:#fff4dc;color:#80551d;padding:10px 13px;border-radius:8px;margin-top:10px;font-size:12px}.error{background:#fcebe6;color:#973e30}.addrow{display:grid;grid-template-columns:minmax(0,1fr) 90px 82px 32px;gap:6px;align-items:center;margin:7px 0}.addrow button{padding:7px 0;background:white;border-color:#cddbd0;color:#815145}.addrow input,.addrow select{font-size:12px;padding:7px 5px}.addrow .extra{grid-column:1/-1;display:flex;gap:6px;align-items:center}.extra select,.extra input{width:auto;max-width:125px}.rule{height:1px;background:#dce6dc;margin:14px 0}.chart{width:100%;height:auto;display:block}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:#51685b}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}summary{cursor:pointer;font-weight:650}footer{color:#526b59;font-size:13px;margin-top:22px}.muted{color:#51685b}a{color:#205d48}.hidden{display:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:420px){.fields{grid-template-columns:1fr}.addrow{grid-template-columns:minmax(0,1fr) 70px 70px 28px}.stat strong{font-size:24px}}
+</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav><header><h1>Buffer Preparation &amp; Design Tool</h1><p>Calculate buffer compositions, hydration-adjusted reagent quantities, pH-dependent equilibria and physicochemical properties.</p></header><div class="layout"><div class="stack"><section><h2>Buffer settings</h2><div class="fields"><div class="field full"><label for="buffer">Buffer system</label><select id="buffer"></select><div class="help" id="range"></div></div><div class="field"><label for="ph">Target pH at preparation temperature</label><input id="ph" type="number" min="2" max="12" step="0.01" value="7.4"></div><div class="field"><label for="conc">Total buffer concentration (mM)</label><input id="conc" type="number" min="0.001" step="any" value="100"></div><div class="field full"><label for="volume">Preparation volume</label><div style="display:grid;grid-template-columns:1fr 85px;gap:8px"><input id="volume" type="number" min="0.001" step="any" value="1000"><select id="volunit" aria-label="Volume unit"><option>mL</option><option>L</option></select></div></div><div class="field"><label for="temp">Preparation temperature (°C)</label><input id="temp" type="number" min="4" max="40" step="1" value="25"></div><div class="field"><label for="useTemp">Operating temperature (°C)</label><input id="useTemp" type="number" min="4" max="40" step="1" value="25"></div><div class="field full"><label for="model">Equilibrium model</label><select id="model"><option value="ideal">Ideal / nominal pKa (default)</option><option value="davies">Davies activity estimate (exploratory)</option></select></div></div></section><section><h2>Reagent settings</h2><div class="fields" id="reagents"></div><div class="rule"></div><div class="fields"><div class="field"><label for="hcl">HCl stock (M)</label><input type="number" id="hcl" min="0.001" step="any" value="1"></div><div class="field"><label for="naoh">NaOH stock (M)</label><input type="number" id="naoh" min="0.001" step="any" value="1"></div></div></section><section><div class="spread"><h2>Additives</h2><button class="secondary" id="add">+ Add reagent</button></div><div id="additives"></div><p class="help">Additives apply to any buffer and are retained when switching buffer systems. Remove or set to zero if not required.</p></section><div class="toolbar"><button id="calculate">Calculate buffer</button><button id="reset" class="secondary">Reset defaults</button></div></div><div class="stack"><div id="warnings" aria-live="polite"></div><section><div class="spread"><h2>Buffer components</h2><button class="secondary" id="export">↓ CSV Export</button></div><div class="help" id="summary"></div><div class="tablewrap"><table><thead><tr><th>Reagent / formula</th><th class="num">MW (g/mol)</th><th class="num">Amount basis</th><th class="num">Required amount</th></tr></thead><tbody id="rows"></tbody></table></div><p class="help">Dissolve in less than the final volume, add estimated titrant gradually, verify pH at preparation temperature, then bring to final volume with water.</p></section><div class="stats" id="stats"></div><section><h2>Buffer speciation</h2><div id="graph"></div><div class="legend" id="legend"></div><div class="tablewrap"><table><thead><tr><th>Species</th><th class="num">Fraction</th><th class="num">Concentration (mM)</th></tr></thead><tbody id="species"></tbody></table></div></section><details><summary>Calculation model &amp; limitations</summary><p class="help">Mass balance and electroneutrality are solved using sequential acid dissociation constants. The default uses nominal pKa values and ideal concentrations. The optional Davies approximation uses A=0.509 and may double-count ionic effects in apparent pKa data; it is exploratory, not a calibrated activity model. No specific ion binding, protein, CO₂ exchange, precipitation, or volume nonadditivity is modeled. Carbonate assumes a closed system. Temperature coefficients are included only for selected buffers; unsupported temperature predictions are not displayed. Estimated ionic strength includes modeled counterions and acid/base additives; osmolarity is ideal, not measured osmolality. Polysorbate mixtures are omitted from osmolarity. Buffer capacity is the local acid/base demand at fixed ionic strength, including modeled additives and water. Verify all values experimentally.</p><p class="help">Nominal pKa and temperature data: <a href="https://www.merckmillipore.com/AE/en/technical-documents/protocol/protein-biology/protein-concentration-and-buffer-exchange/buffer-reference-center">Merck Buffer Reference Center</a>; <a href="https://www.u-017-s125.v263.uni-tuebingen.de/labor/index.php/Media_pH-Buffers">Tübingen buffer reference</a>. Reagent MWs are formula-based; verify the bottle label and purity.</p></details></div></div><footer>© 2025–2026 Sei-Yong Jun. All rights reserved.</footer></main><script>
+'use strict';
+const $=id=>document.getElementById(id), W=18.01528;
+const chem=(name,formula,mw,hydrates=[0],def=0)=>({name,formula,mw,hydrates,def});
+const chemicals={
+ mono:chem('Sodium phosphate monobasic','NaH₂PO₄',119.98,[0,1,2],2),di:chem('Sodium phosphate dibasic','Na₂HPO₄',141.96,[0,2,7,12]),acet:chem('Sodium acetate','CH₃COONa',82.034,[0,3],3),cit:chem('Citric acid','C₆H₈O₇',192.124,[0,1]),citNa:chem('Trisodium citrate','Na₃C₆H₅O₇',258.07,[0,2],2),succ:chem('Succinic acid','C₄H₆O₄',118.09),succNa:chem('Disodium succinate','Na₂C₄H₄O₄',162.05,[0,6]),bicarb:chem('Sodium bicarbonate','NaHCO₃',84.007),carb:chem('Sodium carbonate','Na₂CO₃',105.99,[0,1,10]),his:chem('L-Histidine','C₆H₉N₃O₂',155.15),gly:chem('Glycine','C₂H₅NO₂',75.07),tris:chem('Tris base','C₄H₁₁NO₃',121.14),bis:chem('Bis-Tris','C₈H₁₉NO₅',209.24),MES:chem('MES','C₆H₁₃NO₄S',195.24,[0,1]),PIPES:chem('PIPES','C₈H₁₈N₂O₆S₂',302.37),MOPS:chem('MOPS','C₇H₁₅NO₄S',209.26),HEPES:chem('HEPES','C₈H₁₈N₂O₄S',238.30),Tricine:chem('Tricine','C₆H₁₃NO₅',179.17),TAPS:chem('TAPS','C₇H₁₇NO₆S',243.28)};
+const spec=(pka,z,labels,dt=null)=>({pka,z,labels,dt});
+const acetate=spec([4.76],0,['CH₃COOH','CH₃COO⁻']);
+const systems={
+ phosphate:{name:'Phosphate / PBS',ph:7.4,c:100,range:[6.2,8.2],s:spec([2.15,7.20,12.35],0,['H₃PO₄','H₂PO₄⁻','HPO₄²⁻','PO₄³⁻']),pair:['mono','di',1,2]},
+ acetate:{name:'Acetate',ph:5,c:50,range:[3.8,5.8],s:acetate,pair:['acetic','acet',0,1]},
+ histidine:{name:'Histidine–Acetate',ph:6,c:20,range:[5,7],s:spec([1.82,6.00,9.17],2,['His²⁺','His⁺','His⁰','His⁻']),powder:'his',hist:true},
+ citrate:{name:'Citrate',ph:5,c:50,range:[3,6.4],s:spec([3.13,4.76,6.40],0,['H₃Cit','H₂Cit⁻','HCit²⁻','Cit³⁻']),pair:['cit','citNa',0,3]},
+ succinate:{name:'Succinate',ph:5.5,c:50,range:[3.2,6.6],s:spec([4.21,5.64],0,['H₂Suc','HSuc⁻','Suc²⁻']),pair:['succ','succNa',0,2]},
+ glycine:{name:'Glycine–HCl',ph:2.8,c:100,range:[2.2,3.6],s:spec([2.34,9.60],1,['Gly⁺','Gly⁰','Gly⁻']),powder:'gly'},
+ tris:{name:'Tris–HCl',ph:8,c:50,range:[7,9],s:spec([8.06],1,['TrisH⁺','Tris'],[-.029]),powder:'tris'},
+ bis:{name:'Bis-Tris',ph:6.5,c:50,range:[5.8,7.2],s:spec([6.46],1,['Bis-TrisH⁺','Bis-Tris'],[-.017]),powder:'bis'},
+ carbonate:{name:'Carbonate–Bicarbonate',ph:9.6,c:50,range:[9.2,10.8],s:spec([6.35,10.33],0,['H₂CO₃*','HCO₃⁻','CO₃²⁻']),pair:['bicarb','carb',1,2]},
+ MES:{name:'MES',ph:6,c:20,range:[5.5,6.7],s:spec([6.10],0,['MES⁰','MES⁻'],[-.011]),powder:'MES'},
+ PIPES:{name:'PIPES',ph:6.8,c:20,range:[6.1,7.5],s:spec([2.67,6.76],0,['PIPES⁰','PIPES⁻','PIPES²⁻'],[0,-.0085]),powder:'PIPES'},
+ MOPS:{name:'MOPS',ph:7.2,c:25,range:[6.5,7.9],s:spec([7.20],0,['MOPS⁰','MOPS⁻'],[-.015]),powder:'MOPS'},
+ HEPES:{name:'HEPES',ph:7.4,c:25,range:[6.8,8.2],s:spec([7.48],0,['HEPES⁰','HEPES⁻'],[-.014]),powder:'HEPES'},
+ Tricine:{name:'Tricine',ph:8,c:50,range:[7.4,8.8],s:spec([8.05],0,['Tricine⁰','Tricine⁻'],[-.021]),powder:'Tricine'},
+ TAPS:{name:'TAPS',ph:8.4,c:25,range:[7.7,9.1],s:spec([8.40],0,['TAPS⁰','TAPS⁻'],[-.018]),powder:'TAPS'}};
+const additives={NaCl:{...chem('Sodium chloride','NaCl',58.44),ions:[1,-1]},KCl:{...chem('Potassium chloride','KCl',74.55),ions:[1,-1]},EDTA:{...chem('Disodium EDTA','C₁₀H₁₄N₂Na₂O₈',336.21,[0,2],2),counter:2,s:spec([2,2.67,6.16,10.26],0,['H₄Y','H₃Y⁻','H₂Y²⁻','HY³⁻','Y⁴⁻'])},Tween20:{name:'Tween 20',formula:'mixture',liquid:true},PS80:{name:'Polysorbate 80',formula:'mixture',liquid:true},Sucrose:chem('Sucrose','C₁₂H₂₂O₁₁',342.30),Trehalose:chem('Trehalose','C₁₂H₂₂O₁₁',342.30,[0,2],2),Sorbitol:chem('D-Sorbitol','C₆H₁₄O₆',182.17),Arginine:{...chem('L-Arginine (free base)','C₆H₁₄N₄O₂',174.20),s:spec([2.17,9.04,12.48],2,['Arg²⁺','Arg⁺','Arg⁰','Arg⁻'])},Imidazole:{...chem('Imidazole','C₃H₄N₂',68.08),s:spec([6.95],1,['ImH⁺','Im'])},Glycerol:{...chem('Glycerol','C₃H₈O₃',92.09),liquid:true,density:1.261}};
+const sub=n=>String(n).replace(/\d/g,x=>'₀₁₂₃₄₅₆₇₈₉'[+x]);
+const form=(c,h=0)=>c.formula+(h?'·'+(h===1?'':String(h))+'H₂O':'');
+const mw=(c,h=0)=>c.mw+W*h;
+const fmt=(v,n=3)=>Number.isFinite(v)?(v===0?'0':Math.abs(v)<.0001?v.toExponential(2):Number(v.toFixed(n)).toLocaleString('en-US',{maximumFractionDigits:n})):'—';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function val(id,min,max=Infinity){const n=$(id).valueAsNumber;if(!Number.isFinite(n)||n<min||n>max)throw Error('Check '+($(id).labels?.[0]?.textContent||id)+'.');return n;}
+function gamma(z,I,model){if(model!=='davies'||!z)return 1;let q=Math.sqrt(clamp(I,0,.5));return 10**(-.509*z*z*(q/(1+q)-.3*clamp(I,0,.5)));}
+function fractions(s,ph,t,I,model){let logs=[0];for(let j=0;j<s.pka.length;j++){let z=s.z-j,k=s.pka[j]+(s.dt?.[j]||0)*(t-25);logs.push(logs[j]+ph-k+Math.log10(gamma(z,I,model)/gamma(z-1,I,model)));}let max=Math.max(...logs),w=logs.map(x=>10**(x-max)),sum=w.reduce((a,b)=>a+b,0);return w.map(x=>x/sum);}
+function moments(s,ph,t,I,model){let f=fractions(s,ph,t,I,model),z=f.reduce((a,x,i)=>a+x*(s.z-i),0),z2=f.reduce((a,x,i)=>a+x*(s.z-i)**2,0);return {f,z,z2};}
+function water(ph,t,I,model){let pkw=14-.033*(t-25)+.00012*(t-25)**2;let g=gamma(1,I,model);return [10**(-ph)/g,10**(ph-pkw)/g];}
+let next=0,last=null;
+function hydrationOptions(c){return c.hydrates.map(h=>`<option value="${h}" ${h===c.def?'selected':''}>${h?form(c,h):'Anhydrous'}</option>`).join('');}
+function reagentUI(){let b=systems[$('buffer').value], keys=b.pair?b.pair.slice(0,2):[b.powder];if(b.hist)keys.push('acetic');$('range').textContent=`Useful pH range: ${b.range.join('–')} · nominal pKa: ${b.s.pka.join(' / ')}`;$('reagents').innerHTML=keys.map(k=>k==='acetic'?`<div class="field full"><label for="aceticStock">Acetic acid stock (M)</label><input id="aceticStock" type="number" step="any" min="0.001" value="17.4"></div>`:`<div class="field full"><label for="h_${k}">${chemicals[k].name} (${chemicals[k].formula})</label>${chemicals[k].hydrates.length>1?`<select id="h_${k}">${hydrationOptions(chemicals[k])}</select>`:`<input id="h_${k}" type="hidden" value="0"><span class="help">${fmt(chemicals[k].mw,3)} g/mol · free / anhydrous form</span>`}</div>`).join('');}
+function addRow(key='NaCl',value=0,unit='mM'){let id=++next,div=document.createElement('div');div.className='addrow';div.dataset.id=id;div.innerHTML=`<select aria-label="Additive" class="ak">${Object.entries(additives).map(([k,a])=>`<option value="${k}">${a.name}</option>`).join('')}</select><input class="av" aria-label="Additive concentration" type="number" min="0" step="any" value="${value}"><select class="au" aria-label="Additive unit"></select><button class="remove" aria-label="Remove additive">×</button><div class="extra"></div>`;$('additives').append(div);div.querySelector('.ak').value=key;function update(){let a=additives[div.querySelector('.ak').value],u=div.querySelector('.au');let units=a.liquid?(a.density?['% v/v','% w/v','mM']:['% v/v','% w/v']):['mM','% w/v'];u.innerHTML=units.map(x=>`<option>${x}</option>`).join('');div.querySelector('.extra').innerHTML=a.hydrates?.length>1?`<label>Hydration state</label><select class="ah" aria-label="Hydration state">${hydrationOptions(a)}</select>`:'';}
+update();if([...div.querySelector('.au').options].some(o=>o.value===unit))div.querySelector('.au').value=unit;div.querySelector('.ak').addEventListener('change',()=>{update();run()});div.querySelector('.remove').onclick=()=>{div.remove();run()};run();}
+function getInputs(){let b=systems[$('buffer').value],V=val('volume',.000001)*($('volunit').value==='L'?1:.001),C=val('conc',.000001)/1000,ph=val('ph',2,12),t=val('temp',4,40),u=val('useTemp',4,40),model=$('model').value,hcl=val('hcl',.000001),naoh=val('naoh',.000001),acetic=$('aceticStock')?val('aceticStock',.000001):17.4,ads=[];let keys=b.pair?b.pair.slice(0,2):[b.powder];let hydr=Object.fromEntries(keys.filter(k=>k!=='acetic').map(k=>[k,Number($('h_'+k).value)]));for(let row of $('additives').children){let k=row.querySelector('.ak').value,a=additives[k],v=row.querySelector('.av').valueAsNumber,unit=row.querySelector('.au').value,h=Number(row.querySelector('.ah')?.value||0);if(!Number.isFinite(v)||v<0)throw Error('Enter a non-negative additive concentration.');if(unit==='% v/v'&&v>100)throw Error('Additive volume percentage cannot exceed 100%.');if(!v)continue;let M=unit==='mM'?v/1000:unit==='% w/v'&&a.mw?v*10/mw(a,h):unit==='% v/v'&&a.density?v*10*a.density/a.mw:0;ads.push({k,a,v,unit,h,M});}return {b,V,C,ph,t,u,model,hcl,naoh,acetic,hydr,ads};}
+function recipeAt(x,I){const {b,V,C,ph,t,model,hydr,ads}=x;let rows=[],pools=[{s:b.s,C}],ions=[],neutral=0,liquid=0,omit=false;const push=(name,formula,MW,basis,amount,unit)=>rows.push({name,formula,MW,basis,amount,unit});const salt=(z,c)=>{if(c>0)ions.push({z,c});};const solid=(k,c)=>{let a=chemicals[k],h=hydr[k]||0,M=mw(a,h);push(a.name,form(a,h),M,`${fmt(c*1000)} mM`,c*V*M,'g');};const acid=(c)=>{let a=c*V/x.acetic*1000;push('Acetic acid','CH₃COOH',60.052,`${fmt(c*1000)} mM · ${fmt(x.acetic)} M stock`,a,'mL');liquid+=a/1000;};let m=moments(b.s,ph,t,I,model),[H,OH]=water(ph,t,I,model);
+if(b.pair){let [a,d,lo,hi]=b.pair,f=clamp((-C*m.z-H+OH-lo*C)/(C*(hi-lo)),0,1);if(a==='acetic')acid(C*(1-f));else solid(a,C*(1-f));solid(d,C*f);salt(1,C*(lo+(hi-lo)*f));}
+else {solid(b.powder,C);if(b.hist){let z=moments(acetate,ph,t,I,model).z;let a=Math.max(0,(C*m.z+H-OH)/(-z));acid(a);pools.push({s:acetate,C:a});}}
+for(let {a,v,unit,h,M} of ads){let amount,un;const MWeight=a.mw?mw(a,h):null;if(unit==='% v/v'){amount=v*V*10;un='mL';liquid+=amount/1000;}else if(unit==='% w/v'){amount=v*V*10;un='g';}else{amount=M*V*MWeight;un='g';}push(a.name,a.mw?form(a,h):'mixture',MWeight,`${fmt(v)} ${unit}`,amount,un);if(a.ions){for(let z of a.ions)salt(z,M);}else if(a.s){pools.push({s:a.s,C:M});if(a.counter)salt(1,a.counter*M);}else if(a.mw)neutral+=M;else omit=true;}
+const charge=()=>pools.reduce((v,p)=>v+p.C*moments(p.s,ph,t,I,model).z,0)+ions.reduce((v,p)=>v+p.c*p.z,0)+H-OH;
+let q=charge();if(Math.abs(q)>1e-12){let isAcid=q>0,stock=isAcid?x.hcl:x.naoh,amount=Math.abs(q)*V/stock*1000;push(isAcid?'Hydrochloric acid':'Sodium hydroxide',isAcid?'HCl':'NaOH',isAcid?36.46:40.00,`${fmt(stock)} M stock · estimated titrant`,amount,'mL');liquid+=amount/1000;salt(isAcid?-1:1,Math.abs(q));}
+let st=stateAt(pools,ions,neutral,ph,t,I,model);push('Water','H₂O',18.01528,'Final volume',V*1000,'q.s. mL');return {rows,pools,ions,neutral,liquid,omit,...st};}
+function stateAt(pools,ions,neutral,ph,t,I,model){let [H,OH]=water(ph,t,I,model),charge=H-OH,ionic=(H+OH)/2,osm=H+OH+neutral,capacity=Math.LN10*(H+OH);for(let p of pools){let m=moments(p.s,ph,t,I,model);charge+=p.C*m.z;ionic+=p.C*m.z2/2;osm+=p.C;capacity+=Math.LN10*p.C*Math.max(0,m.z2-m.z*m.z);}for(let p of ions){charge+=p.c*p.z;ionic+=p.c*p.z*p.z/2;osm+=p.c;}return {charge,ionic,osm,capacity};}
+function solveRecipe(x){let I=0,r;for(let i=0;i<150;i++){r=recipeAt(x,I);if(x.model==='ideal'||Math.abs(r.ionic-I)<1e-10)return {...r,I:x.model==='ideal'?r.ionic:I,converged:true};I=.5*(I+r.ionic);}return {...r,I,converged:false};}
+function solveFixed(r,x,ph,t){let I=r.I,s;for(let i=0;i<100;i++){s=stateAt(r.pools,r.ions,r.neutral,ph,t,I,x.model);if(x.model==='ideal'||Math.abs(s.ionic-I)<1e-10)return s;I=.5*(I+s.ionic);}return s;}
+function operatingPH(r,x){if(x.t===x.u)return x.ph;if(!x.b.s.dt||r.pools.some(p=>!p.s.dt&&p.C>1e-10))return NaN;let lo=0,hi=14;for(let i=0;i<75;i++){let mid=(lo+hi)/2;if(solveFixed(r,x,mid,x.u).charge>0)lo=mid;else hi=mid;}return (lo+hi)/2;}
+function plot(x,r){const s=x.b.s,colors=['#33795f','#397eb4','#bd8740','#9c67aa','#af5454'];let low=Math.max(0,Math.min(x.b.range[0]-1,x.ph-1)),high=Math.min(14,Math.max(x.b.range[1]+1,x.ph+1));if(high-low<2)high=low+2;let X=p=>45+(p-low)/(high-low)*650,Y=f=>190-f*158;let html=`<svg class="chart" viewBox="0 0 720 235" role="img" aria-label="Buffer species fraction by pH at preparation temperature"><rect x="45" y="32" width="650" height="158" fill="#f8faf6"/>`;for(let i=0;i<=4;i++){let f=i/4;html+=`<line x1="45" y1="${Y(f)}" x2="695" y2="${Y(f)}" stroke="#dce6dc"/><text x="38" y="${Y(f)+4}" text-anchor="end" font-size="11" fill="#51685b">${i*25}%</text>`;}for(let i=0;i<=6;i++){let p=low+(high-low)*i/6;html+=`<text x="${X(p)}" y="208" text-anchor="middle" font-size="11" fill="#51685b">${p.toFixed(1)}</text>`;}for(let j=0;j<s.labels.length;j++){let d=Array.from({length:181},(_,i)=>{let p=low+(high-low)*i/180;return `${i?'L':'M'}${X(p).toFixed(2)},${Y(fractions(s,p,x.t,r.I,x.model)[j]).toFixed(2)}`;}).join(' ');html+=`<path d="${d}" fill="none" stroke="${colors[j]}" stroke-width="2.5"/>`;}html+=`<line x1="${X(x.ph)}" x2="${X(x.ph)}" y1="25" y2="190" stroke="#193d32" stroke-dasharray="4 4"/><text x="${clamp(X(x.ph),85,650)}" y="18" text-anchor="middle" font-size="12" fill="#193d32">pH ${x.ph.toFixed(2)}</text><text x="370" y="229" text-anchor="middle" font-size="12" fill="#51685b">pH · fixed ionic strength</text></svg>`;$('graph').innerHTML=html;$('legend').innerHTML=s.labels.map((l,j)=>`<span><i style="background:${colors[j]}"></i>${l}</span>`).join('');let f=fractions(s,x.ph,x.t,r.I,x.model);$('species').innerHTML=s.labels.map((l,j)=>`<tr><td>${l}</td><td class="num">${fmt(f[j]*100,3)}%</td><td class="num">${fmt(f[j]*x.C*1000,4)}</td></tr>`).join('');}
+function run(){try{let x=getInputs(),r=solveRecipe(x),op=operatingPH(r,x),warn=[];if(x.ph<x.b.range[0]||x.ph>x.b.range[1])warn.push('Target pH is outside the typical working range. Buffer capacity may be inadequate.');if(x.C<.01||x.C>.5)warn.push('Buffer concentration is outside 10–500 mM; verify suitability and solubility.');if(r.ionic>.1&&x.model==='ideal')warn.push('Ionic strength exceeds 100 mM; nominal pKa / ideal estimates may differ from measured pH.');if(x.model==='davies'){warn.push('Exploratory activity correction: nominal pKa may already include ionic effects. Davies is not a substitute for measured pH.');if(r.ionic>.5)warn.push('Ionic strength exceeds 0.5 M; Davies correction is capped and unreliable.');if(!r.converged)warn.push('Activity iteration did not converge; results are not reliable.');}if(x.t!==25&&!x.b.s.dt)warn.push('Temperature coefficients are unavailable for this buffer; 25°C nominal pKa retained.');if(x.t!==x.u&&!Number.isFinite(op))warn.push('Operating-temperature pH not estimated: temperature coefficients are missing for one or more acid/base systems.');if(x.b===systems.carbonate)warn.push('Carbonate calculation assumes no CO₂ exchange with air.');if(r.omit)warn.push('Polysorbate is excluded from osmolarity (mixture / micelles).');if(r.liquid>=x.V)throw Error('Liquid stock volumes reach or exceed the final preparation volume. Use more concentrated stocks or reduce concentrations.');if(r.liquid>x.V*.8)warn.push('Liquid stock volumes exceed 80% of final volume; verify feasibility.');if(x.ads.some(a=>a.k==='EDTA'))warn.push('EDTA calculation assumes no metal complexation.');if(x.ads.some(a=>a.k==='Arginine'||a.k==='Imidazole'||a.k==='EDTA')&&x.t!==25)warn.push('Acid/base additive pKa values are held at 25°C nominal values.');$('warnings').innerHTML=warn.map(w=>`<div class="warning">${w}</div>`).join('');$('summary').textContent=`${x.b.name} · ${fmt(x.C*1000)} mM · pH ${x.ph.toFixed(2)} · ${fmt(x.V*1000)} mL · ${x.t}°C`;$('rows').innerHTML=r.rows.map(a=>`<tr><td>${a.name} (${a.formula})</td><td class="num">${a.MW===null?'—':fmt(a.MW,2)}</td><td>${a.basis}</td><td class="num amount">${a.unit==='q.s. mL'?'q.s. to '+fmt(a.amount)+' mL':fmt(a.amount,4)+' '+a.unit}</td></tr>`).join('');$('stats').innerHTML=[['Ionic strength',fmt(r.ionic*1000,2)+' mM','Modeled ions and counterions'],['Ideal osmolarity',fmt(r.osm*1000,2)+' mOsm/L','Not measured osmolality'],['Buffer capacity',fmt(r.capacity*1000,2)+' mM/pH','Local estimate at target pH'],['Operating-temperature pH',Number.isFinite(op)?op.toFixed(2):'Not available',`${x.t} → ${x.u}°C · fixed composition`]].map(a=>`<div class="stat"><span>${a[0]}</span><strong>${a[1]}</strong><small>${a[2]}</small></div>`).join('');plot(x,r);last={x,r,op};$('export').disabled=!r.converged;}catch(e){last=null;$('warnings').innerHTML='';let d=document.createElement('div');d.className='warning error';d.textContent=e.message;$('warnings').append(d);for(let k of ['rows','stats','graph','legend','species','summary'])$(k).innerHTML='';$('export').disabled=true;}}
+function csv(){if(!last)return;let {x,r,op}=last,lines=[['Buffer',x.b.name],['Target pH',x.ph],['Total buffer mM',x.C*1000],['Final volume mL',x.V*1000],['Preparation temperature C',x.t],['Operating temperature C',x.u],['Model',x.model],[],['Reagent','Formula','MW g/mol','Basis','Amount','Unit'],...r.rows.map(a=>[a.name,a.formula,a.MW??'',a.basis,a.amount,a.unit]),[],['Ionic strength mM',r.ionic*1000],['Ideal osmolarity mOsm/L',r.osm*1000],['Buffer capacity mM/pH',r.capacity*1000],['Operating pH',Number.isFinite(op)?op:'Not available'],['Limitations','Theoretical estimates; measure and adjust final pH. See calculation model in tool.']];let text='\uFEFF'+lines.map(a=>a.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='buffer_preparation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function selectBuffer(){let b=systems[$('buffer').value];$('ph').value=b.ph;$('conc').value=b.c;reagentUI();run();}
+function reset(){ $('buffer').value='phosphate';$('volume').value=1000;$('volunit').value='mL';$('temp').value=25;$('useTemp').value=25;$('model').value='ideal';$('hcl').value=1;$('naoh').value=1;$('additives').replaceChildren();selectBuffer();addRow('NaCl',137);addRow('KCl',2.7);run();}
+$('buffer').innerHTML=Object.entries(systems).map(([k,b])=>`<option value="${k}">${b.name}</option>`).join('');$('buffer').addEventListener('change',selectBuffer);$('add').onclick=()=>addRow();$('reset').onclick=reset;$('calculate').onclick=run;$('export').onclick=csv;document.addEventListener('input',e=>{if(e.target.matches('input,select')&&e.target.id!=='buffer'&&!e.target.classList.contains('ak'))run();});document.addEventListener('change',e=>{if(e.target.matches('select')&&e.target.id!=='buffer'&&!e.target.classList.contains('ak'))run();});reset();
+</script></body></html>
