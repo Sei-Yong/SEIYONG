@@ -538,7 +538,7 @@ textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px sol
 <h3>Mutation sensitivity heatmap</h3><p>Green: model improvement; red: worsening. Grey: WT or skipped. Values are selected-objective deltas; heatmap includes all evaluated substitutions, independent of ranking filters. Click a cell to inspect its warnings and export the paired FASTA.</p><div class="controls"><label>Heatmap chain<select id="engHeatChain"><option>VH</option><option>VL</option></select></label></div><div id="engHeat" class="heat"></div>
 <h3>Selected mutation</h3><div id="engMutDetail" class="hotdetail">Select a candidate or heatmap cell.</div><div class="modal-actions"><button id="engReopen" class="secondary" disabled>View selected mutation</button><button id="engFasta" class="secondary" disabled>Download mutant VH / VL FASTA</button></div></div>
 <dialog id="engDialog" aria-labelledby="engDialogTitle"><div class="modal-head"><h3 id="engDialogTitle">Mutation details</h3><button id="engClose" type="button" aria-label="Close mutation details">Close ×</button></div><div class="modal-body"><div id="engDialogContent"></div><div class="modal-actions"><button id="engCopy" type="button">Copy paired FASTA</button><button id="engDialogFasta" class="secondary" type="button">Download paired FASTA</button><span id="engCopyStatus" aria-live="polite" class="subtle"></span></div></div></dialog>
-<details style="margin-top:20px"><summary>Scoring method &amp; limitations</summary><p><b>Original model:</b> G1–G4 logistic classifier probabilities, composition confirmation and hydrophobic rescue are recalculated exactly as in v3.1. ΔG = 100 × (WT probability − mutant probability), in percentage points; total is the sum across G1–G4, not a probability. Flag calls are separate from continuous scores.</p><p><b>Independent solubility proxy:</b> residue propensity = −KD/4.5 + 0.75 × |side-chain charge at pH 7.4| − 0.35 × aromatic indicator; local propensity is the centered mean over up to seven residues, without crossing chain boundaries. The sequence proxy is the negative mean of max(0, −local propensity) across VH and VL. Larger is better within this heuristic only. Coefficients are illustrative, not trained or CamSol coefficients. No secondary-structure propensity, structural correction, native contact or official CamSol score is implemented. A gain is not a quantitative solubility prediction.</p><p>Motif scans use the existing motif definitions; new motifs are compared by type and site. Numbering is reference transfer from the suite's Human/Canine/Feline V/J templates, not a validated independent numbering engine. CDR proxy boundaries for the trained model are preserved and must not change during a valid single mutation scan. Human germline support is a descriptive gene-balanced position statistic from the existing mapped human V/J reference set: distinct amino acids within each gene share its weight equally; only genes observed at that position contribute. CDRs and unresolved positions are not scored. It is not repertoire usage or proof of mutation tolerance. Static Vernier and packing labels are review warnings, not measured contacts. Review surface exposure, interface contacts, affinity and stability experimentally before applying mutations. This extension is not independently validated.</p><p>CamSol design principle references: <a href="https://pubmed.ncbi.nlm.nih.gov/25451785/" target="_blank" rel="noopener">Sormanni et al., J Mol Biol (2015), doi:10.1016/j.jmb.2014.09.026</a>; <a href="https://www.nature.com/articles/s41467-023-37668-6" target="_blank" rel="noopener">Sormanni et al., Nat Commun (2023)</a>. No CamSol implementation or proprietary parameters are redistributed. Numbering references: IMGT®, CC BY 4.0, <a href="https://www.imgt.org/" target="_blank" rel="noopener">imgt.org</a>; suite's existing estimated Kabat template maps.</p></details>
+<details style="margin-top:20px"><summary>Scoring method &amp; limitations</summary><p><b>Original model:</b> G1–G4 logistic classifier probabilities, composition confirmation and hydrophobic rescue are recalculated exactly as in v3.1. ΔG = 100 × (WT probability − mutant probability), in percentage points; total is the sum across G1–G4, not a probability. Flag calls are separate from continuous scores.</p><p><b>Independent solubility proxy:</b> residue propensity = −KD/4.5 + 0.75 × |side-chain charge at pH 7.4| − 0.35 × aromatic indicator; local propensity is the centered mean over up to seven residues, without crossing chain boundaries. The sequence proxy is the negative mean of max(0, −local propensity) across VH and VL. Larger is better within this heuristic only. Coefficients are illustrative, not trained or CamSol coefficients. No secondary-structure propensity, structural correction, native contact or official CamSol score is implemented. A gain is not a quantitative solubility prediction.</p><p>Motif scans use the existing motif definitions; new motifs are compared by type and site. Numbering is reference transfer from the suite's Human/Canine/Feline V/J templates, not a validated independent numbering engine. VH includes a conserved-Cys and FR4 anchor-assisted fallback for divergent sequences; CDR boundaries and insertions require review. Ambiguous or unsupported positions remain unresolved. CDR proxy boundaries for the trained model are preserved and must not change during a valid single mutation scan. Human germline support is a descriptive gene-balanced position statistic from the existing mapped human V/J reference set: distinct amino acids within each gene share its weight equally; only genes observed at that position contribute. CDRs and unresolved positions are not scored. It is not repertoire usage or proof of mutation tolerance. Static Vernier and packing labels are review warnings, not measured contacts. Review surface exposure, interface contacts, affinity and stability experimentally before applying mutations. This extension is not independently validated.</p><p>CamSol design principle references: <a href="https://pubmed.ncbi.nlm.nih.gov/25451785/" target="_blank" rel="noopener">Sormanni et al., J Mol Biol (2015), doi:10.1016/j.jmb.2014.09.026</a>; <a href="https://www.nature.com/articles/s41467-023-37668-6" target="_blank" rel="noopener">Sormanni et al., Nat Commun (2023)</a>. No CamSol implementation or proprietary parameters are redistributed. Numbering references: IMGT®, CC BY 4.0, <a href="https://www.imgt.org/" target="_blank" rel="noopener">imgt.org</a>; suite's existing estimated Kabat template maps.</p></details>
 </section>
 
     </section>
@@ -1202,7 +1202,7 @@ const ENG_SUPPORT={"HC":{"H1":{"n":60,"f":{"E":0.39167,"Q":0.59167,"R":0.01667}}
 const packing=new Set(["H104", "H106", "H109", "H111", "H20", "H22", "H24", "H36", "H37", "H38", "H39", "H4", "H45", "H6", "H80", "H82", "H82C", "H86", "H9", "H90", "H91", "H92", "L101", "L102", "L104", "L106", "L2", "L21", "L23", "L38", "L44", "L58", "L62", "L73", "L75", "L78", "L82", "L86", "L87", "L88", "L99"]),vernier=new Set(["H103", "H2", "H27", "H28", "H29", "H30", "H47", "H48", "H49", "H67", "H69", "H71", "H73", "H78", "H93", "H94", "L35", "L36", "L4", "L46", "L47", "L48", "L49", "L6", "L64", "L66", "L68", "L69", "L98"]);
 const numeric=p=>parseInt(p.slice(1),10);
 function order(a,b){return numeric(a)-numeric(b)||a.replace(/^.\d+/,'').localeCompare(b.replace(/^.\d+/,''))}
-function referenceHit(seq,g,reverse){
+function referenceHit(seq,g,reverse,fixedEnd=false){
  let keys=Object.keys(g.numbered_seq).filter(p=>reverse?numeric(p)>=(p[0]==='H'?103:98):numeric(p)<=(p[0]==='H'?94:97)).sort(order);if(reverse)keys.reverse();
  const n=seq.length,m=keys.length,w=n+1,dp=new Int32Array((m+1)*w),trace=new Uint8Array(dp.length);
  for(let i=1;i<=m;i++){dp[i*w]=-4*i;trace[i*w]=1}
@@ -1212,6 +1212,8 @@ function referenceHit(seq,g,reverse){
   dp[k]=Math.max(d,up,left);trace[k]=dp[k]===d?0:dp[k]===up?1:2;
  }
  let end=0;for(let j=1;j<=n;j++)if(dp[m*w+j]>dp[m*w+end])end=j;
+ // An anchored hit must end with a paired residue, not a trailing alignment gap.
+ if(fixedEnd){if(!m||!n)return null;end=n;const k=m*w+n;dp[k]=dp[k-w-1]+(seq[n-1]===g.numbered_seq[keys[m-1]]?3:-2);trace[k]=0;}
  let i=m,j=end;const hits=[];
  while(i||j){const t=trace[i*w+j];if(t===0){hits.push([reverse?n-j:j-1,keys[i-1]]);i--;j--}else if(t===1)i--;else j--}
  return {score:dp[m*w+end],hits,name:g.name,normalized:dp[m*w+end]/(3*Math.max(1,m)),coverage:hits.length/Math.max(1,m),identity:hits.filter(([i,k])=>seq[reverse?n-1-i:i]===g.numbered_seq[k]).length/Math.max(1,m)};
@@ -1227,10 +1229,68 @@ function engRegion(p){if(!p||p==='?')return 'Unresolved';const n=numeric(p),c=p[
 // Existing proxy extraction boundaries, exact (zero-based half-open). Never replace these in the fitted model.
 function engRanges(vh,vl){const c1=firstCysteine(vh,15),w1=lastResiduePosition(vh,c1+7,c1+21,'W'),c2=firstCysteine(vh,80),j=lastFr4Anchor(vh,c2+1),l1=firstCysteine(vl,15),lw=lastResiduePosition(vl,l1+5,l1+23,'W'),l2=firstCysteine(vl,75),lj=lastFr4Anchor(vl,l2+1);return [{chain:'VH',name:'H1',a:c1+4,b:w1},{chain:'VH',name:'H2 proxy',a:w1+14,b:c2-30},{chain:'VH',name:'H3',a:c2+1,b:j},{chain:'VL',name:'L1',a:l1+1,b:lw},{chain:'VL',name:'L2',a:lw+15,b:lw+22},{chain:'VL',name:'L3',a:l2+1,b:lj}]}
 function engModel(vh,vl){const cdrs=extractCdrProxies(vh,vl),features={...calculateSequenceFeatures(vh,vl,cdrs),...calculateCompositionFeatures(vh,vl,cdrs)},p={};for(const [k,m] of Object.entries(MODEL_DATA.models))p[k]=modelPrediction(m,features);if(Object.values(p).some(x=>!Number.isFinite(x.probability)))throw Error('Non-finite model feature');const calls=predictedGroupCalls(p,features);return {p,calls,features,count:Object.values(calls.calls).filter(Boolean).length,total:['g1','g2','g3','g4'].reduce((s,k)=>s+p[k].probability,0)}}
-function engMap(seq,chain){const types=chain==='VH'?['HC']:['VK','VL'];let candidates=[];for(const type of types){const rev=[...seq].reverse().join('');let j=null;for(const g of ENG_DB.J)if(g.type===type){const h=referenceHit(rev,g,true);if(!j||h.score>j.score)j=h}if(!j||j.coverage<.8||j.identity<.45||j.hits.length<7)continue;const end=Math.min(...j.hits.map(x=>x[0]));if(end<60)continue;let v=null;for(const g of ENG_DB.V)if(g.type===type){const h=referenceHit(seq.slice(0,end),g,false);if(!v||h.score>v.score)v=h}if(!v||v.coverage<.8||v.identity<.40||v.normalized<.30)continue;candidates.push({type,j,v,score:v.normalized})}candidates.sort((a,b)=>b.score-a.score);if(!candidates.length||candidates.length>1&&candidates[0].score-candidates[1].score<=.02)return {labels:Array(seq.length).fill('?'),info:'Unresolved or ambiguous reference alignment; review manually.'};const {v,j,type}=candidates[0],labels=Array(seq.length).fill('?');for(const h of [...v.hits,...j.hits])labels[h[0]]=h[1]; // Unmapped positions remain uncertain rather than fabricated numbering.
+function engLegacyMap(seq,chain){const types=chain==='VH'?['HC']:['VK','VL'];let candidates=[];for(const type of types){const rev=[...seq].reverse().join('');let j=null;for(const g of ENG_DB.J)if(g.type===type){const h=referenceHit(rev,g,true);if(!j||h.score>j.score)j=h}if(!j||j.coverage<.8||j.identity<.45||j.hits.length<7)continue;const end=Math.min(...j.hits.map(x=>x[0]));if(end<60)continue;let v=null;for(const g of ENG_DB.V)if(g.type===type){const h=referenceHit(seq.slice(0,end),g,false);if(!v||h.score>v.score)v=h}if(!v||v.coverage<.8||v.identity<.40||v.normalized<.30)continue;candidates.push({type,j,v,score:v.normalized})}candidates.sort((a,b)=>b.score-a.score);if(!candidates.length||candidates.length>1&&candidates[0].score-candidates[1].score<=.02)return {labels:Array(seq.length).fill('?'),info:'Unresolved or ambiguous reference alignment; review manually.'};const {v,j,type}=candidates[0],labels=Array(seq.length).fill('?');for(const h of [...v.hits,...j.hits])labels[h[0]]=h[1]; // Unmapped positions remain uncertain rather than fabricated numbering.
 // Conservatively fill only canonical CDR3 span when anchors agree; leave other gaps uncertain.
 const prefix=chain==='VH'?'H':'L',left=labels.indexOf(prefix+(chain==='VH'?94:88)),right=labels.indexOf(prefix+(chain==='VH'?103:98));if(left>=0&&right>left&&labels.slice(left+1,right).every(x=>x==='?')){const n=right-left-1;let slots=[];if(chain==='VH'&&n>=2){if(n<=8)slots=[...Array.from({length:n-2},(_,i)=>'H'+(95+i)),'H101','H102'];else if(n<=34)slots=[...Array.from({length:6},(_,i)=>'H'+(95+i)),...Array.from({length:n-8},(_,i)=>'H100'+String.fromCharCode(65+i)),'H101','H102']}else if(chain==='VL'&&n===9)slots=Array.from({length:9},(_,i)=>'L'+(89+i));if(slots.length===n)slots.forEach((p,i)=>labels[left+1+i]=p)}
 const known=labels.filter(x=>x!=='?');if(new Set(known).size!==known.length||known.some((p,i)=>i&&order(p,known[i-1])<=0))return {labels:Array(seq.length).fill('?'),info:'Non-monotonic numbering; review manually.'};return {labels,type,info:`${type} · ${v.name} / ${j.name} · V identity ${engFmt(v.identity*100,1)}% · ${known.length}/${seq.length} mapped (estimated)`}}
+// Heavy-chain rescue: retain the original mapping when its anchors are plausible.
+// A divergent V gene can fail the original normalized-score cutoff even when
+// conserved Cys and the J anchor can be placed reliably. Do not relax VL rules.
+function engHeavyAnchorCheck(seq,m){
+ const a=m.labels.indexOf('H22'),b=m.labels.indexOf('H92'),j=m.labels.indexOf('H103');
+ return a>=0&&b>a&&j>b&&seq[a]==='C'&&seq[b]==='C'&&/^[WF]G.G/.test(seq.slice(j,j+4));
+}
+function engHeavyRescue(seq){
+ const unknown=reason=>({labels:Array(seq.length).fill('?'),type:'HC',info:'VH numbering unresolved: '+reason+'; use reviewed labels.'});
+ const jCandidates=[];
+ // FR4 is near the C-terminus of a variable domain. Constrain J at H103.
+ for(let i=Math.max(60,seq.length-17);i<=seq.length-8;i++){
+  if(!/^[WF]G.G/.test(seq.slice(i,i+4)))continue;
+  const sub=[...seq.slice(i)].reverse().join('');
+  for(const g of ENG_DB.J){if(g.type!=='HC'||!g.numbered_seq.H103)continue;
+   const h=referenceHit(sub,g,true,true);if(!h||h.coverage<.8||h.identity<.55||h.hits.length<8)continue;
+   jCandidates.push({...h,start:i});
+  }
+ }
+ jCandidates.sort((a,b)=>b.normalized-a.normalized||b.identity-a.identity);
+ const j=jCandidates[0];if(!j)return unknown('no supported C-terminal FR4 anchor');
+ if(jCandidates.some(x=>x.start!==j.start&&j.normalized-x.normalized<.05))return unknown('ambiguous FR4 anchor');
+ const perCys=[];
+ for(let c=Math.max(65,j.start-37);c<=j.start-5;c++){
+  if(seq[c]!=='C')continue;
+  let best=null;
+  for(const g of ENG_DB.V){if(g.type!=='HC'||g.numbered_seq.H92!=='C'||g.numbered_seq.H22!=='C')continue;
+   const trimmed={...g,numbered_seq:Object.fromEntries(Object.entries(g.numbered_seq).filter(([k])=>numeric(k)<=92))};
+   const h=referenceHit(seq.slice(0,c+1),trimmed,false,true);if(!h||h.coverage<.85||h.identity<.45||h.normalized<.15)continue;
+   const a=h.hits.find(x=>x[1]==='H22');if(!a||seq[a[0]]!=='C')continue;
+   if(!best||h.normalized>best.normalized||h.normalized===best.normalized&&h.identity>best.identity)best=h;
+  }
+  if(best)perCys.push({...best,c});
+ }
+ perCys.sort((a,b)=>b.normalized-a.normalized||b.identity-a.identity);
+ const v=perCys[0];if(!v)return unknown('no sufficiently supported V alignment with both conserved cysteines');
+ if(perCys.length>1&&v.normalized-perCys[1].normalized<.05)return unknown('multiple plausible H92 cysteines');
+ const labels=Array(seq.length).fill('?');for(const [i,p] of v.hits)labels[i]=p;
+ for(const [i,p] of j.hits)labels[j.start+i]=p;
+ // Existing suite CDR3 convention, using the confirmed H92 and H103 anchors.
+ // H93/H94 and the junction are inferred, not independently numbered.
+ const n=j.start-v.c-3;let slots=[];
+ if(n>=2&&n<=8)slots=[...Array.from({length:n-2},(_,i)=>'H'+(95+i)),'H101','H102'];
+ else if(n>8&&n<=34)slots=[...Array.from({length:6},(_,i)=>'H'+(95+i)),...Array.from({length:n-8},(_,i)=>'H100'+String.fromCharCode(65+i)),'H101','H102'];
+ if(slots.length===n&&n>=2){labels[v.c+1]='H93';labels[v.c+2]='H94';slots.forEach((p,i)=>labels[v.c+3+i]=p)}
+ const known=labels.filter(x=>x!=='?');if(new Set(known).size!==known.length||known.some((p,i)=>i&&order(p,known[i-1])<=0))return unknown('non-monotonic anchored mapping');
+ return {labels,type:'HC',info:`HC · ${v.name} / ${j.name} · V identity ${engFmt(v.identity*100,1)}% · ${known.length}/${seq.length} mapped (anchor-assisted estimate; review CDR / insertions)`};
+}
+function engMap(seq,chain){
+ const original=engLegacyMap(seq,chain);if(chain!=='VH')return original;
+ if(engHeavyAnchorCheck(seq,original))return original;
+ const rescued=engHeavyRescue(seq);if(rescued.labels.some(x=>x!=='?'))return rescued;
+ // Atypical J motifs are possible; preserve an existing strong alignment when
+ // both V cysteine anchors and a terminal aromatic H103 are present.
+ const a=original.labels.indexOf('H22'),b=original.labels.indexOf('H92'),j=original.labels.indexOf('H103');
+ if(a>=0&&b>a&&j>b&&seq[a]==='C'&&seq[b]==='C'&&'WF'.includes(seq[j])&&seq.length-j>=8&&seq.length-j<=17)return {...original,info:original.info+' · atypical FR4 motif: review J numbering'};
+ return rescued;
+}
 function engAnnot(chain,i){const s=eng.seq[chain],label=eng.maps[chain].labels[i]||'?',region=engRegion(label),proxy=eng.ranges.find(r=>r.chain===chain&&i>=r.a&&i<r.b)?.name||'',warn=[];if(region.startsWith('CDR'))warn.push(region);if(proxy&&!region.startsWith('CDR'))warn.push('Model CDR proxy: '+proxy);if(packing.has(label))warn.push('Packing residue');if(vernier.has(label))warn.push('Vernier zone');if(s[i]==='C')warn.push('Cysteine');if(label==='?')warn.push('Unresolved numbering');return {label,region,proxy,warn,protected:warn.length>0}}
 const engCharge=Object.fromEntries(engAA.map(a=>[a,sideChainCharge(a)]));
 function engSolProfile(s){const raw=[...s].map(a=>-kyteDoolittle[a]/4.5+.75*Math.abs(engCharge[a])-.35*Number('FWY'.includes(a)));return raw.map((_,i)=>engMean(raw.slice(Math.max(0,i-3),i+4)))}
