@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Antibody CDR Grafting &amp; Nanobody Humanization</title><style>*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,4vw,56px);max-width:1200px;background:#f2f6f2;color:#193d34;font:15px/1.55 system-ui,sans-serif}h1{font:500 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:18px 0}section,details{background:white;border-radius:12px;border:1px solid #cddad0;padding:18px;margin:14px 0}h2{font-size:21px;margin:4px 0 14px}label{display:block;font-weight:650}textarea,select,button{font:inherit;border:1px solid #a6b9aa;padding:8px;border-radius:6px}textarea{width:100%;height:98px;font:14px/1.5 monospace}button{background:#205d48;color:white;cursor:pointer}.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}select{display:block;background:white}summary{cursor:pointer;font-weight:bold}.wrap{overflow:auto;max-height:48vh}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font:13px/1.5 monospace}td,th{padding:5px 8px;text-align:left;border-bottom:1px solid #dce5de}th{position:sticky;top:0;background:#edf4ee}.change{color:#90532c}.critical{color:#9b2547;background:#ffedf0}.seq{font:16px/1.9 monospace;overflow-wrap:anywhere}small,p{color:#496055}a{color:#245c48}[hidden]{display:none}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Humanization v3 · Antibody CDR Grafting &amp; Nanobody Humanization</title><style>*{box-sizing:border-box}body{margin:auto;padding:clamp(18px,4vw,56px);max-width:1200px;background:#f2f6f2;color:#193d34;font:15px/1.55 system-ui,sans-serif}h1{font:500 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:18px 0}section,details{background:white;border-radius:12px;border:1px solid #cddad0;padding:18px;margin:14px 0}h2{font-size:21px;margin:4px 0 14px}label{display:block;font-weight:650}textarea,select,button{font:inherit;border:1px solid #a6b9aa;padding:8px;border-radius:6px}textarea{width:100%;height:98px;font:14px/1.5 monospace}button{background:#205d48;color:white;cursor:pointer}.controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}select{display:block;background:white}summary{cursor:pointer;font-weight:bold}.wrap{overflow:auto;max-height:48vh}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font:13px/1.5 monospace}td,th{padding:5px 8px;text-align:left;border-bottom:1px solid #dce5de}th{position:sticky;top:0;background:#edf4ee}.change{color:#90532c}.critical{color:#9b2547;background:#ffedf0}.seq{font:16px/1.9 monospace;overflow-wrap:anywhere}small,p{color:#496055}a{color:#245c48}[hidden]{display:none}
 body{margin:0;max-width:none;padding:0;background:#f3f5ef;color:#1c392f;font:15px/1.55 Inter,"Segoe UI",sans-serif}main{max-width:1170px;margin:auto;padding:clamp(16px,4vw,48px)}nav a{text-decoration:none;color:#456350}nav a:hover{text-decoration:underline}header{background:#193d32;color:#fbfff6;border-radius:16px;padding:clamp(23px,4vw,40px);margin:20px 0 16px}header h1{font:500 clamp(35px,5vw,58px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:0}header p{color:#d7e7d8;max-width:720px;margin:12px 0 0}section{border-color:#cddbd0;border-radius:15px;padding:clamp(16px,3vw,28px)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:17px}select,textarea{display:block;width:100%;background:#f8faf5;color:#1c392f;border-color:#afc3b4;padding:10px;margin-top:5px}textarea{min-height:108px;resize:vertical}button{padding:10px 17px;border:0;background:#205d48;font-weight:650}button:hover{background:#174937}:focus-visible{outline:3px solid #82a58e;outline-offset:2px}#confirm{margin-top:12px}#hint,#reference{font-size:14px}#status:empty{display:none}#status{color:#963348}.wrap{border:1px solid #d7e2d8;border-radius:8px}.seq{background:#f5f8f3;padding:12px;border-radius:8px;margin:12px 0}details{padding:14px}th{color:#315640}footer{font-size:12px;color:#5e7364;margin-top:24px}@media(max-width:650px){.controls{grid-template-columns:1fr 1fr}}
 
 #nanobody-humanization{margin-top:34px;scroll-margin-top:16px;min-width:0}
@@ -46,10 +46,14 @@ body{margin:0;max-width:none;padding:0;background:#f3f5ef;color:#1c392f;font:15p
 .hier-controls h3{font-size:17px;margin:0 0 8px}.hier-controls input[type=text]{display:block;width:100%;padding:9px;border:1px solid #afc3b4;border-radius:6px;background:#f8faf5;font:inherit;margin:5px 0 10px}
 .hier-check{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:12px 0}.hier-check input{margin-top:5px}
 .hier-note{font-size:13px;color:#496055}.hier-panel .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}.hier-panel .kpi{border:1px solid #d4e2d7;border-radius:9px;padding:12px;background:#f6f9f4}.hier-panel .kpi strong{display:block;font-size:22px}.hier-panel .actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.hier-panel .secondary{background:#e7efe9;color:#174b37}.hier-panel .lock{background:#eaddf5;color:#63368b;font-weight:700}.hier-panel .vernier{background:#f1e8fa;color:#6c4892}.hier-panel .packing{background:#dff2f6;color:#12667c}.hier-panel .cdr{background:#fff0c9;color:#725419;font-weight:700}.hier-panel .mutated{background:#e8f3e8;color:#205d48;font-weight:700}.hier-panel .warning{background:#fff2d9;color:#75551b;padding:10px;border-radius:7px}.hier-panel td{white-space:normal}.hier-panel th{white-space:nowrap}.hier-panel .seq span{border-radius:2px}.hier-panel .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.hier-panel .legend span{padding:2px 5px;border-radius:3px}.hier-panel h3{font-size:17px}.hier-panel .wrap{margin:10px 0}
-</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav><header id="cdr-grafting"><h1>Antibody CDR Grafting</h1><p>Graft VH, VK or VL CDRs onto human, canine or feline frameworks. Includes a hierarchical humanization panel with fixed structural residues (VH 3 / VL 2).</p></header><nav class="tool-links" aria-label="Page sections"><a href="#cdr-grafting">Antibody CDR Grafting</a><a href="#nanobody-humanization">Nanobody Humanization</a></nav><section><div class="controls"><label>Target species<select id="sp"><option>Human</option><option>Canine</option><option>Feline</option></select></label><label>Chain<select id="ch"><option value="Auto">Auto detect (VH / VK / VL)</option><option value="HC">VH — Heavy chain</option><option value="VK">VK — Kappa light chain</option><option value="VL">VL — Lambda light chain</option></select></label></div>
+</style></head><body><main><nav><a href="AP-000-Main.html">← Back to Main</a></nav><header id="cdr-grafting"><h1>Antibody CDR Grafting</h1><p>Graft VH, VK or VL CDRs onto human, canine or feline frameworks. Includes a v3 hierarchical humanization panel with protected residues (VH 3 / VL 2).</p></header><nav class="tool-links" aria-label="Page sections"><a href="#cdr-grafting">Antibody CDR Grafting</a><a href="#nanobody-humanization">Nanobody Humanization</a></nav><section><div class="controls"><label>Target species<select id="sp"><option>Human</option><option>Canine</option><option>Feline</option></select></label><label>Chain<select id="ch"><option value="Auto">Auto detect (VH / VK / VL)</option><option value="HC">VH — Heavy chain</option><option value="VK">VK — Kappa light chain</option><option value="VL">VL — Lambda light chain</option></select></label></div>
 <label for="input">Input amino acid sequence (FASTA)</label><textarea id="input" placeholder="&gt;Antibody_VH_or_VL
-Enter one amino acid sequence" spellcheck="false"></textarea><p id="hint"></p><button id="run">Review numbering</button><p id="status" role="status"></p></section><section hidden="" id="review"><h2>Review Kabat numbering</h2><p id="reference"></p><label>Position and residue<textarea id="mapping" spellcheck="false"></textarea></label><button id="confirm">Analyze candidates (original)</button><div id="hierarchical-controls" class="hier-controls"><h3>Hierarchical antibody humanization · VH 3 / VL 2</h3>
+Enter one amino acid sequence" spellcheck="false"></textarea><p id="hint"></p><button id="run">Review numbering</button><p id="status" role="status"></p></section><section hidden="" id="review"><h2>Review Kabat numbering</h2><p id="reference"></p><label>Position and residue<textarea id="mapping" spellcheck="false"></textarea></label><button id="confirm">Analyze candidates (original)</button><div id="hierarchical-controls" class="hier-controls" style="overflow-wrap:anywhere"><h3>Hierarchical humanization v3 · VH 3 / VL 2</h3>
 <p>Human acceptors only. Preserve the parental Kabat CDRs and mandatory structural positions in every design. Use a single V/J acceptor and progressively release optional Vernier and packing protections.</p>
+<div id="gapnote" hidden style="background:#fff2d9;padding:12px;border-radius:10px;color:#704d10">Short VH profile · H1, H75 and H76 are inferred gaps. The panel fills these three positions from the selected human V. Verify this alignment before use. The input remains unchanged.</div>
+<label>Acceptor selection<select id="strategy" style="max-width:100%;width:100%"><option value="rank">Automatic · parental framework similarity</option><option value="preset">Preferred scaffold · IGHV3-23*04 or IGKV1-12*01 + J1*01</option><option value="legacy">Earlier VH scaffold · IGHV3-23*01 + IGHJ1*01</option><option value="fit">Retrospective · closest match to a known sequence</option></select></label>
+<label>Known humanized chain (optional, same chain only)<textarea id="target" autocomplete="off" style="min-height:64px;height:72px" placeholder="FASTA or plain sequence · comparison only unless Retrospective is selected"></textarea></label>
+<p id="cysnote"></p><label class="hier-check"><input id="release" type="checkbox" autocomplete="off"> Allow non-anchor framework Cys replacement in the final tier only. Review disulfide connectivity first.</label>
 <label for="hier-extra">Additional protected Kabat positions (optional)</label><input id="hier-extra" type="text" placeholder="e.g. H28, H30, H78 or L49, L98" autocomplete="off" spellcheck="false">
 <label class="hier-check"><input id="hier-reviewed" type="checkbox"> I have reviewed the chain, Kabat assignments and CDR boundaries above.</label>
 <button id="hier-run" type="button">Generate hierarchical panel</button>
@@ -109,6 +113,18 @@ function referenceHit(seq,g,reverse){
  let i=m,j=end;const hits=[];
  while(i||j){const t=trace[i*w+j];if(t===0){hits.push([reverse?n-j:j-1,keys[i-1]]);i--;j--}else if(t===1)i--;else j--}
  return {score:dp[m*w+end],hits,name:g.name,normalized:dp[m*w+end]/(3*Math.max(1,m)),coverage:hits.length/Math.max(1,m),identity:hits.filter(([i,k])=>seq[reverse?n-1-i:i]===g.numbered_seq[k]).length/Math.max(1,m)};
+}
+function compactVH(seq){
+ if(!/^.{20}C.{13}W.{10}W.{18}RF.{25}C.{4,36}WG.G.{7}$/.test(seq))return null;
+ const labels=[];
+ for(let n=2;n<=94;n++){
+  if(n!==75&&n!==76)labels.push('H'+n);
+  if(n===82)labels.push('H82A','H82B','H82C');
+ }
+ const len=seq.length-105;
+ for(let i=0;i<len-2;i++)labels.push(i<6?'H'+(95+i):'H100'+String.fromCharCode(59+i));
+ for(let i=101;i<=113;i++)labels.push('H'+i);
+ return {type:'HC',refs:'short VH anchor profile (estimated H2 start, gaps H75/H76)',text:labels.map((p,i)=>p+' '+seq[i]).join('\n')};
 }
 function propose(seq,type){
  if(seq.length<65||seq.length>165)throw Error('Enter one variable domain (65–165 aa).');
@@ -176,13 +192,13 @@ function render(input,species,type){
 let raw='',activeType='';
 const chainName=t=>t==='HC'?'VH':t;
 function autoPropose(raw){const candidates=[];for(const t of ['HC','VK','VL']){try{const result=propose(raw,t);candidates.push({t,result})}catch(e){}}candidates.sort((x,y)=>y.result.evidence.normalized-x.result.evidence.normalized);if(!candidates.length||candidates[0].result.evidence.normalized<.30)throw Error('Chain undetermined. Select VH, VK or VL manually and check domain boundaries.');if(candidates.length>1&&candidates[0].result.evidence.normalized-candidates[1].result.evidence.normalized<=.02)throw Error('Chain assignment ambiguous. Select VH, VK or VL manually.');return {...candidates[0].result,type:candidates[0].t,chainEvidence:candidates.map(x=>chainName(x.t)+' '+(100*x.result.evidence.normalized).toFixed(1)+'% normalized V score').join(' · ')};}
-function reset(){raw='';activeType='';$('review').hidden=true;$('output').replaceChildren();$('status').textContent='';
+function reset(){$('mapping').value='';raw='';activeType='';$('review').hidden=true;$('output').replaceChildren();$('status').textContent='';
  $('run').textContent='Review numbering';$('hint').textContent='Enter one VH, VK or VL amino acid sequence in FASTA or plain sequence format, without leader or constant regions. Review the numbering estimated by V/J alignment.'}
 for(const id of ['input','sp','ch'])$(id).oninput=reset;
 $('mapping').oninput=()=>{$('output').replaceChildren();$('status').textContent=''};
 $('run').onclick=()=>{reset();try{const val=$('input').value.trim(),type=$('ch').value;
  raw=val.replace(/^>[^\n]*\n/,'').replace(/\s/g,'').toUpperCase();if(!/^[ACDEFGHIKLMNPQRSTVWYX]+$/.test(raw))throw Error('Enter a single amino acid sequence.');
- const proposed=type==='Auto'?autoPropose(raw):propose(raw,type);activeType=proposed.type||type;$('mapping').value=proposed.text;$('reference').textContent='Chain: '+chainName(activeType)+(proposed.chainEvidence?' · '+proposed.chainEvidence:'')+' · Reference alignment: '+proposed.refs+' · Check CDR boundaries and insertion codes. You can edit the assignments below.';$('review').hidden=false;
+ const proposed=(['Auto','HC'].includes(type)&&$('sp').value==='Human'&&compactVH(raw))||(type==='Auto'?autoPropose(raw):propose(raw,type));activeType=proposed.type||type;$('mapping').value=proposed.text;$('reference').textContent='Chain: '+chainName(activeType)+(proposed.chainEvidence?' · '+proposed.chainEvidence:'')+' · Reference alignment: '+proposed.refs+' · Check CDR boundaries and insertion codes. You can edit the assignments below.';$('review').hidden=false;showNotes();
 }catch(e){$('status').textContent=e.message}};
 $('confirm').onclick=()=>{try{const a=parseMap($('mapping').value,activeType);if(Object.keys(a).sort(order).map(p=>a[p]).join('')!==raw)throw Error('The sequence in Kabat order differs from the input.');render(a,$('sp').value,activeType);$('status').textContent=''}catch(e){$('status').textContent=e.message}};
 
@@ -194,11 +210,26 @@ const hierBase=p=>p.replace(/[A-Z]+$/,'');
 const hierHas=(set,p)=>set.has(p)||set.has(hierBase(p));
 const hierSeq=a=>Object.keys(a).sort(order).map(p=>a[p]).join('');
 const hierCDR=p=>region(p).startsWith('CDR');
+const fixed=new Set(['H37','H45','H47','L44','L98','H28','H30','H22','H92','L23','L88']);
+function gapSites(a){
+ const profile=compactVH(raw);
+ return profile&&hierSeq(a)===raw&&Object.keys(a).sort(order).join()===Object.keys(parseMap(profile.text,'HC')).sort(order).join()?['H1','H75','H76']:[];
+}
+function showNotes(){
+ $('gapnote').hidden=true;$('cysnote').textContent='';$('release').disabled=true;$('release').checked=false;
+ try{
+ const a=parseMap($('mapping').value,activeType);
+ $('gapnote').hidden=!gapSites(a).length;
+ const sites=Object.keys(a).filter(p=>a[p]==='C'&&!hierCDR(p)&&!fixed.has(p)&&!hierMandatory[p[0]].includes(p));
+ $('release').disabled=!sites.length;
+ $('cysnote').textContent=sites.length?'Additional framework Cys · '+sites.join(', ')+' · protected by default.':'No optional framework cysteine detected.';
+ }catch{}
+}
 function hierValidate(a,type,original,extra=''){
  const c=type==='HC'?'H':'L',keys=Object.keys(a).sort(order),end=c==='H'?113:107;
  if(!['HC','VK','VL'].includes(type)||keys.length<65||keys.length>165||!keys.every(p=>new RegExp('^'+c+'[1-9][0-9]*[A-Z]?$').test(p)&&numeric(p)<=end&&/^[ACDEFGHIKLMNPQRSTVWY]$/.test(a[p])))throw Error('Use a reviewed, complete variable domain with standard amino acids and single-letter Kabat insertions.');
  if(hierSeq(a)!==original)throw Error('The sequence in Kabat order differs from the input.');
- if(keys[0]!==c+'1'||keys.at(-1)!==c+end)throw Error('Complete FR1–FR4 numbering is required (ends '+c+end+'). No terminal residues are invented.');
+ const fill=gapSites(a);if((keys[0]!==c+'1'&&!fill.length)||keys.at(-1)!==c+end)throw Error('Complete FR1–FR4 numbering is required (ends '+c+end+'). No terminal residues are invented.');
  const anchors=c==='H'?['H22','H92']:['L23','L88'];
  if(anchors.some(p=>a[p]!=='C'))throw Error('Conserved cysteine anchors do not match the expected Kabat positions: '+anchors.join(', ')+'. Review numbering.');
  if(!['FR1','CDR1','FR2','CDR2','FR3','CDR3','FR4'].every(r=>keys.some(p=>region(p)===r)))throw Error('One or more CDR/framework regions are missing.');
@@ -206,8 +237,8 @@ function hierValidate(a,type,original,extra=''){
  if(missing.length)throw Error('Mandatory positions missing: '+missing.join(', ')+'. Review the mapping before design.');
  const extras=new Set(extra.toUpperCase().trim().split(/[\s,;]+/).filter(Boolean));
  for(const p of extras){if(!a[p])throw Error('Additional protected position is not present in the reviewed map: '+p);}
- const locks=new Set(keys.filter(p=>hierCDR(p)||hierHas(mandatory,p)||hierHas(extras,p)||a[p]==='C'));
- return {c,keys,locks,mandatory,extras};
+ const locks=new Set(keys.filter(p=>hierCDR(p)||hierHas(mandatory,p)||hierHas(extras,p)||hierHas(fixed,p)||(a[p]==='C'&&!$('release').checked)));
+ return {c,keys,locks,mandatory,extras,fill};
 }
 function hierMotifs(a){
  const keys=Object.keys(a).sort(order),s=hierSeq(a),hits=new Set();
@@ -229,40 +260,66 @@ function hierRefRank(a,info,refs,segment){
   return {g,m,gaps,critical,score:keys.length?m.match/keys.length:0};
  }).sort((x,y)=>x.gaps.length-y.gaps.length||y.score-x.score||x.critical-y.critical||x.g.name.localeCompare(y.g.name,undefined,{numeric:true}));
 }
-function hierBuild(a,type,original,extra='',vName='',jName=''){
+function known(){
+ const v=$('target').value.trim().replace(/^>[^\n]*\n/,'').replace(/\s/g,'').toUpperCase();
+ if(v&&!/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(v))throw Error('Enter one standard amino acid sequence for comparison.');
+ return v;
+}
+function hierBuild(a,type,original,extra='',vName='',jName='',cache=null){
  const info=hierValidate(a,type,original,extra),{c,keys,locks}=info;
- const vr=hierRefRank(a,info,db.Human.V.filter(g=>g.type===type),'V'),jr=hierRefRank(a,info,db.Human.J.filter(g=>g.type===type),'J');
+ const vr=cache?.vr||hierRefRank(a,info,db.Human.V.filter(g=>g.type===type),'V'),jr=cache?.jr||hierRefRank(a,info,db.Human.J.filter(g=>g.type===type),'J');
+ const policy=$('strategy').value,target=known(),positions=[...keys,...info.fill].sort(order);
+ if(target&&target.length!==positions.length)throw Error('Known sequence must contain '+positions.length+' residues for a position-wise comparison. Check the chain and alignment.');
+ if(policy==='fit'&&!target)throw Error('Retrospective mode needs a known sequence.');
+ if(!vName&&!jName&&policy==='fit'){
+  let best=Infinity;
+  const right=positions.map((p,i)=>numeric(p)>=(c==='H'?103:98)?i:-1).filter(i=>i>=0),left=positions.map((_,i)=>i).filter(i=>!right.includes(i));
+  const distance=(row,idx)=>idx.reduce((n,i)=>n+(row.seq[i]!==target[i]),0);
+  const trials=(refs,isV)=>refs.filter(x=>!isV||info.fill.every(p=>x.g.numbered_seq[p]&&x.g.numbered_seq[p]!=='C')).map(x=>({name:x.g.name,rows:hierBuild(a,type,original,extra,isV?x.g.name:vr[0].g.name,isV?jr[0].g.name:x.g.name,{vr,jr}).all.map(row=>distance(row,isV?left:right))}));
+  const V=trials(vr,true),J=trials(jr,false);
+  for(const v of V)for(const j of J)v.rows.forEach((d,i)=>{if(d+j.rows[i]<best){best=d+j.rows[i];vName=v.name;jName=j.name}});
+ }else if(!vName&&policy==='preset'){
+  if(type==='VL')throw Error('The preferred scaffold is defined for VH and kappa only. Choose Automatic for lambda.');
+  vName=c==='H'?'IGHV3-23*04':'IGKV1-12*01';jName=c==='H'?'IGHJ1*01':'IGKJ1*01';
+ }else if(!vName&&policy==='legacy'){
+  if(c!=='H')throw Error('The earlier VH scaffold requires a heavy chain.');
+  vName='IGHV3-23*01';jName='IGHJ1*01';
+ }
  const v=vName?vr.find(r=>r.g.name===vName):vr[0],j=jName?jr.find(r=>r.g.name===jName):jr[0];
  if(!v||!j)throw Error('No eligible human V/J acceptor.');
- const ref={...v.g.numbered_seq,...j.g.numbered_seq};
- const fr=keys.filter(p=>!hierCDR(p)),shared=fr.filter(p=>ref[p]),gaps=[...v.gaps,...j.gaps];
+ const ref=Object.fromEntries(positions.map(p=>[p,(numeric(p)>=(c==='H'?103:98)?j:v).g.numbered_seq[p]]));
+ if(info.fill.some(p=>!ref[p]||ref[p]==='C'))throw Error('Selected V cannot fill all inferred gaps.');
+ info.keys=positions;
+ const fr=positions.filter(p=>!hierCDR(p)),shared=fr.filter(p=>ref[p]),gaps=[...v.gaps,...j.gaps];
  const optionalV=p=>hierHas(hierVernier,p),optionalP=p=>hierHas(packing,p);
- const tiers=c==='H'?[{id:'VH-1',label:'Conservative',v:true,p:true},{id:'VH-2',label:'Packing release',v:true,p:false},{id:'VH-3',label:'Extended humanization',v:false,p:false}]:[{id:'VL-1',label:'Conservative',v:true,p:true},{id:'VL-2',label:'Extended humanization',v:false,p:false}];
+ const tiers=c==='H'?[{id:'VH-1',label:'Conservative',v:true,p:true},{id:'VH-2',label:'Packing + H2 release',v:true,p:false},{id:'VH-3',label:'Extended humanization',v:false,p:false}]:[{id:'VL-1',label:'Conservative',v:true,p:true},{id:'VL-2',label:'Extended humanization',v:false,p:false}];
  const parentMotifs=hierMotifs(a),all=[],unique=new Map();
  for(const t of tiers){
   const out={},reason={},cysBlocked=[];
+  for(const p of info.fill){out[p]=ref[p];reason[p]='Inferred framework addition from V'}
   for(const p of keys){
    const tags=[];
    if(hierCDR(p))tags.push('Kabat CDR');
    if(hierHas(info.mandatory,p))tags.push('Mandatory lock');
    if(hierHas(info.extras,p))tags.push('Additional lock');
-   if(a[p]==='C')tags.push('Parental cysteine');
-   if(t.v&&optionalV(p))tags.push('Vernier retained');
+   if(hierHas(fixed,p))tags.push('Core lock');
+   if(a[p]==='C'&&(locks.has(p)||t!==tiers.at(-1)))tags.push('Parental cysteine');
+   if(t.v&&optionalV(p)&&!(t.id==='VH-2'&&p==='H2'))tags.push('Vernier retained');
    if(t.p&&optionalP(p))tags.push('Packing retained');
    if(!ref[p])tags.push('No reference residue');
    if(ref[p]==='C'&&a[p]!=='C'){tags.push('New cysteine blocked');cysBlocked.push(p);}
    out[p]=tags.length?a[p]:ref[p];
    reason[p]=tags.join(' · ')||'Human acceptor';
   }
-  if(Object.keys(out).length!==keys.length||keys.some(p=>locks.has(p)&&a[p]!==out[p])||keys.some(p=>out[p]==='C'&&a[p]!=='C'))throw Error('Internal invariant failed: protected residues or cysteines.');
+  if(Object.keys(out).length!==positions.length||info.fill.some(p=>out[p]==="C")||keys.some(p=>locks.has(p)&&a[p]!==out[p])||keys.some(p=>out[p]==='C'&&a[p]!=='C'))throw Error('Internal invariant failed: protected residues or cysteines.');
   const seq=hierSeq(out),changes=keys.filter(p=>a[p]!==out[p]),retained=shared.filter(p=>ref[p]!==out[p]),newMotifs=[...hierMotifs(out)].filter(p=>!parentMotifs.has(p));
-  const row={...t,out,reason,seq,changes,retained,newMotifs,cysBlocked,fr:hierIdentity(out,ref,fr),aliases:[t.id],labels:[t.label]};
+  const removed=changes.filter(p=>a[p]==="C");const row={removed,...t,out,reason,seq,changes,retained,newMotifs,cysBlocked,fr:hierIdentity(out,ref,fr),aliases:[t.id],labels:[t.label]};
   const previous=unique.get(seq);
   if(previous){previous.aliases.push(t.id);previous.labels.push(t.label);row.duplicateOf=previous.id;}
   else unique.set(seq,row);
   all.push(row);
  }
- const distinct=[...unique.values()],short=distinct.filter(r=>r.changes.length&&!r.newMotifs.length&&!gaps.length);
+ const distinct=[...unique.values()],short=distinct.filter(r=>r.changes.length&&!r.removed.length&&!r.newMotifs.length&&!gaps.length);
  // Nested release must never revert a previous humanization; fixed sequence length.
  for(let i=1;i<all.length;i++)for(const p of keys)if(all[i-1].out[p]!==a[p]&&all[i].out[p]!==all[i-1].out[p])throw Error('Internal invariant failed: non-nested substitutions.');
  return {info,vr,jr,v,j,ref,fr,gaps,all,distinct,short,parentFR:hierIdentity(a,ref,fr)};
@@ -273,12 +330,12 @@ function hierDownload(name,body,type='text/plain;charset=utf-8'){
 function hierCSV(rows){return '\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')}
 function hierFmt(m){return m.n?(100*m.rate).toFixed(1)+'% ('+m.match+'/'+m.n+')':'—'}
 function hierTag(p,a,r){
- if(hierCDR(p))return 'cdr';if(hierHas(r.info.mandatory,p)||hierHas(r.info.extras,p)||a[p]==='C')return 'lock';
+ if(hierCDR(p))return 'cdr';if(hierHas(r.info.mandatory,p)||hierHas(r.info.extras,p)||hierHas(fixed,p)||a[p]==='C')return 'lock';
  if(hierHas(hierVernier,p))return 'vernier';if(hierHas(packing,p))return 'packing';return '';
 }
 function hierRender(a,type,original,extra,vName='',jName=''){
  const r=hierBuild(a,type,original,extra,vName,jName),dest=$('output');dest.replaceChildren();
- const panel=el('section');panel.className='hier-panel';dest.append(panel);
+ const panel=el('section');panel.className='hier-panel';panel.id='design-results';dest.append(panel);
  const chain=chainName(type),max=r.info.c==='H'?3:2;
  panel.append(el('h2','Hierarchical humanization · '+chain),el('p','Single human V/J acceptor; '+max+' predefined protection levels. Design hypotheses only — no binding or structural prediction.'));
  const controls=el('div');controls.className='controls';panel.append(controls);
@@ -290,21 +347,30 @@ function hierRender(a,type,original,extra,vName='',jName=''){
  const vs=selectRef('Human V acceptor',r.vr,r.v),js=selectRef('Human J acceptor',r.jr,r.j);
  function refresh(){try{hierRender(a,type,original,extra,vs.value,js.value);$('status').textContent=''}catch(e){dest.replaceChildren();$('status').textContent=e.message}}
  vs.onchange=refresh;js.onchange=refresh;
- panel.append(el('p','Default ranking: fewest framework gaps → highest parental framework identity (gaps counted as mismatches) → fewer protected-site mismatches → allele name. V and J are selected independently; the same pair is used for every tier.'));
+ panel.append(el('p',$('strategy').selectedOptions[0].textContent+' · V/J menus allow manual overrides. Automatic ranking uses gap count, parental framework identity, then critical mismatches.'));
+ if(r.info.fill.length)panel.append(el('p','Inferred additions · '+r.info.fill.map(p=>p+' '+r.ref[p]).join(' / ')+' · '+original.length+' → '+r.all[0].seq.length+' aa. Included in gap flags, excluded from substitution counts.'));
+ if(r.all.some(x=>x.removed.length))panel.append(el('p','Review Cys removal · '+r.all.at(-1).removed.join(', ')+' · excluded from unflagged export.'));
+ const target=known();
+ if(target){
+ panel.append(el('h3',$('strategy').value==='fit'?'Retrospective fit · target used for selection':'Sequence comparison · target excluded from automatic selection'));
+ table(panel,['Tier','Matches','Identity','Differences · output → known'],r.all.map(x=>{
+ const d=r.info.keys.map((p,i)=>x.seq[i]===target[i]?'':p+' '+x.seq[i]+'→'+target[i]).filter(Boolean);
+ return [x.id,(target.length-d.length)+' / '+target.length,(100*(1-d.length/target.length)).toFixed(2)+'%',d.join(', ')||'Exact match']}));
+ }
  const kpis=el('div');kpis.className='kpis';panel.append(kpis);
  for(const [label,value] of [['Distinct designs',r.distinct.length+' / '+max],['Unflagged changed candidates',r.short.length+' / '+max],['Parental FR identity',hierFmt(r.parentFR)],['Mandatory locks',r.info.mandatory.size+' / '+r.info.mandatory.size]]){
   const item=el('div');item.className='kpi';item.append(el('small',label),el('strong',String(value)));kpis.append(item);
  }
  const warnings=[];
- if(r.gaps.length)warnings.push('Framework gaps: '+r.gaps.join(', ')+'. No indels are introduced; these designs require review and are excluded from the unflagged FASTA.');
+ if(r.gaps.length)warnings.push('Framework gaps: '+r.gaps.join(', ')+'. Only explicitly marked inferred additions are allowed, these designs require review and are excluded from the unflagged FASTA.');
  if(r.distinct.length<max)warnings.push('Some protection tiers produce identical sequences. They are grouped rather than manufacturing extra variants.');
  if(r.distinct.some(x=>!x.changes.length))warnings.push('A design is identical to the parent; it is a reference, not a new candidate.');
  if(r.distinct.some(x=>x.newMotifs.length))warnings.push('New N-X-S/T motifs are flagged and excluded from the unflagged FASTA (potential glycosylation, not proof).');
  if(r.distinct.some(x=>x.cysBlocked.length))warnings.push('Acceptor cysteine substitutions were blocked to preserve the parental cysteine pattern.');
  for(const w of warnings){const p=el('p',w);p.className='warning';panel.append(p)}
- const rows=r.all.map(x=>[x.id+' · '+x.label,x.duplicateOf?'Same as '+x.duplicateOf:x.changes.length?'Unique design':'Parent identical',hierFmt(x.fr),String(x.changes.length),String(x.retained.length),x.newMotifs.join(', ')||'None',r.gaps.length||x.newMotifs.length?'Review required':!x.changes.length?'Parent reference':'No sequence-level flag']);
+ const rows=r.all.map(x=>[x.id+' · '+x.label,x.duplicateOf?'Same as '+x.duplicateOf:x.changes.length?'Unique design':'Parent identical',hierFmt(x.fr),String(x.changes.length),String(x.retained.length),x.newMotifs.join(', ')||'None',r.gaps.length||x.removed.length||x.newMotifs.length?'Review required':!x.changes.length?'Parent reference':'No sequence-level flag']);
  table(panel,['Tier','Sequence status','Final FR identity','Changes','Retained FR mismatches','New sequons','Review status'],rows);
- panel.append(el('p','VH-1 / VL-1: preserve all existing packing + Vernier sites and classical Vernier sites. VH-2: release packing-only sites. VH-3 / VL-2: release remaining optional Vernier/packing sites. Mandatory positions, parental cysteines, all Kabat CDRs and extra locks remain fixed in every tier. Insertion labels anchored to protected base positions are also protected.'));
+ panel.append(el('p','VH-1 / VL-1: preserve all existing packing + Vernier sites and classical Vernier sites. VH-2 releases packing-only sites and H2. Add H2 to extra locks to retain it. VH-3 / VL-2: release remaining optional Vernier/packing sites. Mandatory positions, core locks, protected cysteines, all Kabat CDRs and extra locks remain fixed in every tier. Insertion labels anchored to protected base positions are also protected.'));
  const legend=el('div');legend.className='legend';
  for(const [label,cl] of [['Mandatory / extra / Cys','lock'],['Kabat CDR','cdr'],['Optional Vernier','vernier'],['Packing','packing'],['Substituted','mutated']]){const x=el('span',label);x.className=cl;legend.append(x)}panel.append(legend);
  panel.append(el('h3','Mandatory residue audit'));
@@ -313,19 +379,22 @@ function hierRender(a,type,original,extra,vName='',jName=''){
  for(const x of r.distinct){
   const d=el('details');d.open=true;panel.append(d);d.append(el('summary',x.aliases.join(' / ')+' · '+x.labels.join(' / ')));
   const seqline=el('div');seqline.className='seq';
-  for(const p of r.info.keys){const z=el('span',x.out[p]);z.className=x.out[p]!==a[p]?'mutated':hierTag(p,a,r);z.title=p+' · '+a[p]+' → '+x.out[p]+' · '+x.reason[p];seqline.append(z)}
+  for(const p of r.info.keys){const z=el('span',x.out[p]);z.className=x.out[p]!==a[p]?'mutated':hierTag(p,a,r);z.title=p+' · '+(a[p]||'–')+' → '+x.out[p]+' · '+x.reason[p];seqline.append(z)}
   d.append(seqline,el('p','Substitutions: '+(x.changes.map(p=>p+' '+a[p]+'→'+x.out[p]).join(', ')||'None')),el('p','Retained framework differences: '+(x.retained.map(p=>p+' '+x.out[p]+' ('+x.reason[p]+')').join(', ')||'None')));
  }
  const matrix=el('details');matrix.open=true;panel.append(matrix);matrix.append(el('summary','Residue comparison matrix · all framework differences'));
  const diff=r.info.keys.filter(p=>r.ref[p]&&r.ref[p]!==a[p]&&!hierCDR(p));
  table(matrix,['Kabat','Class','Parent','Human',...r.all.map(x=>x.id)],diff.map(p=>[p,[hierHas(r.info.mandatory,p)?'Mandatory':hierHas(r.info.extras,p)?'Extra lock':a[p]==='C'?'Cysteine':hierHas(hierVernier,p)?'Vernier':hierHas(packing,p)?'Packing':'Framework',hierTag(p,a,r)],a[p],r.ref[p],...r.all.map(x=>[x.out[p],x.out[p]!==a[p]?'mutated':hierTag(p,a,r)])]));
  const actions=el('div');actions.className='actions';panel.append(actions);
- function fasta(rows){return '>parental_'+chain+'\n'+original+'\n'+rows.map(x=>'>'+x.aliases.join('_')+'|'+r.v.g.name+'|'+r.j.g.name+'|'+(r.gaps.length||x.newMotifs.length?'REVIEW':'DESIGN')+'\n'+x.seq).join('\n')+'\n'}
+ function fasta(rows){return '>parental_'+chain+'\n'+original+'\n'+rows.map(x=>'>'+x.aliases.join('_')+'|'+r.v.g.name+'|'+r.j.g.name+'|'+(r.gaps.length||x.removed.length||x.newMotifs.length?'REVIEW':'DESIGN')+'\n'+x.seq).join('\n')+'\n'}
  const dl=el('button','Download unflagged candidates (FASTA)');dl.disabled=!r.short.length;dl.onclick=()=>hierDownload('Hierarchical_'+chain+'_unflagged.fasta',fasta(r.short));actions.append(dl);
  const all=el('button','Download all distinct designs (FASTA)');all.className='secondary';all.onclick=()=>hierDownload('Hierarchical_'+chain+'_all_designs.fasta',fasta(r.distinct));actions.append(all);
- const csv=el('button','Download residue audit (CSV)');csv.className='secondary';csv.onclick=()=>hierDownload('Hierarchical_'+chain+'_audit.csv',hierCSV([['Tier','V','J','Kabat','Region','Parent','Acceptor','Variant','Protection reason','New sequon start','Framework gap count'],...r.all.flatMap(x=>r.info.keys.map(p=>[x.id,r.v.g.name,r.j.g.name,p,region(p),a[p],r.ref[p]||'',x.out[p],x.reason[p],x.newMotifs.includes(p)?'Yes':'',r.gaps.length]))]),'text/csv;charset=utf-8');actions.append(csv);
+ const csv=el('button','Download residue audit (CSV)');csv.className='secondary';csv.onclick=()=>hierDownload('Hierarchical_'+chain+'_audit.csv',hierCSV([['Tier','V','J','Kabat','Region','Parent','Acceptor','Variant','Protection reason','New sequon start','Framework gap count'],...r.all.flatMap(x=>r.info.keys.map(p=>[x.id,r.v.g.name,r.j.g.name,p,region(p),a[p]||'-',r.ref[p]||'',x.out[p],x.reason[p],x.newMotifs.includes(p)?'Yes':'',r.gaps.length]))]),'text/csv;charset=utf-8');actions.append(csv);
  panel.append(el('p','Framework identity is a sequence match to the selected acceptor, not a validated humanness or immunogenicity measure. Protection categories are heuristic, not structure-derived contacts. No affinity, stability or developability is predicted; experimentally verify numbering, binding and biophysical properties.'));
 }
+for(const id of ['strategy','target','release'])$(id).oninput=()=>{$('output').replaceChildren();$('status').textContent=''};
+$('mapping').addEventListener('input',showNotes);
+$('input').addEventListener('input',()=>{$('target').value='';$('release').checked=false});
 function hierInvalidate(){ $('hier-reviewed').checked=false;$('output').replaceChildren(); }
 for(const id of ['input','sp','ch','mapping'])$(id).addEventListener('input',hierInvalidate);
 $('hier-extra').addEventListener('input',()=>{$('output').replaceChildren();});
@@ -337,7 +406,7 @@ $('hier-run').onclick=()=>{
   if($('sp').value!=='Human')throw Error('Hierarchical mode is for human acceptors only. Use the original Analyze candidates button for canine/feline grafting.');
   if(!$('hier-reviewed').checked)throw Error('Review the Kabat mapping and check the confirmation box first.');
   const a=parseMap($('mapping').value,activeType);
-  hierRender(a,activeType,raw,$('hier-extra').value);
+  hierRender(a,activeType,raw,$('hier-extra').value);$('status').textContent='Panel ready. See results below.';
  }catch(e){$('status').textContent=e.message}
 };
 
